@@ -24,5 +24,13 @@ jobs:
       - name: Run package and workspace verification tests
         run: python -m unittest discover -s tests -v
       - name: Check README with humanizer-pl scanner (0 blockers)
+        shell: python
         run: |
-          python -c "import json, subprocess, sys; p = subprocess.run([sys.executable, 'workspace-skills/humanizer-pl/scripts/slop_check.py', '--json', 'README.md'], capture_output=True, text=True, encoding='utf-8'); d = json.loads(p.stdout); print(f'README slop check: blockers={d[\"blockers\"]}, warnings={d[\"warnings\"]}'); sys.exit(1 if d['blockers'] > 0 else 0)"
+          import json, subprocess, sys
+          p = subprocess.run(
+              [sys.executable, "workspace-skills/humanizer-pl/scripts/slop_check.py", "--json", "README.md"],
+              capture_output=True, text=True, encoding="utf-8",
+          )
+          d = json.loads(p.stdout)
+          print("README slop check:", d["blockers"], "blockers,", d["warnings"], "warnings")
+          sys.exit(1 if d["blockers"] > 0 else 0)

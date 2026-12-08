@@ -100,10 +100,13 @@ jarvis-workspace/
 ├── templates/                        # 7 szablonów (brief, zadanie, handoff, decyzja, raport)
 ├── projects/, output/, evidence/     # Briefy, wyniki i dowody pod jednym ID zadania
 ├── approvals/, workflows/, learning/ # Zgody właściciela, automaty i propozycje usprawnień
+├── 3d/                               # Sceny i eksporty Projektanta 3D (.blend, .glb, .stl)
 ├── avatars/, appearance/             # 16 portretów PNG oraz tło Black Dots (MP4 + JPG)
 ├── tools/                            # 9 narzędzi CLI w czystym Pythonie
 └── dashboard/                        # Lokalny podgląd zespołu w stylu Obsidian Glass
 ```
+
+Obok katalogu `jarvis-workspace/` sam OpenBot utrzymuje w `Shared/` własne zasoby systemowe takie jak `Data/agent-data.db` oraz `Transfers/` na pliki przekazywane między agentami. Instalator pakietu nigdy ich nie modyfikuje ani nie usuwa.
 
 ### 9 lokalnych narzędzi CLI (`tools/`)
 

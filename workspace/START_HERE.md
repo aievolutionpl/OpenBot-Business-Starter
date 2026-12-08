@@ -16,6 +16,7 @@ Napisz do **Kierownika Jarvisa**, podając **cel, termin i materiały**. Koordyn
 | [output/](output/README.md) | Gotowe rezultaty (`output/<ID>/`) | odbierasz wynik zadania |
 | [evidence/](evidence/README.md) | Dowody testów (`verify.md` i `receipt.json`) | sprawdzasz, co naprawdę zweryfikowano |
 | [approvals/](approvals/README.md) | Zapisy zgód właściciela na działania zewnętrzne | coś ma wyjść poza zespół |
+| [3d/](3d/README.md) | Sceny, modele i eksporty 3D (`.blend`, `.glb`, `.stl`) | pracuje Projektant 3D |
 | `memory/` | [Fakty](memory/FACTS.md), [decyzje](memory/DECISIONS.md), [procedury](memory/SOP.md) | szukasz ustaleń lub zapisujesz nowy fakt |
 | `skills/` | 16 playbooków ról (`jarvis-*`) | agent wykonuje zadanie swojej roli |
 | `.agents/skills/` | 39 skilli roboczych i 3 skanery jakości | [router](ROUTER.md) lub [mapa](SKILL_MAP.md) wskazuje metodę |
