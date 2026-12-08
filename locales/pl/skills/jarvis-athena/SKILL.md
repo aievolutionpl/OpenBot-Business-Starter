@@ -3,7 +3,7 @@ name: jarvis-athena
 description: "JARVIS · Wiedza firmy (ATHENA). Fakty, decyzje, instrukcje SOP, FAQ i struktura bazy wiedzy projektu."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Wiedza firmy (ATHENA)

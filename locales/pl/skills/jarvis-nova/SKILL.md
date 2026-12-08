@@ -3,7 +3,7 @@ name: jarvis-nova
 description: "JARVIS · Marketing (NOVA). Pozycjonowanie, copywriting, posty, newslettery, hasła i plany kampanii."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Marketing (NOVA)

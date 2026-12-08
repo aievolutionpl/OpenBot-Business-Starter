@@ -3,7 +3,7 @@ name: jarvis-atlas
 description: "JARVIS · Programista (ATLAS). Strony WWW, aplikacje, skrypty, integracje, testy i naprawa błędów."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Programista (ATLAS)

@@ -3,7 +3,7 @@ name: jarvis-echo
 description: "JARVIS · Organizator (ECHO). Przegląd poczty i kalendarza, priorytety dnia, terminy i szkice odpowiedzi."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Organizator (ECHO)

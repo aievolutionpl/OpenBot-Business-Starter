@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     strategy:
@@ -14,23 +17,26 @@ jobs:
         python-version: ["3.10", "3.12"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
       - name: Run package and workspace verification tests
         run: python -m unittest discover -s tests -v
-      - name: Check README with humanizer-pl scanner (0 blockers)
+      - name: Check README files with humanizer-pl scanner (0 blockers)
         shell: python
         run: |
           import json, subprocess, sys
-          p = subprocess.run(
-              [sys.executable, "workspace-skills/humanizer-pl/scripts/slop_check.py", "--json", "README.md"],
-              capture_output=True, text=True, encoding="utf-8",
-          )
-          d = json.loads(p.stdout)
-          print("README slop check:", d["blockers"], "blockers,", d["warnings"], "warnings")
-          sys.exit(1 if d["blockers"] > 0 else 0)
+          failed = False
+          for name in ("README.md", "README.pl.md", "INSTALL.md", "INSTALL.pl.md"):
+              p = subprocess.run(
+                  [sys.executable, "workspace-skills/humanizer-pl/scripts/slop_check.py", "--json", name],
+                  capture_output=True, text=True, encoding="utf-8",
+              )
+              d = json.loads(p.stdout)
+              print(f"{name} slop check:", d["blockers"], "blockers,", d["warnings"], "warnings")
+              failed = failed or d["blockers"] > 0
+          sys.exit(1 if failed else 0)

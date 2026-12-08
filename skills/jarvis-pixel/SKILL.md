@@ -3,7 +3,7 @@ name: jarvis-pixel
 description: "JARVIS · Designer (PIXEL). Ad creatives, thumbnails, banners, visual identity and image quality review."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Designer (PIXEL)

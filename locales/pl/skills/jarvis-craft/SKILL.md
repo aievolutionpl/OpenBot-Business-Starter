@@ -3,7 +3,7 @@ name: jarvis-craft
 description: "JARVIS · Frontend developer (CRAFT). Szybkie, dostępne strony i komponenty. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Frontend developer (CRAFT)

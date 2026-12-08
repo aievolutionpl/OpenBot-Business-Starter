@@ -8,8 +8,8 @@
 
 <p align="center">
   <a href="https://openbot.run"><img alt="Dla OpenBot" src="https://img.shields.io/badge/dla-OpenBot-7EE8C8?style=flat-square&labelColor=0b0e12"></a>
-  <img alt="Wersja 1.2.0" src="https://img.shields.io/badge/wersja-1.2.0-3DA9FF?style=flat-square&labelColor=0b0e12">
-  <img alt="16 agentów" src="https://img.shields.io/badge/agenci-16-3BE37A?style=flat-square&labelColor=0b0e12">
+  <a href="CHANGELOG.md"><img alt="Wersja 1.2.1" src="https://img.shields.io/badge/wersja-1.2.1-3DA9FF?style=flat-square&labelColor=0b0e12"></a>
+  <img alt="16 agentów + 5 opcjonalnych" src="https://img.shields.io/badge/agenci-16%20%2B%205%20opcjonalnych-3BE37A?style=flat-square&labelColor=0b0e12">
   <img alt="74 skille" src="https://img.shields.io/badge/skille-74-F5C542?style=flat-square&labelColor=0b0e12">
   <img alt="Języki EN i PL" src="https://img.shields.io/badge/j%C4%99zyki-EN%20%C2%B7%20PL-B45CFF?style=flat-square&labelColor=0b0e12">
   <a href="LICENSE"><img alt="Licencja MIT" src="https://img.shields.io/badge/licencja-MIT-FF5A7A?style=flat-square&labelColor=0b0e12"></a>
@@ -215,7 +215,7 @@ npm start</code></pre>
 </table>
 
 <p align="center"><img src="assets/readme/dashboard.pl.jpg" alt="Lokalny dashboard zespołu z 16 agentami, rolami i skillami" width="100%"></p>
-<p align="center"><sub>Lokalny dashboard po instalacji po polsku: galeria zespołu, role i kluczowe umiejętności, czytane prosto z Twoich plików.</sub></p>
+<p align="center"><sub>Lokalny dashboard po instalacji po polsku: galeria zespołu, role i polecane skille każdego agenta, czytane prosto z Twoich plików.</sub></p>
 
 <p align="center"><img src="assets/brand/wordmark.png" alt="Logo OpenBot Business Starter" width="70%"></p>
 
@@ -237,7 +237,7 @@ Po instalacji wypróbuj bezpieczne zadanie, bez kosztów i bez wysyłania czegok
 
 ## Status
 
-- **Testowane automatycznie** (`python -m unittest discover -s tests -v`, w CI na Windows i Linux z Pythonem 3.10 i 3.12): spójność manifestu, format wszystkich 74 skilli, 21 unikalnych portretów, opcjonalny pakiet Web Studio, skrypty kontroli stron, pliki tła, instalacja angielska i polska, zgodność polskiej nakładki z angielską bazą, powtarzalna i równoległa instalacja, brak sekretów i zaszytych ścieżek użytkownika, narzędzia CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`), skanery `humanizer-pl` i `design-anti-slop` oraz dashboard czytający 16 profili.
+- **Testowane automatycznie** (`python -m unittest discover -s tests -v`, w CI na Windows i Linux z Pythonem 3.10 i 3.12): spójność manifestu, format wszystkich 74 skilli, 21 różnych portretów, opcjonalny pakiet Web Studio, skrypty kontroli stron, pliki tła, instalacja angielska i polska, zgodność polskiej nakładki z angielską bazą, powtarzalna i równoległa instalacja, brak sekretów i zaszytych ścieżek użytkownika, narzędzia CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`), skanery `humanizer-pl` i `design-anti-slop` oraz dashboard czytający 16 profili.
 - **Jeszcze niezweryfikowane:** pełne przejście jednego promptu, które tworzy 16 natywnych agentów i kanał na czystej instancji OpenBot, oraz natywny „import pluginu” w OpenBot. Jeśli instalacja gdzieś stanie, otwórz issue.
 
 ---

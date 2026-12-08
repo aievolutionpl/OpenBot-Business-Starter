@@ -3,7 +3,7 @@ name: jarvis-stack
 description: "JARVIS · CMS & Shop Builder (STACK). WordPress, WooCommerce, Shopify and Webflow. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # CMS & Shop Builder (STACK)

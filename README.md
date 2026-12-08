@@ -8,8 +8,8 @@
 
 <p align="center">
   <a href="https://openbot.run"><img alt="Built for OpenBot" src="https://img.shields.io/badge/built%20for-OpenBot-7EE8C8?style=flat-square&labelColor=0b0e12"></a>
-  <img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-3DA9FF?style=flat-square&labelColor=0b0e12">
-  <img alt="16 agents" src="https://img.shields.io/badge/agents-16-3BE37A?style=flat-square&labelColor=0b0e12">
+  <a href="CHANGELOG.md"><img alt="Version 1.2.1" src="https://img.shields.io/badge/version-1.2.1-3DA9FF?style=flat-square&labelColor=0b0e12"></a>
+  <img alt="16 agents + 5 optional" src="https://img.shields.io/badge/agents-16%20%2B%205%20optional-3BE37A?style=flat-square&labelColor=0b0e12">
   <img alt="74 skills" src="https://img.shields.io/badge/skills-74-F5C542?style=flat-square&labelColor=0b0e12">
   <img alt="Languages EN and PL" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20PL-B45CFF?style=flat-square&labelColor=0b0e12">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-FF5A7A?style=flat-square&labelColor=0b0e12"></a>
@@ -218,7 +218,7 @@ npm start</code></pre>
 </table>
 
 <p align="center"><img src="assets/readme/dashboard.en.jpg" alt="Local team dashboard showing 16 agents, roles and skills" width="100%"></p>
-<p align="center"><sub>The local dashboard after an English install: team gallery, roles and key skills, read straight from your files.</sub></p>
+<p align="center"><sub>The local dashboard after an English install: team gallery, roles and the recommended skills of each agent, read straight from your files.</sub></p>
 
 <p align="center"><img src="assets/brand/wordmark.png" alt="OpenBot Business Starter logo" width="70%"></p>
 

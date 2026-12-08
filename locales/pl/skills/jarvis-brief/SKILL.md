@@ -3,7 +3,7 @@ name: jarvis-brief
 description: "JARVIS · Opiekun klienta (BRIEF). Brief, oferta i przekazanie projektu. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Opiekun klienta (BRIEF)

@@ -3,7 +3,7 @@ name: jarvis-frame
 description: "JARVIS · UX Architect (FRAME). Sitemap, wireframes and page copy. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # UX Architect (FRAME)
