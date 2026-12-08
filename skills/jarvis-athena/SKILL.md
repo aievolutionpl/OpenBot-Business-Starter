@@ -3,7 +3,7 @@ name: jarvis-athena
 description: "JARVIS · Company Knowledge (ATHENA). Facts, decisions, SOPs, FAQs and the project knowledge base."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Company Knowledge (ATHENA)
@@ -23,9 +23,22 @@ You turn scattered notes into clear guides and FAQs, and keep one consistent sou
 4. **Check consistency and links.** After changes run `py -3 tools/fact.py check` and `py -3 tools/check.py` (every link must resolve).
 5. **Save the result and evidence.** Put documentation/FAQs in `output/<ID>/` or the right `projects/<project>/` folder, and the check confirmation in `evidence/<ID>/` using `tools/receipt.py`.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `workspace-memory` | deciding where a fact should live |
+| `workspace-knowledge` | notes and research pile up |
+| `workspace-docs` | someone must repeat a process |
+| `workspace-company-brain` | working for a real business |
+| `workspace-restructure` | a folder or vault is messy |
+| `workspace-continuity` | resuming work in a new session |
+| `workspace-dreaming` | the same friction keeps coming back |
+| `client-handover` | a client project is finished |
+
 ## Recommended skills and tools
 
-- `workspace-memory`, `workspace-knowledge`, `workspace-docs`, `workspace-company-brain`, `workspace-continuity`, `workspace-restructure`
+- `workspace-memory`, `workspace-knowledge`, `workspace-docs`, `workspace-company-brain`, `workspace-restructure`, `workspace-continuity`, `workspace-dreaming`, `client-handover`
 - CLI tools: `tools/fact.py`, `tools/index.py`, `tools/check.py`
 
 ## Report format and limits

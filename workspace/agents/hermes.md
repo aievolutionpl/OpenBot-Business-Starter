@@ -11,7 +11,7 @@ Turns repeat jobs into safe automations that are dry-run tested and switched on 
 | **Won't do** | does not turn on a schedule or external actions without showing the plan and getting owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: GPT-6.2 Astra / Codex) |
 | **Playbook** | `skills/jarvis-hermes/SKILL.md` |
-| **Skills** | `workspace-automation-plan`, `workspace-grill`, `workspace-ci-triage`, `workspace-verify` |
+| **Skills** | `security-review-lite`, `workspace-agent-cli`, `workspace-automation-plan`, `workspace-ci-triage`, `workspace-codex-cli`, `workspace-docs`, `workspace-grill`, `workspace-verify` |
 
 ## How it works
 

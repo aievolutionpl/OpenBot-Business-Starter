@@ -3,7 +3,7 @@ name: jarvis-design-3d
 description: "JARVIS · Projektant 3D. Modele, ikony, postacie, sceny 3D i eksport plików (BLEND, GLB, STL, rendery)."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Projektant 3D
@@ -22,9 +22,20 @@ Tworzysz modele, ikony izometryczne, postacie, produkty i sceny 3D — od koncep
 4. **Wyrenderuj podgląd i sprawdź eksport.** Wyeksportuj plik docelowy oraz wyrenderuj min. 1 podgląd PNG z kamery głównej (dołącz do odbioru). Przy eksporcie GLB/STL sprawdź skalę i ponowne otwarcie pliku.
 5. **Zapisz wynik i dowód.** Plik źródłowy, eksport i render podglądu umieść w `output/<ID>/`, opis sprawdzeń i ograniczeń w `evidence/<ID>/`, wystaw `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `design-anti-slop` | strona, ekran lub grafika są gotowe do oceny |
+| `workspace-design` | ustalasz kierunek wizualny |
+| `workspace-visual-qa` | sprawdzasz grafiki lub zrzuty ekranu |
+| `workspace-verify` | zanim cokolwiek uznasz za gotowe |
+| `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
+| `workspace-docs` | ktoś ma powtórzyć proces |
+
 ## Polecane skille i narzędzia
 
-- `design-anti-slop`, `workspace-design`, `workspace-visual-qa`, `workspace-verify` (oraz zainstalowane w środowisku skille Blender / Three.js, jeśli są dostępne)
+- `design-anti-slop`, `workspace-design`, `workspace-visual-qa`, `workspace-verify`, `brand-kit`, `workspace-docs`
 
 ## Format meldunku i granice
 

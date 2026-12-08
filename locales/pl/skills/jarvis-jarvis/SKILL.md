@@ -3,7 +3,7 @@ name: jarvis-jarvis
 description: "JARVIS · Kierownik Jarvis. Planowanie celów, podział na zadania w TASKS.md, delegowanie i odbiór po kontroli jakości."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Kierownik Jarvis (JARVIS)
@@ -24,9 +24,22 @@ Prowadzisz cały zespół z jednego wspólnego folderu `jarvis-workspace`. Zamie
 5. **Zadbaj o odbiór.** Wyniki publiczne, kod lub materiały dla klienta przekaż do **Kontroli jakości (`SENTINEL`)**. Nie zamykaj zadania w `TASKS.md` (`set --status done`), dopóki `evidence/<ID>/receipt.json` nie ma `ok: true`, a `evidence/<ID>/verify.md` nie zaczyna się od `pass`.
 6. **Zaktualizuj stan.** Zapisz kolejny krok w `ACTIVE_CONTEXT.md` i uruchom `py -3 tools/check.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `workspace-intake` | zlecenie jest nowe lub niejasne |
+| `workspace-plan` | zadanie ma kilka zależnych kroków |
+| `workspace-coordinate` | naraz pracują dwie lub więcej ról |
+| `workspace-verify` | zanim cokolwiek uznasz za gotowe |
+| `workspace-backlog-triage` | wybierasz, co robić dalej |
+| `workspace-grill` | plan jest ryzykowny, drogi lub mglisty |
+| `workspace-handoff` | kończysz sesję lub przekazujesz pracę |
+| `workspace-report` | trzeba zrobić raport dzienny lub tygodniowy |
+
 ## Polecane skille i narzędzia
 
-- `workspace-intake`, `workspace-plan`, `workspace-coordinate`, `workspace-backlog-triage`, `workspace-handoff`, `workspace-verify`
+- `workspace-intake`, `workspace-plan`, `workspace-coordinate`, `workspace-verify`, `workspace-backlog-triage`, `workspace-grill`, `workspace-handoff`, `workspace-report`
 - Narzędzia CLI: `tools/task.py`, `tools/route.py`, `tools/team_route.py`, `tools/receipt.py`, `tools/check.py`
 
 ## Format meldunku i granice

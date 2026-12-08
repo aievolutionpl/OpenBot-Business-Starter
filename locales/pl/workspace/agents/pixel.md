@@ -11,7 +11,7 @@ Tworzy grafiki, banery, miniatury i materiały wizualne spójne z kolorami i sty
 | **Czego nie zrobi** | nie uruchamia płatnych generatorów bez podania kosztu i wyraźnej zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-pixel/SKILL.md` |
-| **Skile** | `design-anti-slop`, `humanizer-pl`, `workspace-design`, `workspace-ad-creative`, `workspace-visual-qa` |
+| **Skile** | `brand-kit`, `design-anti-slop`, `humanizer-pl`, `workspace-ad-creative`, `workspace-company-brain`, `workspace-design`, `workspace-visual-qa` |
 
 ## Jak pracuje
 

@@ -51,6 +51,25 @@ Run the local router from [ROUTER.md](ROUTER.md) before a larger task, then load
 | Backlog priorities | `workspace-backlog-triage` | Task IDs ordered by impact and dependencies |
 | Picking the next skill | `workspace-router` | One next procedure and its path |
 
-## 16 team role playbooks (`skills/jarvis-*/`)
+## 14 web studio and business skills
 
-Each of the 16 profiles has its own role playbook assigned in OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). External skill catalogs are in [SKILL_CATALOG.md](SKILL_CATALOG.md), and connecting new clients is described in [BOOTSTRAP.md](BOOTSTRAP.md).
+| Situation / bottleneck | Skill | What you get |
+| --- | --- | --- |
+| New website or shop project | `web-discovery-brief` | A 9-section brief in `projects/<client>/brief.md` |
+| A client asks for a quote | `client-proposal` | Three priced options, never sent by the agent |
+| Pages must be planned before design | `web-sitemap-wireframe` | Sitemap, user paths and grey-box wireframes |
+| A landing or page must convert | `conversion-copy` | Headline, proof, objections and one call to action |
+| WordPress, WooCommerce, Shopify or Webflow | `web-cms-commerce` | Platform choice and a staging-first setup plan |
+| Page must work for everyone | `web-accessibility` | `a11y_check.py`: PASS (WCAG 2.2 subset) |
+| Page is slow or heavy | `web-performance` | `perf_budget.py`: PASS, Core Web Vitals targets |
+| Site is about to go live | `web-launch-checklist` | `launch_check.py`: READY plus a manual go-live list |
+| Before release or hand-over | `security-review-lite` | `secrets_scan.py`: CLEAN |
+| Project is finished | `client-handover` | Access list (no passwords), editing guide, support terms |
+| Brand needs a system | `brand-kit` | `brand.md` and `brand-tokens.json` |
+| Comparing rivals | `competitor-analysis` | A dated comparison table and gaps to use |
+| Finding and contacting leads | `sales-outreach` | A lead list and drafts only (GDPR-aware) |
+| Mail and calendar pile up | `inbox-triage` | Sorted inbox and reply drafts, nothing sent |
+
+## 21 team role playbooks (`skills/jarvis-*/`)
+
+Each of the 16 profiles has its own role playbook assigned in OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Five more (`jarvis-brief`, `jarvis-frame`, `jarvis-craft`, `jarvis-stack`, `jarvis-launch`) belong to the optional [Web Studio pack](packs/web-studio/README.md). Every playbook has a **Which skill when** table. External skill catalogs are in [SKILL_CATALOG.md](SKILL_CATALOG.md), and connecting new clients is described in [BOOTSTRAP.md](BOOTSTRAP.md).

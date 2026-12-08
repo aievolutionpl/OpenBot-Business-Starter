@@ -11,7 +11,7 @@ Zamienia rozproszone notatki w uporządkowane instrukcje, FAQ oraz bazę faktów
 | **Czego nie zrobi** | nie dopisuje nic od siebie i nie przechowuje haseł ani danych osobowych klientów |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: Claude Haiku 5.5) |
 | **Playbook** | `skills/jarvis-athena/SKILL.md` |
-| **Skile** | `workspace-memory`, `workspace-knowledge`, `workspace-docs`, `workspace-company-brain` |
+| **Skile** | `client-handover`, `workspace-company-brain`, `workspace-continuity`, `workspace-docs`, `workspace-dreaming`, `workspace-knowledge`, `workspace-memory`, `workspace-restructure` |
 
 ## Jak pracuje
 

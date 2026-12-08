@@ -11,7 +11,7 @@ Independently checks all work before hand-off: fit with the brief, facts, qualit
 | **Won't do** | does not approve its own work, does not take anything on trust and does not trigger external actions |
 | **Model** | Inherited from the OpenBot profile (recommended: GPT-6.2 Astra / Codex) |
 | **Playbook** | `skills/jarvis-sentinel/SKILL.md` |
-| **Skills** | `humanizer-pl`, `design-anti-slop`, `video-pro`, `workspace-verify`, `workspace-git-review`, `workspace-visual-qa` |
+| **Skills** | `design-anti-slop`, `humanizer-pl`, `security-review-lite`, `video-pro`, `web-accessibility`, `web-launch-checklist`, `web-performance`, `workspace-git-review`, `workspace-verify`, `workspace-visual-qa` |
 
 ## How it works
 

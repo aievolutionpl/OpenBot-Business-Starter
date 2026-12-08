@@ -11,7 +11,7 @@ Reviews mail and calendar, picks out what is urgent, catches scheduling clashes 
 | **Won't do** | does not send messages or add or change meetings without owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: Claude Haiku 5.5) |
 | **Playbook** | `skills/jarvis-echo/SKILL.md` |
-| **Skills** | `humanizer-pl`, `workspace-report`, `workspace-backlog-triage`, `workspace-handoff` |
+| **Skills** | `humanizer-pl`, `inbox-triage`, `workspace-backlog-triage`, `workspace-continuity`, `workspace-handoff`, `workspace-plan`, `workspace-report` |
 
 ## How it works
 

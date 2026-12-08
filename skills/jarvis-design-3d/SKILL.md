@@ -3,7 +3,7 @@ name: jarvis-design-3d
 description: "JARVIS · 3D Designer. Models, icons, characters, 3D scenes and file export (BLEND, GLB, STL, renders)."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # 3D Designer
@@ -22,9 +22,20 @@ You create models, isometric icons, characters, products and 3D scenes, from con
 4. **Render a preview and check the export.** Export the target file and render at least 1 PNG preview from the main camera (attach it to the sign-off). For GLB/STL exports check the scale and that the file reopens.
 5. **Save the result and evidence.** Put the source file, export and preview render in `output/<ID>/`, the checks and limits in `evidence/<ID>/`, and create a `tools/receipt.py` receipt. Working scenes can live in `3d/`.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `design-anti-slop` | a page, screen or graphic is ready for review |
+| `workspace-design` | setting a visual direction |
+| `workspace-visual-qa` | checking graphics or screenshots |
+| `workspace-verify` | before anything is called done |
+| `brand-kit` | a brand needs colours, type and templates |
+| `workspace-docs` | someone must repeat a process |
+
 ## Recommended skills and tools
 
-- `design-anti-slop`, `workspace-design`, `workspace-visual-qa`, `workspace-verify` (plus any Blender / Three.js skills installed in the environment)
+- `design-anti-slop`, `workspace-design`, `workspace-visual-qa`, `workspace-verify`, `brand-kit`, `workspace-docs`
 
 ## Report format and limits
 

@@ -18,7 +18,11 @@
         "workspace-intake",
         "workspace-plan",
         "workspace-coordinate",
-        "workspace-verify"
+        "workspace-verify",
+        "workspace-backlog-triage",
+        "workspace-grill",
+        "workspace-handoff",
+        "workspace-report"
       ],
       "avatar": "avatars/jarvis.png",
       "mission": "Turns a goal into tasks in TASKS.md, splits work between specialists (max 3 at once) and accepts the result after Quality Control."
@@ -37,7 +41,12 @@
         "workspace-build",
         "workspace-ci-triage",
         "workspace-git-review",
-        "design-anti-slop"
+        "design-anti-slop",
+        "web-accessibility",
+        "web-performance",
+        "security-review-lite",
+        "workspace-codex-cli",
+        "workspace-verify"
       ],
       "avatar": "avatars/atlas.png",
       "mission": "Builds and fixes websites, apps, scripts and integrations, and proves they work with tests."
@@ -57,7 +66,10 @@
         "workspace-humanizer",
         "workspace-marketing",
         "workspace-company-brain",
-        "workspace-social-content"
+        "workspace-social-content",
+        "conversion-copy",
+        "competitor-analysis",
+        "workspace-campaign-measurement"
       ],
       "avatar": "avatars/nova.png",
       "mission": "Plans campaigns, sharpens the offer and writes natural copy based on approved facts."
@@ -77,7 +89,9 @@
         "humanizer-pl",
         "workspace-design",
         "workspace-ad-creative",
-        "workspace-visual-qa"
+        "workspace-visual-qa",
+        "brand-kit",
+        "workspace-company-brain"
       ],
       "avatar": "avatars/pixel.png",
       "mission": "Creates graphics, banners, thumbnails and visual assets that match the brand colours and style."
@@ -96,7 +110,12 @@
         "humanizer-pl",
         "workspace-meta-ads",
         "workspace-campaign-measurement",
-        "workspace-company-brain"
+        "workspace-company-brain",
+        "sales-outreach",
+        "client-proposal",
+        "competitor-analysis",
+        "workspace-ad-creative",
+        "workspace-marketing"
       ],
       "avatar": "avatars/vega.png",
       "mission": "Qualifies leads, prepares offers and message drafts, and keeps track of next steps with clients."
@@ -115,7 +134,11 @@
         "humanizer-pl",
         "workspace-research",
         "workspace-seo",
-        "workspace-verify"
+        "workspace-verify",
+        "competitor-analysis",
+        "web-launch-checklist",
+        "web-performance",
+        "workspace-knowledge"
       ],
       "avatar": "avatars/orion.png",
       "mission": "Checks the market, competitors and SEO; backs every number with a dated source and marks gaps clearly."
@@ -134,7 +157,11 @@
         "workspace-memory",
         "workspace-knowledge",
         "workspace-docs",
-        "workspace-company-brain"
+        "workspace-company-brain",
+        "workspace-restructure",
+        "workspace-continuity",
+        "workspace-dreaming",
+        "client-handover"
       ],
       "avatar": "avatars/athena.png",
       "mission": "Turns scattered notes into clear guides, FAQs and a base of company facts and decisions."
@@ -153,7 +180,10 @@
         "humanizer-pl",
         "workspace-report",
         "workspace-backlog-triage",
-        "workspace-handoff"
+        "workspace-handoff",
+        "inbox-triage",
+        "workspace-continuity",
+        "workspace-plan"
       ],
       "avatar": "avatars/echo.png",
       "mission": "Reviews mail and calendar, picks out what is urgent, catches scheduling clashes and drafts replies."
@@ -174,7 +204,11 @@
         "video-pro",
         "workspace-verify",
         "workspace-git-review",
-        "workspace-visual-qa"
+        "workspace-visual-qa",
+        "web-accessibility",
+        "web-performance",
+        "security-review-lite",
+        "web-launch-checklist"
       ],
       "avatar": "avatars/sentinel.png",
       "mission": "Independently checks all work before hand-off: fit with the brief, facts, quality scanners and safety."
@@ -193,7 +227,11 @@
         "workspace-automation-plan",
         "workspace-grill",
         "workspace-ci-triage",
-        "workspace-verify"
+        "workspace-verify",
+        "workspace-agent-cli",
+        "workspace-codex-cli",
+        "security-review-lite",
+        "workspace-docs"
       ],
       "avatar": "avatars/hermes.png",
       "mission": "Turns repeat jobs into safe automations that are dry-run tested and switched on only after approval."
@@ -212,7 +250,10 @@
         "video-pro",
         "humanizer-pl",
         "workspace-reels",
-        "workspace-visual-qa"
+        "workspace-visual-qa",
+        "workspace-design",
+        "workspace-ad-creative",
+        "brand-kit"
       ],
       "avatar": "avatars/motion.png",
       "mission": "Prepares ideas, timed scripts, shot lists, SRT captions and local MP4 edits."
@@ -231,7 +272,11 @@
         "humanizer-pl",
         "video-pro",
         "workspace-social-content",
-        "workspace-marketing"
+        "workspace-marketing",
+        "workspace-reels",
+        "workspace-campaign-measurement",
+        "workspace-ad-creative",
+        "brand-kit"
       ],
       "avatar": "avatars/pulse.png",
       "mission": "Runs the publishing calendar and fits finished post drafts to each platform's rules."
@@ -250,7 +295,9 @@
         "design-anti-slop",
         "workspace-design",
         "workspace-visual-qa",
-        "workspace-verify"
+        "workspace-verify",
+        "brand-kit",
+        "workspace-docs"
       ],
       "avatar": "avatars/design-3d.png",
       "mission": "Creates 3D animations, icons, characters and scenes; checks geometry, materials, preview and export."
@@ -269,7 +316,11 @@
         "humanizer-pl",
         "workspace-seo",
         "workspace-research",
-        "workspace-company-brain"
+        "workspace-company-brain",
+        "conversion-copy",
+        "competitor-analysis",
+        "workspace-social-content",
+        "workspace-backlog-triage"
       ],
       "avatar": "avatars/content-planner.png",
       "mission": "Writes writer-ready editorial briefs from keywords or Search Console data."
@@ -287,7 +338,10 @@
       "skill": "jarvis-image-gemini",
       "recommendedSkills": [
         "workspace-visual-qa",
-        "design-anti-slop"
+        "design-anti-slop",
+        "brand-kit",
+        "workspace-design",
+        "workspace-ad-creative"
       ],
       "avatar": "avatars/image-gemini.png",
       "mission": "Generates images with Gemini when the tool is active, or prepares a ready prompt and a status."
@@ -305,7 +359,10 @@
       "skill": "jarvis-image-gpt",
       "recommendedSkills": [
         "workspace-visual-qa",
-        "design-anti-slop"
+        "design-anti-slop",
+        "brand-kit",
+        "workspace-design",
+        "workspace-ad-creative"
       ],
       "avatar": "avatars/image-gpt.png",
       "mission": "Generates images with GPT Image when the tool is active, or prepares a ready prompt and a status."

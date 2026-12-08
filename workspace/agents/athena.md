@@ -11,7 +11,7 @@ Turns scattered notes into clear guides, FAQs and a base of company facts and de
 | **Won't do** | adds nothing of its own and never stores passwords or customer personal data |
 | **Model** | Inherited from the OpenBot profile (recommended: Claude Haiku 5.5) |
 | **Playbook** | `skills/jarvis-athena/SKILL.md` |
-| **Skills** | `workspace-memory`, `workspace-knowledge`, `workspace-docs`, `workspace-company-brain` |
+| **Skills** | `client-handover`, `workspace-company-brain`, `workspace-continuity`, `workspace-docs`, `workspace-dreaming`, `workspace-knowledge`, `workspace-memory`, `workspace-restructure` |
 
 ## How it works
 

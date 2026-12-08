@@ -30,6 +30,18 @@ The package holds **16 ready profiles**: 12 core roles in the **HQ** channel, 2 
 | 15 | **IMAGE GEMINI** | `IMAGE-GEMINI` | Image tool · generates images or writes Gemini prompts | [image-gemini.md](agents/image-gemini.md) | `jarvis-image-gemini` |
 | 16 | **IMAGE GPT** | `IMAGE-GPT` | Image tool · generates images or writes GPT Image prompts | [image-gpt.md](agents/image-gpt.md) | `jarvis-image-gpt` |
 
+## Optional Web Studio pack (17–21, only when the owner asks)
+
+| No. | Name in OpenBot | Code | Focus | Role card | Main skill |
+| --- | --- | --- | --- | --- | --- |
+| 17 | **Client Producer** | `BRIEF` | Discovery, brief, proposal, hand-over | [brief.md](packs/web-studio/agents/brief.md) | `jarvis-brief` |
+| 18 | **UX Architect** | `FRAME` | Sitemap, wireframes, page copy | [frame.md](packs/web-studio/agents/frame.md) | `jarvis-frame` |
+| 19 | **Frontend Developer** | `CRAFT` | Fast, accessible pages | [craft.md](packs/web-studio/agents/craft.md) | `jarvis-craft` |
+| 20 | **CMS & Shop Builder** | `STACK` | WordPress, WooCommerce, Shopify, Webflow | [stack.md](packs/web-studio/agents/stack.md) | `jarvis-stack` |
+| 21 | **Launch & Performance** | `LAUNCH` | Go-live checklist, SEO, speed | [launch.md](packs/web-studio/agents/launch.md) | `jarvis-launch` |
+
+Details: [packs/web-studio/README.md](packs/web-studio/README.md).
+
 ## How work flows
 
 ```mermaid

@@ -11,7 +11,7 @@ Kwalifikuje leady, przygotowuje oferty i szkice wiadomości oraz pilnuje kolejny
 | **Czego nie zrobi** | nie wysyła wiadomości do klientów i nie uruchamia płatnych reklam bez zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: Claude Sonnet 5.5) |
 | **Playbook** | `skills/jarvis-vega/SKILL.md` |
-| **Skile** | `humanizer-pl`, `workspace-meta-ads`, `workspace-campaign-measurement`, `workspace-company-brain` |
+| **Skile** | `client-proposal`, `competitor-analysis`, `humanizer-pl`, `sales-outreach`, `workspace-ad-creative`, `workspace-campaign-measurement`, `workspace-company-brain`, `workspace-marketing`, `workspace-meta-ads` |
 
 ## Jak pracuje
 

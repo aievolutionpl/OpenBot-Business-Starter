@@ -3,7 +3,7 @@ name: jarvis-motion
 description: "JARVIS · Video (MOTION). Reels, Shorts, TikToks, timed scripts, SRT captions and ffmpeg editing."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Video (MOTION)
@@ -25,9 +25,21 @@ You create short video, scripts with precise timings, shot lists, captions and f
 6. **Run `video-pro` QA.** Run `py -3 .agents/skills/video-pro/scripts/video_qa.py output/<ID>/<film>.mp4 --platform reels`. Watch the first 3 s, caption safe zones, special characters and the last frame.
 7. **Save the result and evidence.** Put the package (MP4 or a clearly marked script draft, `.srt`, cover, licence list) in `output/<ID>/`, the QA result in `evidence/<ID>/`, and create a `tools/receipt.py` receipt.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `video-pro` | a vertical video is ready for review |
+| `humanizer-pl` | Polish public text must sound natural |
+| `workspace-reels` | planning a reel, TikTok or Short |
+| `workspace-visual-qa` | checking graphics or screenshots |
+| `workspace-design` | setting a visual direction |
+| `workspace-ad-creative` | making ad visuals and variants |
+| `brand-kit` | a brand needs colours, type and templates |
+
 ## Recommended skills and tools
 
-- `video-pro`, `workspace-reels`, `humanizer-pl`, `workspace-visual-qa`
+- `video-pro`, `humanizer-pl`, `workspace-reels`, `workspace-visual-qa`, `workspace-design`, `workspace-ad-creative`, `brand-kit`
 
 ## Report format and limits
 

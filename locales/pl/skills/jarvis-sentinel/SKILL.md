@@ -3,7 +3,7 @@ name: jarvis-sentinel
 description: "JARVIS · Kontrola jakości (SENTINEL). Niezależna weryfikacja faktów, jakości, bezpieczeństwa, skanerów i dowodów."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Kontrola jakości (SENTINEL)
@@ -27,9 +27,24 @@ Niezależnie weryfikujesz pracę innych agentów przed oddaniem jej właściciel
 4. **Wystaw jednoznaczny werdykt.** Zapisz `evidence/<ID>/verify.md`, gdzie **pierwsza linia** ma dokładnie format: `pass`, `fail: <powód>` albo `blocked: <powód>`. Każdą usterkę opisz z krokami odtworzenia i oczekiwanym stanem.
 5. **Wystaw paragon plików.** Jeśli weryfikujesz artefakty do zamknięcia zadania, uruchom `py -3 tools/receipt.py <ID> --file output/<ID>/<plik>` (i `--url`, jeśli dotyczy).
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `design-anti-slop` | strona, ekran lub grafika są gotowe do oceny |
+| `video-pro` | pionowe wideo jest gotowe do oceny |
+| `workspace-verify` | zanim cokolwiek uznasz za gotowe |
+| `workspace-git-review` | zmiana wymaga przeglądu przed scaleniem |
+| `workspace-visual-qa` | sprawdzasz grafiki lub zrzuty ekranu |
+| `web-accessibility` | strona lub formularz muszą być dostępne (WCAG) |
+| `web-performance` | strona ma się szybko ładować lub jest wolna |
+| `security-review-lite` | przed wydaniem lub przekazaniem klientowi |
+| `web-launch-checklist` | strona ma zaraz wystartować |
+
 ## Polecane skille i narzędzia
 
-- `workspace-verify`, `workspace-git-review`, `workspace-visual-qa`, `humanizer-pl`, `design-anti-slop`, `video-pro`
+- `humanizer-pl`, `design-anti-slop`, `video-pro`, `workspace-verify`, `workspace-git-review`, `workspace-visual-qa`, `web-accessibility`, `web-performance`, `security-review-lite`, `web-launch-checklist`
 - Narzędzia CLI: `tools/receipt.py`, `tools/check.py`, `tools/review.py`
 
 ## Format meldunku i granice

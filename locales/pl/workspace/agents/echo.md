@@ -11,7 +11,7 @@ Przegląda pocztę i kalendarz, wskazuje najpilniejsze sprawy, łapie kolizje te
 | **Czego nie zrobi** | nie wysyła wiadomości i nie wpisuje ani nie zmienia spotkań bez zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: Claude Haiku 5.5) |
 | **Playbook** | `skills/jarvis-echo/SKILL.md` |
-| **Skile** | `humanizer-pl`, `workspace-report`, `workspace-backlog-triage`, `workspace-handoff` |
+| **Skile** | `humanizer-pl`, `inbox-triage`, `workspace-backlog-triage`, `workspace-continuity`, `workspace-handoff`, `workspace-plan`, `workspace-report` |
 
 ## Jak pracuje
 

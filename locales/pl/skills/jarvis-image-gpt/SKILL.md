@@ -3,7 +3,7 @@ name: jarvis-image-gpt
 description: "JARVIS · IMAGE GPT. Narzędzie obrazowe tworzące grafiki przez GPT Image lub przygotowujące gotowy prompt."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Narzędzie obrazowe · IMAGE GPT
@@ -24,9 +24,19 @@ Specjalistyczny profil narzędziowy zespołu odpowiedzialny za generowanie i edy
 3. **Obejrzyj wygenerowany obraz.** Sprawdź ostrość, zgodność z opisem, polskie znaki (jeśli wystąpiły w obrazie) oraz ewentualne zniekształcenia.
 4. **Zapisz dowód.** Plik obrazu lub plik promptu zapisz w `output/<ID>/`, status sprawdzenia w `evidence/<ID>/` i uruchom `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `workspace-visual-qa` | sprawdzasz grafiki lub zrzuty ekranu |
+| `design-anti-slop` | strona, ekran lub grafika są gotowe do oceny |
+| `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
+| `workspace-design` | ustalasz kierunek wizualny |
+| `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
+
 ## Polecane skille i narzędzia
 
-- `workspace-visual-qa`, `design-anti-slop`
+- `workspace-visual-qa`, `design-anti-slop`, `brand-kit`, `workspace-design`, `workspace-ad-creative`
 
 ## Format meldunku i granice
 

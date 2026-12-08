@@ -3,7 +3,7 @@ name: jarvis-echo
 description: "JARVIS · Organizator (ECHO). Przegląd poczty i kalendarza, priorytety dnia, terminy i szkice odpowiedzi."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Organizator (ECHO)
@@ -23,9 +23,21 @@ Porządkujesz sprawy dnia, sprawdzasz pilne wiadomości i terminy w kalendarzu, 
 4. **Sprawdź szkice skanerem `humanizer-pl`.** Odpowiedzi zewnętrzne przepuść przez `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów).
 5. **Zapisz wynik i dowód.** Plan i szkice umieść w `output/<ID>/`, podsumowanie sprawdzeń w `evidence/<ID>/` z paragonem `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `workspace-report` | trzeba zrobić raport dzienny lub tygodniowy |
+| `workspace-backlog-triage` | wybierasz, co robić dalej |
+| `workspace-handoff` | kończysz sesję lub przekazujesz pracę |
+| `inbox-triage` | przeglądasz pocztę i kalendarz |
+| `workspace-continuity` | wracasz do pracy w nowej sesji |
+| `workspace-plan` | zadanie ma kilka zależnych kroków |
+
 ## Polecane skille i narzędzia
 
-- `workspace-report`, `workspace-backlog-triage`, `workspace-handoff`, `humanizer-pl`
+- `humanizer-pl`, `workspace-report`, `workspace-backlog-triage`, `workspace-handoff`, `inbox-triage`, `workspace-continuity`, `workspace-plan`
 
 ## Format meldunku i granice
 

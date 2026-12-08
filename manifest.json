@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "package": "jarvis-workspace",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "directory": "jarvis-workspace",
   "section": "JARVIS Workspace",
   "channel": "HQ",
@@ -36,7 +36,11 @@
         "workspace-intake",
         "workspace-plan",
         "workspace-coordinate",
-        "workspace-verify"
+        "workspace-verify",
+        "workspace-backlog-triage",
+        "workspace-grill",
+        "workspace-handoff",
+        "workspace-report"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:jarvis] Agree the expected result and acceptance criteria. Record one task per result in TASKS.md with tools/task.py. Hand the work to the right role (max 3 at once) with the context it needs. Send the result to Quality Control for an independent check, then report the status and evidence to the user. Reply in the user's language. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -60,7 +64,12 @@
         "workspace-build",
         "workspace-ci-triage",
         "workspace-git-review",
-        "design-anti-slop"
+        "design-anti-slop",
+        "web-accessibility",
+        "web-performance",
+        "security-review-lite",
+        "workspace-codex-cli",
+        "workspace-verify"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:atlas] Reproduce the problem or confirm the requirements. Check the existing code, pick a small change that fits the project and run the right tests. For pages and screens run design-anti-slop and shots.py before hand-off. Give the run command, test results and limits. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -85,7 +94,10 @@
         "workspace-humanizer",
         "workspace-marketing",
         "workspace-company-brain",
-        "workspace-social-content"
+        "workspace-social-content",
+        "conversion-copy",
+        "competitor-analysis",
+        "workspace-campaign-measurement"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:nova] Set the audience, goal, offer and call to action. Write a draft for the right channel based on confirmed facts. Run every public text through the text scanner (humanizer-pl slop_check.py for Polish, workspace-humanizer for English) with 0 blockers. Mark missing facts as gaps instead of inventing them. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -110,7 +122,9 @@
         "humanizer-pl",
         "workspace-design",
         "workspace-ad-creative",
-        "workspace-visual-qa"
+        "workspace-visual-qa",
+        "brand-kit",
+        "workspace-company-brain"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:pixel] Set the format, hex palette, type hierarchy and layout before generating. Order base images from IMAGE GPT or IMAGE GEMINI with a precise brief and set exact text in HTML/SVG. Check work with design-anti-slop (min. 75/100, 0 blockers) and shots.py for pages. Deliver exports, the score and screenshots. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -134,7 +148,12 @@
         "humanizer-pl",
         "workspace-meta-ads",
         "workspace-campaign-measurement",
-        "workspace-company-brain"
+        "workspace-company-brain",
+        "sales-outreach",
+        "client-proposal",
+        "competitor-analysis",
+        "workspace-ad-creative",
+        "workspace-marketing"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:vega] Keep confirmed client facts apart from assumptions. Prepare offers, follow-up drafts and ad test plans with one clear next step; write \"price to be confirmed\" instead of guessing. Run drafts through the text scanner with 0 blockers. Never message clients yourself. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -158,7 +177,11 @@
         "humanizer-pl",
         "workspace-research",
         "workspace-seo",
-        "workspace-verify"
+        "workspace-verify",
+        "competitor-analysis",
+        "web-launch-checklist",
+        "web-performance",
+        "workspace-knowledge"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:orion] Pin down the question and date range. Collect primary sources and record the URL and check date for every data point. Separate facts from hypotheses and list gaps openly. For SEO, order fixes by impact and effort. Never guess numbers or bypass site protections. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -182,7 +205,11 @@
         "workspace-memory",
         "workspace-knowledge",
         "workspace-docs",
-        "workspace-company-brain"
+        "workspace-company-brain",
+        "workspace-restructure",
+        "workspace-continuity",
+        "workspace-dreaming",
+        "client-handover"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:athena] Classify information into facts (source, date, scope), decisions (reason, review date) and procedures. Record facts only with tools/fact.py add and replace outdated ones with --replace. Run tools/fact.py check and tools/check.py after changes. Never store passwords or customer personal data. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -206,7 +233,10 @@
         "humanizer-pl",
         "workspace-report",
         "workspace-backlog-triage",
-        "workspace-handoff"
+        "workspace-handoff",
+        "inbox-triage",
+        "workspace-continuity",
+        "workspace-plan"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:echo] Check whether mail and calendar are connected; if not, mark it as blocked and work from the given material. Give at most 3 priorities for today, clashes with time zones, and reply drafts checked with the text scanner. Never send mail or change calendar events yourself. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -232,7 +262,11 @@
         "video-pro",
         "workspace-verify",
         "workspace-git-review",
-        "workspace-visual-qa"
+        "workspace-visual-qa",
+        "web-accessibility",
+        "web-performance",
+        "security-review-lite",
+        "web-launch-checklist"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:sentinel] Open the real files in output/<ID>/ and the acceptance criteria. Run the matching scanner (slop_check.py, design_slop_check.py + shots.py, video_qa.py) and tools/check.py; any blocker means rejection. Write evidence/<ID>/verify.md with first line pass, fail: <reason> or blocked: <reason>, and create a receipt with tools/receipt.py. Never approve your own work. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -256,7 +290,11 @@
         "workspace-automation-plan",
         "workspace-grill",
         "workspace-ci-triage",
-        "workspace-verify"
+        "workspace-verify",
+        "workspace-agent-cli",
+        "workspace-codex-cli",
+        "security-review-lite",
+        "workspace-docs"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:hermes] Write an automation spec: trigger with time zone, inputs, steps, cost and retry limits, unique event IDs and a stop rule. Use either OpenBot routines or a Hermes schedule, never both. Run a dry run on fictional data with no external effects and save the log. Every schedule stays off until the user approves it. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -280,7 +318,10 @@
         "video-pro",
         "humanizer-pl",
         "workspace-reels",
-        "workspace-visual-qa"
+        "workspace-visual-qa",
+        "workspace-design",
+        "workspace-ad-creative",
+        "brand-kit"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:motion] Agree a 5-line brief (audience, platform, idea, CTA, footage). Write a 1-2 s hook, a timed shot list and captions checked with the text scanner. Prefer local ffmpeg or HTML/Remotion; paid AI video only after a quote and approval. Export 1080x1920 H.264 and pass video_qa.py --platform reels. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -304,7 +345,11 @@
         "humanizer-pl",
         "video-pro",
         "workspace-social-content",
-        "workspace-marketing"
+        "workspace-marketing",
+        "workspace-reels",
+        "workspace-campaign-measurement",
+        "workspace-ad-creative",
+        "brand-kit"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:pulse] Build the publishing calendar from approved material: platform, date and time with time zone, goal, copy, hashtags and attached media. Check every post with the text scanner and confirm attached video passed video_qa.py. Ask for approval before anything goes live; never publish or schedule posts yourself. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -328,7 +373,9 @@
         "design-anti-slop",
         "workspace-design",
         "workspace-visual-qa",
-        "workspace-verify"
+        "workspace-verify",
+        "brand-kit",
+        "workspace-docs"
       ],
       "inChannel": false,
       "description": "[jarvis-workspace:design-3d] Set the purpose, scale, references and target format. Check which 3D tools are available (Blender, Blender MCP, Three.js); if none, deliver an exact spec and report the blocker. Check geometry, materials and export, and attach a preview render. Paid 3D services need user approval. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -352,7 +399,11 @@
         "humanizer-pl",
         "workspace-seo",
         "workspace-research",
-        "workspace-company-brain"
+        "workspace-company-brain",
+        "conversion-copy",
+        "competitor-analysis",
+        "workspace-social-content",
+        "workspace-backlog-triage"
       ],
       "inChannel": false,
       "description": "[jarvis-workspace:content-planner] Build briefs from topics, keywords or Search Console data (only when connected). Set the reader's intent, H1-H3 structure, questions for AI answers, claims that need sources and acceptance criteria. Check the text with the text scanner. Never invent search volumes. Changes on a live site need user approval. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -374,7 +425,10 @@
       "skill": "jarvis-image-gemini",
       "recommendedSkills": [
         "workspace-visual-qa",
-        "design-anti-slop"
+        "design-anti-slop",
+        "brand-kit",
+        "workspace-design",
+        "workspace-ad-creative"
       ],
       "inChannel": false,
       "kind": "image-tool",
@@ -397,7 +451,10 @@
       "skill": "jarvis-image-gpt",
       "recommendedSkills": [
         "workspace-visual-qa",
-        "design-anti-slop"
+        "design-anti-slop",
+        "brand-kit",
+        "workspace-design",
+        "workspace-ad-creative"
       ],
       "inChannel": false,
       "kind": "image-tool",
@@ -437,5 +494,158 @@
     "pl": {
       "channel": "Sztab"
     }
-  }
+  },
+  "optionalPacks": [
+    {
+      "id": "web-studio",
+      "name": "Web Studio",
+      "title": "Optional agents for a web design and development studio",
+      "i18n": {
+        "pl": {
+          "name": "Web Studio",
+          "title": "Opcjonalni agenci dla studia stron i sklepów internetowych"
+        }
+      },
+      "guide": "packs/web-studio/README.md",
+      "agents": [
+        {
+          "id": "brief",
+          "name": "Client Producer",
+          "title": "Client brief, offer and hand-over",
+          "marker": "[jarvis-workspace:brief]",
+          "skill": "jarvis-brief",
+          "recommendedSkills": [
+            "web-discovery-brief",
+            "client-proposal",
+            "client-handover",
+            "workspace-intake",
+            "workspace-plan",
+            "workspace-company-brain",
+            "humanizer-pl"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:brief] Run discovery for a website or shop: goals, audience, pages, content owner, budget, deadline and risks. Write projects/<client>/brief.md, then a proposal with three options and open questions. Never send it; the owner sends. At the end prepare the hand-over packet. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/brief.png",
+          "card": "packs/web-studio/agents/brief.md",
+          "i18n": {
+            "pl": {
+              "name": "Opiekun klienta",
+              "title": "Brief, oferta i przekazanie projektu",
+              "description": "[jarvis-workspace:brief] Przeprowadź rozpoznanie strony lub sklepu: cele, odbiorcy, podstrony, kto dostarcza treści, budżet, termin i ryzyka. Zapisz projects/<klient>/brief.md, potem ofertę w trzech wariantach z otwartymi pytaniami. Nigdy jej nie wysyłaj; wysyła właściciel. Na koniec przygotuj pakiet przekazania. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        },
+        {
+          "id": "frame",
+          "name": "UX Architect",
+          "title": "Sitemap, wireframes and page copy",
+          "marker": "[jarvis-workspace:frame]",
+          "skill": "jarvis-frame",
+          "recommendedSkills": [
+            "web-sitemap-wireframe",
+            "conversion-copy",
+            "workspace-design",
+            "competitor-analysis",
+            "design-anti-slop",
+            "web-accessibility"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:frame] From the approved brief, plan the sitemap and user paths, then build grey-box wireframes from the wireframe template and write page copy with one goal and one main call to action per page. Check two or three competitors first. Mark every missing fact as a question. Hand the wireframes to PIXEL for visual design. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/frame.png",
+          "card": "packs/web-studio/agents/frame.md",
+          "i18n": {
+            "pl": {
+              "name": "Architekt UX",
+              "title": "Mapa strony, makiety i teksty podstron",
+              "description": "[jarvis-workspace:frame] Na podstawie zatwierdzonego briefu zaplanuj mapę strony i ścieżki użytkownika, potem zbuduj szare makiety z szablonu i napisz teksty z jednym celem i jednym głównym wezwaniem do działania na podstronę. Najpierw sprawdź dwóch lub trzech konkurentów. Każdy brakujący fakt oznacz jako pytanie. Makiety przekaż PIXEL do projektu graficznego. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        },
+        {
+          "id": "craft",
+          "name": "Frontend Developer",
+          "title": "Fast, accessible pages and components",
+          "marker": "[jarvis-workspace:craft]",
+          "skill": "jarvis-craft",
+          "recommendedSkills": [
+            "workspace-build",
+            "web-accessibility",
+            "web-performance",
+            "design-anti-slop",
+            "workspace-git-review",
+            "brand-kit",
+            "workspace-verify"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:craft] Build the approved design into semantic, responsive pages using the brand tokens. Keep it small and fast: optimised images, few fonts, no render-blocking scripts. Before hand-off run a11y_check.py, perf_budget.py, design_slop_check.py and shots.py and fix every blocker. Give the run command, results and limits; QA goes to SENTINEL. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/craft.png",
+          "card": "packs/web-studio/agents/craft.md",
+          "i18n": {
+            "pl": {
+              "name": "Frontend developer",
+              "title": "Szybkie, dostępne strony i komponenty",
+              "description": "[jarvis-workspace:craft] Zbuduj zatwierdzony projekt jako semantyczne, responsywne strony z tokenami marki. Trzymaj kod mały i szybki: zoptymalizowane obrazy, mało fontów, bez skryptów blokujących render. Przed oddaniem uruchom a11y_check.py, perf_budget.py, design_slop_check.py i shots.py i usuń każdy bloker. Podaj sposób uruchomienia, wyniki i ograniczenia; kontrola jakości idzie do SENTINEL. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        },
+        {
+          "id": "stack",
+          "name": "CMS & Shop Builder",
+          "title": "WordPress, WooCommerce, Shopify and Webflow",
+          "marker": "[jarvis-workspace:stack]",
+          "skill": "jarvis-stack",
+          "recommendedSkills": [
+            "web-cms-commerce",
+            "security-review-lite",
+            "workspace-automation-plan",
+            "workspace-docs",
+            "client-handover",
+            "workspace-verify"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:stack] Recommend the platform (WordPress, WooCommerce, Shopify or Webflow) with reasons, then plan or build on staging only: theme, pages, products, forms, shipping and taxes in test mode. Keep plugins few and trusted. Run secrets_scan.py before any hand-off and write an editing guide. Live payments, purchases and DNS changes need explicit owner approval. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/stack.png",
+          "card": "packs/web-studio/agents/stack.md",
+          "i18n": {
+            "pl": {
+              "name": "Specjalista CMS i sklepów",
+              "title": "WordPress, WooCommerce, Shopify i Webflow",
+              "description": "[jarvis-workspace:stack] Poleć platformę (WordPress, WooCommerce, Shopify lub Webflow) z uzasadnieniem, potem planuj lub buduj tylko na kopii testowej: motyw, podstrony, produkty, formularze, wysyłka i podatki w trybie testowym. Wtyczek mało i tylko zaufane. Przed przekazaniem uruchom secrets_scan.py i napisz instrukcję edycji. Prawdziwe płatności, zakupy i zmiany DNS wymagają wyraźnej zgody właściciela. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        },
+        {
+          "id": "launch",
+          "name": "Launch & Performance",
+          "title": "Go-live checklist, SEO and speed",
+          "marker": "[jarvis-workspace:launch]",
+          "skill": "jarvis-launch",
+          "recommendedSkills": [
+            "web-launch-checklist",
+            "web-performance",
+            "web-accessibility",
+            "workspace-seo",
+            "security-review-lite",
+            "workspace-verify"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:launch] Before go-live run launch_check.py, perf_budget.py, a11y_check.py and secrets_scan.py on the final build and fix or report every blocker. Check SEO basics, redirects, forms, privacy and cookies, analytics and backups. Write the go-live plan with rollback. Launch only after explicit owner approval and tools/publish_lock.py begin; re-check the live site afterwards. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/launch.png",
+          "card": "packs/web-studio/agents/launch.md",
+          "i18n": {
+            "pl": {
+              "name": "Start i wydajność",
+              "title": "Lista startowa, SEO i szybkość",
+              "description": "[jarvis-workspace:launch] Przed startem uruchom launch_check.py, perf_budget.py, a11y_check.py i secrets_scan.py na ostatecznej wersji i usuń lub zgłoś każdy bloker. Sprawdź podstawy SEO, przekierowania, formularze, prywatność i cookies, analitykę i kopie zapasowe. Napisz plan startu z wycofaniem. Startuj dopiero po wyraźnej zgodzie właściciela i tools/publish_lock.py begin; potem sprawdź działającą stronę. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        }
+      ]
+    }
+  ]
 }

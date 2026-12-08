@@ -45,10 +45,10 @@
 <path d="M687 332V360" stroke="#FF5A7A" stroke-width="2" stroke-dasharray="4 5"/>
 <rect x="566" y="360" width="246" height="150" rx="16" fill="#0B0E12" stroke="#FF5A7A" stroke-opacity=".75" stroke-width="1.6"/>
 <circle cx="588" cy="386" r="5" fill="#FF5A7A"/>
-<text x="604" y="392" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#F4F7F6" text-anchor="start">55 skilli, 3 skanery QA</text>
+<text x="604" y="392" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#F4F7F6" text-anchor="start">74 skille, 3 skanery QA</text>
 <text x="586" y="424" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#B9C6CC" text-anchor="start">skills/jarvis-* ·</text>
 <text x="586" y="443" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#B9C6CC" text-anchor="start">.agents/skills/ · route.py</text>
-<text x="586" y="470" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#FF5A7A" text-anchor="start">16 ról + 36 procesowych +</text>
+<text x="586" y="470" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#FF5A7A" text-anchor="start">21 ról + 50 procesowych +</text>
 <text x="586" y="489" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#FF5A7A" text-anchor="start">humanizer / design / video</text>
 <path d="M946 332V360" stroke="#3DA9FF" stroke-width="2" stroke-dasharray="4 5"/>
 <rect x="825" y="360" width="246" height="150" rx="16" fill="#0B0E12" stroke="#3DA9FF" stroke-opacity=".75" stroke-width="1.6"/>

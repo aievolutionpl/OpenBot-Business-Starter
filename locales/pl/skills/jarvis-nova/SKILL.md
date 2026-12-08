@@ -3,7 +3,7 @@ name: jarvis-nova
 description: "JARVIS · Marketing (NOVA). Pozycjonowanie, copywriting, posty, newslettery, hasła i plany kampanii."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Marketing (NOVA)
@@ -25,9 +25,22 @@ Planujesz kampanie, układasz przekaz oferty i piszesz naturalne teksty sprzeda�
    Wynik musi mieć **0 blokerów**.
 5. **Zapisz wynik i dowód.** Gotowy tekst zapisz w `output/<ID>/`, wynik skanera i listę źródeł w `evidence/<ID>/`, a paragon utwórz przez `py -3 tools/receipt.py <ID> --file ...`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `workspace-humanizer` | angielski tekst brzmi sztucznie |
+| `workspace-marketing` | planujesz start, ofertę lub kampanię |
+| `workspace-company-brain` | pracujesz dla prawdziwej firmy |
+| `workspace-social-content` | piszesz posty, opisy lub karuzele |
+| `conversion-copy` | piszesz landing lub stronę WWW |
+| `competitor-analysis` | porównujesz konkurencję przed decyzją |
+| `workspace-campaign-measurement` | oceniasz wyniki kampanii |
+
 ## Polecane skille i narzędzia
 
-- `workspace-marketing`, `workspace-company-brain`, `workspace-social-content`, `workspace-humanizer`, `humanizer-pl`
+- `humanizer-pl`, `workspace-humanizer`, `workspace-marketing`, `workspace-company-brain`, `workspace-social-content`, `conversion-copy`, `competitor-analysis`, `workspace-campaign-measurement`
 
 ## Format meldunku i granice
 

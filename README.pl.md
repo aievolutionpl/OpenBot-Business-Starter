@@ -1,16 +1,16 @@
-<p align="center"><img src="assets/readme/hero.pl.png" alt="OpenBot Business Starter: jeden link, cała firma AI. 16 agentów, 55 skilli, bramka jakości." width="100%"></p>
+<p align="center"><img src="assets/readme/hero.pl.png" alt="OpenBot Business Starter: jeden link, cała firma AI. 16 agentów + 5 opcjonalnych, 74 skille, bramka jakości." width="100%"></p>
 
 <p align="center"><a href="README.md">English</a> · <b>Polski</b></p>
 
 <h1 align="center">OpenBot Business Starter</h1>
 
-<p align="center"><b>Pierwszy plugin do <a href="https://openbot.run">OpenBot</a>. Wklejasz jeden link i masz całą firmę gotową do pracy.</b><br>16 agentów z portretami, 55 skilli, 3 automatyczne skanery jakości, wspólna pamięć, 9 narzędzi CLI, lokalny dashboard i tło Black Dots. Domyślnie po angielsku, polski wbudowany.</p>
+<p align="center"><b>Pierwszy plugin do <a href="https://openbot.run">OpenBot</a>. Wklejasz jeden link i masz całą firmę gotową do pracy.</b><br>16 agentów z portretami, opcjonalny pakiet 5 agentów Web Studio, 74 skille, 3 automatyczne skanery jakości, wspólna pamięć, 9 narzędzi CLI, lokalny dashboard i tło Black Dots. Domyślnie po angielsku, polski wbudowany.</p>
 
 <p align="center">
   <a href="https://openbot.run"><img alt="Dla OpenBot" src="https://img.shields.io/badge/dla-OpenBot-7EE8C8?style=flat-square&labelColor=0b0e12"></a>
-  <img alt="Wersja 1.1.0" src="https://img.shields.io/badge/wersja-1.1.0-3DA9FF?style=flat-square&labelColor=0b0e12">
+  <img alt="Wersja 1.2.0" src="https://img.shields.io/badge/wersja-1.2.0-3DA9FF?style=flat-square&labelColor=0b0e12">
   <img alt="16 agentów" src="https://img.shields.io/badge/agenci-16-3BE37A?style=flat-square&labelColor=0b0e12">
-  <img alt="55 skilli" src="https://img.shields.io/badge/skille-55-F5C542?style=flat-square&labelColor=0b0e12">
+  <img alt="74 skille" src="https://img.shields.io/badge/skille-74-F5C542?style=flat-square&labelColor=0b0e12">
   <img alt="Języki EN i PL" src="https://img.shields.io/badge/j%C4%99zyki-EN%20%C2%B7%20PL-B45CFF?style=flat-square&labelColor=0b0e12">
   <a href="LICENSE"><img alt="Licencja MIT" src="https://img.shields.io/badge/licencja-MIT-FF5A7A?style=flat-square&labelColor=0b0e12"></a>
 </p>
@@ -43,7 +43,7 @@ Wklej to do czatu lokalnego agenta OpenBot (potrzebuje dostępu do terminala i n
 ```text
 Zainstaluj plugin OpenBot Business Starter z https://github.com/aievolutionpl/OpenBot-Business-Starter.
 Przeczytaj SKILL.md, INSTALL.pl.md i manifest.json z pobranego commita. Użyj wersji polskiej (--lang pl).
-Przygotuj wspólny folder jarvis-workspace, zainstaluj 55 skilli, utwórz 16 agentów z portretami,
+Przygotuj wspólny folder jarvis-workspace, zainstaluj 74 skille, utwórz 16 agentów z portretami,
 kanał Sztab, sekcję JARVIS Workspace i tło Black Dots, a potem uruchom test gotowości.
 Zachowaj moje istniejące pliki i profile. Żadnych harmonogramów ani płatnych akcji bez mojej zgody.
 ```
@@ -53,7 +53,7 @@ Zachowaj moje istniejące pliki i profile. Żadnych harmonogramów ani płatnych
 ### Co dzieje się po wklejeniu
 
 1. **Bezpieczny podgląd.** Agent klonuje repo do swojego workspace'u i uruchamia `install_files.py --shared "<Shared>" --lang pl` na sucho. Nic jeszcze nie jest zapisywane.
-2. **Wspólny folder.** Z `--apply` (i `--claude`, jeśli używasz też Claude Code) tworzy `jarvis-workspace`: strukturę folderów, pamięć, 9 narzędzi CLI, dashboard i wszystkie **55 skilli** (16 playbooków ról + 36 skilli procesowych + 3 skanery QA).
+2. **Wspólny folder.** Z `--apply` (i `--claude`, jeśli używasz też Claude Code) tworzy `jarvis-workspace`: strukturę folderów, pamięć, 9 narzędzi CLI, dashboard i wszystkie **74 skille** (21 playbooków ról + 50 skilli procesowych + 3 skanery QA).
 3. **16 agentów OpenBot.** Tworzy brakujące profile (istniejące rozpoznaje po `marker`), wgrywa portrety, podpina skille, zakłada kanał **Sztab** (12 ról głównych) i sekcję **JARVIS Workspace** oraz ustawia tło **Black Dots**.
 4. **Test gotowości.** **Kierownik Jarvis** zleca **Marketingowi** bezpieczne zadanie próbne (szkic posta dla fikcyjnej kawiarni Kłos). **Kontrola jakości** sprawdza je skanerem tekstu i zamyka paragonem. Dostajesz raport z dowodami.
 
@@ -104,7 +104,19 @@ Każdy agent ma portret w [assets/avatars/](assets/avatars/), kartę roli w [loc
 | <img src="assets/avatars/image-gemini.png" alt="IMAGE GEMINI" width="52"> | **IMAGE GEMINI**<br>`IMAGE-GEMINI` | Narzędzie obrazowe na Gemini. Zwraca obraz albo gotowy prompt i status, gdy generator nie jest podłączony. | `jarvis-image-gemini` |
 | <img src="assets/avatars/image-gpt.png" alt="IMAGE GPT" width="52"> | **IMAGE GPT**<br>`IMAGE-GPT` | Narzędzie obrazowe na GPT Image. Zwraca obraz albo gotowy prompt i status, gdy generator nie jest podłączony. | `jarvis-image-gpt` |
 
-Gdy zespół przejdzie test gotowości, możesz dodać opcjonalne role z [OPTIONAL_AGENT.md](locales/pl/workspace/OPTIONAL_AGENT.md): `LEDGER` (finanse), `CARE` (obsługa klienta), `COACH` (kursy) i `METRIC` (KPI).
+### Opcjonalny pakiet Web Studio (5, tworzony tylko na Twoją prośbę)
+
+Dla firmy, która buduje strony i sklepy internetowe. Domyślnie wyłączony; zobacz [przewodnik pakietu](locales/pl/workspace/packs/web-studio/README.md).
+
+| | Agent | Co robi | Playbook i testy |
+| :---: | --- | --- | --- |
+| <img src="assets/avatars/brief.png" alt="Opiekun klienta" width="52"> | **Opiekun klienta**<br>`BRIEF` | Rozpoznanie, jasny brief, oferta w trzech wariantach (nigdy nie wysyła jej sam) i przekazanie klientowi. | `jarvis-brief` · `web-discovery-brief` |
+| <img src="assets/avatars/frame.png" alt="Architekt UX" width="52"> | **Architekt UX**<br>`FRAME` | Mapa strony, ścieżki użytkownika, szare makiety i teksty, które sprzedają. | `jarvis-frame` · `web-sitemap-wireframe` |
+| <img src="assets/avatars/craft.png" alt="Frontend developer" width="52"> | **Frontend developer**<br>`CRAFT` | Szybkie, dostępne i responsywne strony z zatwierdzonego projektu. | `jarvis-craft` · `a11y_check.py` · `perf_budget.py` |
+| <img src="assets/avatars/stack.png" alt="Specjalista CMS i sklepów" width="52"> | **Specjalista CMS i sklepów**<br>`STACK` | WordPress, WooCommerce, Shopify lub Webflow, najpierw na kopii testowej. | `jarvis-stack` · `secrets_scan.py` |
+| <img src="assets/avatars/launch.png" alt="Start i wydajność" width="52"> | **Start i wydajność**<br>`LAUNCH` | Lista startowa, podstawy SEO i szybkość; start dopiero po Twojej zgodzie. | `jarvis-launch` · `launch_check.py` |
+
+Przepływ: `BRIEF → FRAME → PIXEL → CRAFT lub STACK → SENTINEL → LAUNCH → BRIEF`. Możesz też dodać własne role z [OPTIONAL_AGENT.md](locales/pl/workspace/OPTIONAL_AGENT.md), np. `LEDGER` (finanse), `CARE` (obsługa klienta), `COACH` (kursy) albo `METRIC` (KPI).
 
 ---
 
@@ -120,8 +132,8 @@ jarvis-workspace/
 ├── START_HERE.md, TEAM.md            # Przewodnik właściciela i mapa 16 agentów
 ├── ACTIVE_CONTEXT.md, TASKS.md       # Bieżący stan i tablica zadań z bramką QA
 ├── agents/                           # 16 kart ról (jarvis.md ... image-gpt.md)
-├── skills/                           # 16 playbooków ról (jarvis-*)
-├── .agents/skills/                   # 39 skilli (36 procesowych + 3 skanery QA)
+├── skills/                           # 21 playbooków ról (16 + 5 Web Studio)
+├── .agents/skills/                   # 53 skille (50 procesowych + 3 skanery QA)
 ├── memory/                           # FACTS.md (indeks), DECISIONS.md, SOP.md, ACTIVITY.json
 ├── templates/                        # Szablony briefu, zadania, przekazania, decyzji i raportu
 ├── projects/, output/, evidence/     # Briefy, wyniki i dowody pod jednym ID zadania
@@ -225,7 +237,7 @@ Po instalacji wypróbuj bezpieczne zadanie, bez kosztów i bez wysyłania czegok
 
 ## Status
 
-- **Testowane automatycznie** (`python -m unittest discover -s tests -v`, w CI na Windows i Linux z Pythonem 3.10 i 3.12): spójność manifestu, format wszystkich 55 skilli, 16 unikalnych portretów, pliki tła, instalacja angielska i polska, zgodność polskiej nakładki z angielską bazą, powtarzalna i równoległa instalacja, brak sekretów i zaszytych ścieżek użytkownika, narzędzia CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`), skanery `humanizer-pl` i `design-anti-slop` oraz dashboard czytający 16 profili.
+- **Testowane automatycznie** (`python -m unittest discover -s tests -v`, w CI na Windows i Linux z Pythonem 3.10 i 3.12): spójność manifestu, format wszystkich 74 skilli, 21 unikalnych portretów, opcjonalny pakiet Web Studio, skrypty kontroli stron, pliki tła, instalacja angielska i polska, zgodność polskiej nakładki z angielską bazą, powtarzalna i równoległa instalacja, brak sekretów i zaszytych ścieżek użytkownika, narzędzia CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`), skanery `humanizer-pl` i `design-anti-slop` oraz dashboard czytający 16 profili.
 - **Jeszcze niezweryfikowane:** pełne przejście jednego promptu, które tworzy 16 natywnych agentów i kanał na czystej instancji OpenBot, oraz natywny „import pluginu” w OpenBot. Jeśli instalacja gdzieś stanie, otwórz issue.
 
 ---

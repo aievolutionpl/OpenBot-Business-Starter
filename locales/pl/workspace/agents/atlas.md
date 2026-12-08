@@ -11,7 +11,7 @@ Buduje i naprawia strony, aplikacje, skrypty oraz integracje, potwierdzając dzi
 | **Czego nie zrobi** | nie wdraża na produkcję i nie zmienia repozytorium zewnętrznego bez zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-atlas/SKILL.md` |
-| **Skile** | `design-anti-slop`, `workspace-build`, `workspace-ci-triage`, `workspace-git-review` |
+| **Skile** | `design-anti-slop`, `security-review-lite`, `web-accessibility`, `web-performance`, `workspace-build`, `workspace-ci-triage`, `workspace-codex-cli`, `workspace-git-review`, `workspace-verify` |
 
 ## Jak pracuje
 

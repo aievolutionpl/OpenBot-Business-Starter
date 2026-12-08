@@ -3,7 +3,7 @@ name: jarvis-echo
 description: "JARVIS · Organizer (ECHO). Mail and calendar review, daily priorities, deadlines and reply drafts."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Organizer (ECHO)
@@ -23,9 +23,21 @@ You sort the day's business, check urgent messages and calendar dates, catch cla
 4. **Run the text scanner.** Check external replies with `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file>` (0 blockers). For English copy, also apply `workspace-humanizer`.
 5. **Save the result and evidence.** Put the plan and drafts in `output/<ID>/` and the check summary in `evidence/<ID>/` with a `tools/receipt.py` receipt.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `humanizer-pl` | Polish public text must sound natural |
+| `workspace-report` | a daily or weekly status is due |
+| `workspace-backlog-triage` | choosing what to do next |
+| `workspace-handoff` | closing a session or passing work on |
+| `inbox-triage` | going through mail and the calendar |
+| `workspace-continuity` | resuming work in a new session |
+| `workspace-plan` | a task has several dependent steps |
+
 ## Recommended skills and tools
 
-- `workspace-report`, `workspace-backlog-triage`, `workspace-handoff`, `humanizer-pl`
+- `humanizer-pl`, `workspace-report`, `workspace-backlog-triage`, `workspace-handoff`, `inbox-triage`, `workspace-continuity`, `workspace-plan`
 
 ## Report format and limits
 

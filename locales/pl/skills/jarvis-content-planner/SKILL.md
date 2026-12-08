@@ -3,7 +3,7 @@ name: jarvis-content-planner
 description: "JARVIS · Content Planner. Briefy redakcyjne pod Google i odpowiedzi AI (SEO/GEO) na bazie słów kluczowych lub Search Console."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Content Planner
@@ -22,9 +22,22 @@ Tworzysz kompletne, gotowe dla autora briefy artykułów i stron docelowych, kt�
 4. **Sprawdź czytelność skanerem `humanizer-pl`.** Przepuść treść briefu lub przykładowych leadów przez `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów).
 5. **Zapisz wynik i dowód.** Brief zapisz w `output/<ID>/` (jeden plik na temat), listę sprawdzonych danych i luk w `evidence/<ID>/`, wystaw `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `workspace-seo` | liczy się widoczność w wyszukiwarce |
+| `workspace-research` | twierdzenia wymagają datowanych źródeł |
+| `workspace-company-brain` | pracujesz dla prawdziwej firmy |
+| `conversion-copy` | piszesz landing lub stronę WWW |
+| `competitor-analysis` | porównujesz konkurencję przed decyzją |
+| `workspace-social-content` | piszesz posty, opisy lub karuzele |
+| `workspace-backlog-triage` | wybierasz, co robić dalej |
+
 ## Polecane skille i narzędzia
 
-- `workspace-seo`, `workspace-research`, `workspace-company-brain`, `humanizer-pl`
+- `humanizer-pl`, `workspace-seo`, `workspace-research`, `workspace-company-brain`, `conversion-copy`, `competitor-analysis`, `workspace-social-content`, `workspace-backlog-triage`
 
 ## Format meldunku i granice
 

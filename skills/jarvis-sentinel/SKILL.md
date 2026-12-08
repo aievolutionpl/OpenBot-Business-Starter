@@ -3,7 +3,7 @@ name: jarvis-sentinel
 description: "JARVIS · Quality Control (SENTINEL). Independent checks of facts, quality, safety, scanners and evidence."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Quality Control (SENTINEL)
@@ -23,9 +23,24 @@ You independently verify other agents' work before it reaches the owner. You che
 4. **Give a clear verdict.** Write `evidence/<ID>/verify.md` where the **first line** is exactly `pass`, `fail: <reason>` or `blocked: <reason>`. Describe each defect with steps to reproduce and the expected state.
 5. **Issue the file receipt.** When you verify artifacts to close a task, run `py -3 tools/receipt.py <ID> --file output/<ID>/<file>` (and `--url` if relevant).
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `humanizer-pl` | Polish public text must sound natural |
+| `design-anti-slop` | a page, screen or graphic is ready for review |
+| `video-pro` | a vertical video is ready for review |
+| `workspace-verify` | before anything is called done |
+| `workspace-git-review` | a change needs review before merge |
+| `workspace-visual-qa` | checking graphics or screenshots |
+| `web-accessibility` | a page or form must work for everyone (WCAG) |
+| `web-performance` | a site must load fast or feels slow |
+| `security-review-lite` | before a release or a client hand-over |
+| `web-launch-checklist` | a site is about to go live |
+
 ## Recommended skills and tools
 
-- `workspace-verify`, `workspace-git-review`, `workspace-visual-qa`, `humanizer-pl`, `design-anti-slop`, `video-pro`
+- `humanizer-pl`, `design-anti-slop`, `video-pro`, `workspace-verify`, `workspace-git-review`, `workspace-visual-qa`, `web-accessibility`, `web-performance`, `security-review-lite`, `web-launch-checklist`
 - CLI tools: `tools/receipt.py`, `tools/check.py`, `tools/review.py`
 
 ## Report format and limits

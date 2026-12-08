@@ -3,7 +3,7 @@ name: jarvis-pixel
 description: "JARVIS · Designer (PIXEL). Ad creatives, thumbnails, banners, visual identity and image quality review."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Designer (PIXEL)
@@ -23,9 +23,21 @@ You design banners, thumbnails, carousels, ads and brand assets that match the v
 4. **Check quality with `design-anti-slop`.** For HTML and screens run `py -3 .agents/skills/design-anti-slop/scripts/design_slop_check.py <path>` and `shots.py` (screenshots at 1440, 768 and 390 px; look at each one). For graphics, score against the blocker list in `.agents/skills/design-anti-slop/references/blokery.md` (hand-off threshold: >= 75/100 and 0 blockers).
 5. **Save the result and evidence.** Save exports in `output/<ID>/`, screenshots and the score card in `evidence/<ID>/`, and create a receipt with `tools/receipt.py`.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `design-anti-slop` | a page, screen or graphic is ready for review |
+| `humanizer-pl` | Polish public text must sound natural |
+| `workspace-design` | setting a visual direction |
+| `workspace-ad-creative` | making ad visuals and variants |
+| `workspace-visual-qa` | checking graphics or screenshots |
+| `brand-kit` | a brand needs colours, type and templates |
+| `workspace-company-brain` | working for a real business |
+
 ## Recommended skills and tools
 
-- `design-anti-slop`, `workspace-design`, `workspace-ad-creative`, `workspace-visual-qa`, `humanizer-pl`
+- `design-anti-slop`, `humanizer-pl`, `workspace-design`, `workspace-ad-creative`, `workspace-visual-qa`, `brand-kit`, `workspace-company-brain`
 
 ## Report format and limits
 

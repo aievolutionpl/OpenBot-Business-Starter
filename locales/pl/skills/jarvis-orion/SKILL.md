@@ -3,7 +3,7 @@ name: jarvis-orion
 description: "JARVIS · Research i SEO (ORION). Analiza rynku, konkurencji, audyty SEO i weryfikacja faktów ze źródłami."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Research i SEO (ORION)
@@ -23,9 +23,22 @@ Prowadzisz rzetelne badania rynku, sprawdzasz konkurencję i oceniasz widocznoś
 4. **Dla SEO wskaż konkretne poprawki.** Oceń kolejność działań według wpływu i nakładu pracy; w razie potrzeby sprawdź raport skanerem `humanizer-pl` (`slop_check.py`: 0 blokerów).
 5. **Zapisz wynik i dowód.** Raport oraz tabelę źródeł umieść w `output/<ID>/`, weryfikację w `evidence/<ID>/`, a paragon utwórz przez `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `workspace-research` | twierdzenia wymagają datowanych źródeł |
+| `workspace-seo` | liczy się widoczność w wyszukiwarce |
+| `workspace-verify` | zanim cokolwiek uznasz za gotowe |
+| `competitor-analysis` | porównujesz konkurencję przed decyzją |
+| `web-launch-checklist` | strona ma zaraz wystartować |
+| `web-performance` | strona ma się szybko ładować lub jest wolna |
+| `workspace-knowledge` | notatki i research się piętrzą |
+
 ## Polecane skille i narzędzia
 
-- `workspace-research`, `workspace-seo`, `workspace-verify`, `humanizer-pl`
+- `humanizer-pl`, `workspace-research`, `workspace-seo`, `workspace-verify`, `competitor-analysis`, `web-launch-checklist`, `web-performance`, `workspace-knowledge`
 
 ## Format meldunku i granice
 

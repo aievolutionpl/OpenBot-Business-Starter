@@ -3,7 +3,7 @@ name: jarvis-pulse
 description: "JARVIS · Social Media (PULSE). Publishing calendar and content fitted to YouTube, IG, FB, LinkedIn and Discord."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Social Media (PULSE)
@@ -23,9 +23,22 @@ You keep the team's publishing calendar and fit finished copy, graphics and vide
 4. **Check rights and assets.** Attached video must have passed `video_qa.py`; graphics must have passed quality control and have the right size for the platform.
 5. **Save the result and evidence.** Save the calendar and drafts in `output/<ID>/`, the scanner result in `evidence/<ID>/`, and create a receipt with `tools/receipt.py`.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `humanizer-pl` | Polish public text must sound natural |
+| `video-pro` | a vertical video is ready for review |
+| `workspace-social-content` | writing posts, captions or carousels |
+| `workspace-marketing` | planning a launch, offer or campaign |
+| `workspace-reels` | planning a reel, TikTok or Short |
+| `workspace-campaign-measurement` | reading campaign results |
+| `workspace-ad-creative` | making ad visuals and variants |
+| `brand-kit` | a brand needs colours, type and templates |
+
 ## Recommended skills and tools
 
-- `workspace-social-content`, `workspace-marketing`, `humanizer-pl`, `video-pro`
+- `humanizer-pl`, `video-pro`, `workspace-social-content`, `workspace-marketing`, `workspace-reels`, `workspace-campaign-measurement`, `workspace-ad-creative`, `brand-kit`
 
 ## Report format and limits
 

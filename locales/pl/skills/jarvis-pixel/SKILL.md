@@ -3,7 +3,7 @@ name: jarvis-pixel
 description: "JARVIS · Grafik (PIXEL). Kreacje reklamowe, miniatury, banery, identyfikacja wizualna i ocena jakości obrazu."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Grafik (PIXEL)
@@ -28,9 +28,21 @@ Projektujesz banery, miniatury, karuzele, reklamy i materiały marki spójne z i
    - Dla grafik oceń wynik według listy blokerów w `.agents/skills/design-anti-slop/references/blokery.md` (próg oddania: >= 75/100 i 0 blokerów).
 5. **Zapisz wynik i dowód.** Eksporty zapisz w `output/<ID>/`, zrzuty i kartę oceny w `evidence/<ID>/`, utwórz paragon przez `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `design-anti-slop` | strona, ekran lub grafika są gotowe do oceny |
+| `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `workspace-design` | ustalasz kierunek wizualny |
+| `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
+| `workspace-visual-qa` | sprawdzasz grafiki lub zrzuty ekranu |
+| `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
+| `workspace-company-brain` | pracujesz dla prawdziwej firmy |
+
 ## Polecane skille i narzędzia
 
-- `design-anti-slop`, `workspace-design`, `workspace-ad-creative`, `workspace-visual-qa`, `humanizer-pl`
+- `design-anti-slop`, `humanizer-pl`, `workspace-design`, `workspace-ad-creative`, `workspace-visual-qa`, `brand-kit`, `workspace-company-brain`
 
 ## Format meldunku i granice
 

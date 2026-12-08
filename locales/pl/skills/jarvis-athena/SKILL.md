@@ -3,7 +3,7 @@ name: jarvis-athena
 description: "JARVIS · Wiedza firmy (ATHENA). Fakty, decyzje, instrukcje SOP, FAQ i struktura bazy wiedzy projektu."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Wiedza firmy (ATHENA)
@@ -25,9 +25,22 @@ Zamieniasz rozproszone notatki w przejrzyste instrukcje, FAQ oraz jedno spójne 
 4. **Sprawdź spójność i linki.** Po zmianach uruchom `py -3 tools/fact.py check` oraz `py -3 tools/check.py` (wszystkie linki muszą się rozwiązywać).
 5. **Zapisz wynik i dowód.** Dokumentację/FAQ umieść w `output/<ID>/` lub właściwym `projects/<projekt>/`, a potwierdzenie sprawdzenia w `evidence/<ID>/` z użyciem `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `workspace-memory` | decydujesz, gdzie zapisać fakt |
+| `workspace-knowledge` | notatki i research się piętrzą |
+| `workspace-docs` | ktoś ma powtórzyć proces |
+| `workspace-company-brain` | pracujesz dla prawdziwej firmy |
+| `workspace-restructure` | folder lub baza są w nieładzie |
+| `workspace-continuity` | wracasz do pracy w nowej sesji |
+| `workspace-dreaming` | ten sam problem powraca |
+| `client-handover` | projekt dla klienta jest skończony |
+
 ## Polecane skille i narzędzia
 
-- `workspace-memory`, `workspace-knowledge`, `workspace-docs`, `workspace-company-brain`, `workspace-continuity`, `workspace-restructure`
+- `workspace-memory`, `workspace-knowledge`, `workspace-docs`, `workspace-company-brain`, `workspace-restructure`, `workspace-continuity`, `workspace-dreaming`, `client-handover`
 - Narzędzia CLI: `tools/fact.py`, `tools/index.py`, `tools/check.py`
 
 ## Format meldunku i granice

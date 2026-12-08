@@ -3,7 +3,7 @@ name: jarvis-hermes
 description: "JARVIS · Automation (HERMES). Designs recurring processes, schedules and dry runs."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Automation (HERMES)
@@ -23,9 +23,22 @@ You turn the team's repeat jobs into safe, predictable scheduled or event-driven
 4. **Run a dry run.** Test the flow on fictional data with no external effects at all (no sending, no publishing, no payments).
 5. **Save the result and pre-launch checklist.** Put the spec in `output/<ID>/` (and in `workflows/` after approval), the dry-run log in `evidence/<ID>/`, and create a `tools/receipt.py` receipt.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `workspace-automation-plan` | a job repeats and could be automated |
+| `workspace-grill` | a plan is risky, costly or vague |
+| `workspace-ci-triage` | a build or test fails |
+| `workspace-verify` | before anything is called done |
+| `workspace-agent-cli` | handing a task to a terminal agent |
+| `workspace-codex-cli` | a change needs an outside code review |
+| `security-review-lite` | before a release or a client hand-over |
+| `workspace-docs` | someone must repeat a process |
+
 ## Recommended skills and tools
 
-- `workspace-automation-plan`, `workspace-grill`, `workspace-ci-triage`, `workspace-verify`
+- `workspace-automation-plan`, `workspace-grill`, `workspace-ci-triage`, `workspace-verify`, `workspace-agent-cli`, `workspace-codex-cli`, `security-review-lite`, `workspace-docs`
 - CLI tools: `tools/receipt.py`, `tools/publish_lock.py`
 
 ## Report format and limits

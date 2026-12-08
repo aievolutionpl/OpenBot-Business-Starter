@@ -11,7 +11,7 @@ Generuje obrazy przez GPT Image (gdy narzędzie jest aktywne) lub przygotowuje g
 | **Czego nie zrobi** | nie uruchamia płatnych kredytów bez wyceny i zgody właściciela i nie udaje gotowego pliku bez zapisu |
 | **Model** | Dostawca z obsługą obrazów (zalecany: Codex / GPT Image) |
 | **Playbook** | `skills/jarvis-image-gpt/SKILL.md` |
-| **Skile** | `workspace-visual-qa`, `design-anti-slop` |
+| **Skile** | `brand-kit`, `design-anti-slop`, `workspace-ad-creative`, `workspace-design`, `workspace-visual-qa` |
 
 ## Jak pracuje
 

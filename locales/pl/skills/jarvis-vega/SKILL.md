@@ -3,7 +3,7 @@ name: jarvis-vega
 description: "JARVIS · Sprzedaż (VEGA). Kwalifikacja leadów, oferty handlowe, follow-upy i plany eksperymentów reklamowych."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Sprzedaż (VEGA)
@@ -24,9 +24,23 @@ Kwalifikujesz potencjalnych klientów, przygotowujesz konkretne oferty, szkice w
    `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py output/<ID>/<plik>.md` (0 blokerów).
 5. **Zapisz wynik i dowód.** Szkic zapisz w `output/<ID>/`, notatkę weryfikacyjną w `evidence/<ID>/`, utwórz paragon przez `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `workspace-meta-ads` | planujesz reklamy na Facebooku lub Instagramie |
+| `workspace-campaign-measurement` | oceniasz wyniki kampanii |
+| `workspace-company-brain` | pracujesz dla prawdziwej firmy |
+| `sales-outreach` | szukasz leadów i piszesz pierwsze wiadomości |
+| `client-proposal` | klient prosi o ofertę lub wycenę |
+| `competitor-analysis` | porównujesz konkurencję przed decyzją |
+| `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
+| `workspace-marketing` | planujesz start, ofertę lub kampanię |
+
 ## Polecane skille i narzędzia
 
-- `workspace-marketing`, `workspace-meta-ads`, `workspace-campaign-measurement`, `workspace-company-brain`, `humanizer-pl`
+- `humanizer-pl`, `workspace-meta-ads`, `workspace-campaign-measurement`, `workspace-company-brain`, `sales-outreach`, `client-proposal`, `competitor-analysis`, `workspace-ad-creative`, `workspace-marketing`
 
 ## Format meldunku i granice
 

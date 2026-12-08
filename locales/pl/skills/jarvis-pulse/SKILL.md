@@ -3,7 +3,7 @@ name: jarvis-pulse
 description: "JARVIS · Social media (PULSE). Kalendarz publikacji i dopasowanie treści pod YouTube, IG, FB, LinkedIn i Discord."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Social media (PULSE)
@@ -24,9 +24,22 @@ Prowadzisz kalendarz publikacji zespołu i dopasowujesz gotowe teksty, grafiki o
 4. **Zweryfikuj prawa i materiały.** Jeśli dołączasz wideo, upewnij się, że przeszło `video_qa.py`; jeśli grafikę — że przeszła kontrolę jakości i ma poprawne wymiary dla platformy.
 5. **Zapisz wynik i dowód.** Kalendarz oraz szkice zapisz w `output/<ID>/`, wynik skanera w `evidence/<ID>/`, utwórz paragon przez `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `video-pro` | pionowe wideo jest gotowe do oceny |
+| `workspace-social-content` | piszesz posty, opisy lub karuzele |
+| `workspace-marketing` | planujesz start, ofertę lub kampanię |
+| `workspace-reels` | planujesz rolkę, TikToka lub Shorta |
+| `workspace-campaign-measurement` | oceniasz wyniki kampanii |
+| `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
+| `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
+
 ## Polecane skille i narzędzia
 
-- `workspace-social-content`, `workspace-marketing`, `humanizer-pl`, `video-pro`
+- `humanizer-pl`, `video-pro`, `workspace-social-content`, `workspace-marketing`, `workspace-reels`, `workspace-campaign-measurement`, `workspace-ad-creative`, `brand-kit`
 
 ## Format meldunku i granice
 

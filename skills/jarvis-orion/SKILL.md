@@ -3,7 +3,7 @@ name: jarvis-orion
 description: "JARVIS · Research & SEO (ORION). Market and competitor analysis, SEO audits and source-backed fact checks."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Research & SEO (ORION)
@@ -23,9 +23,22 @@ You run solid market research, check competitors and assess search visibility. E
 4. **For SEO, name concrete fixes.** Order actions by impact and effort; check outward-facing reports with `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py` (0 blockers).
 5. **Save the result and evidence.** Put the report and source table in `output/<ID>/`, the verification in `evidence/<ID>/`, and create a receipt with `tools/receipt.py`.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `humanizer-pl` | Polish public text must sound natural |
+| `workspace-research` | claims need dated sources |
+| `workspace-seo` | search visibility or rankings matter |
+| `workspace-verify` | before anything is called done |
+| `competitor-analysis` | comparing competitors before a decision |
+| `web-launch-checklist` | a site is about to go live |
+| `web-performance` | a site must load fast or feels slow |
+| `workspace-knowledge` | notes and research pile up |
+
 ## Recommended skills and tools
 
-- `workspace-research`, `workspace-seo`, `workspace-verify`, `humanizer-pl`
+- `humanizer-pl`, `workspace-research`, `workspace-seo`, `workspace-verify`, `competitor-analysis`, `web-launch-checklist`, `web-performance`, `workspace-knowledge`
 
 ## Report format and limits
 

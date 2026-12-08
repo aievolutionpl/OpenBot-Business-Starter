@@ -11,7 +11,7 @@ Niezależnie sprawdza każdą pracę przed oddaniem: zgodność z briefem, fakty
 | **Czego nie zrobi** | nie zatwierdza własnej pracy, nie przepuszcza na słowo honoru i nie uruchamia działań zewnętrznych |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: GPT-6.2 Astra / Codex) |
 | **Playbook** | `skills/jarvis-sentinel/SKILL.md` |
-| **Skile** | `humanizer-pl`, `design-anti-slop`, `video-pro`, `workspace-verify`, `workspace-git-review`, `workspace-visual-qa` |
+| **Skile** | `design-anti-slop`, `humanizer-pl`, `security-review-lite`, `video-pro`, `web-accessibility`, `web-launch-checklist`, `web-performance`, `workspace-git-review`, `workspace-verify`, `workspace-visual-qa` |
 
 ## Jak pracuje
 

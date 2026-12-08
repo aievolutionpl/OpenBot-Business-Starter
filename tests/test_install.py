@@ -54,9 +54,10 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(result["package"], "valid")
         self.assertEqual((result["roles"], result["imageTools"]), (14, 2))
         self.assertEqual(result["roleSkills"], 16)
-        self.assertEqual(result["workspaceSkills"], 39)
+        self.assertEqual(result["workspaceSkills"], 53)
         self.assertEqual(result["qualityScanners"], 3)
-        self.assertEqual(result["avatars"], 16)
+        self.assertEqual(result["avatars"], 21)
+        self.assertEqual(result["optionalAgents"], 5)
         self.assertGreater(result["totalFiles"], 200)
 
         manifest = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
@@ -102,7 +103,7 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(set(second["files"].values()), {"present"})
 
         with_claude = self.run_installer("--shared", self.shared, "--apply", "--claude", "--summary-only")
-        self.assertEqual(with_claude["counts"]["created"], 129)
+        self.assertEqual(with_claude["counts"]["created"], 148)
         self.assertTrue((self.workspace / ".claude" / "skills" / "humanizer-pl" / "SKILL.md").is_file())
 
     def test_preserve_edit_and_restore_missing_file(self):

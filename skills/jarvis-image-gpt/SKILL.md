@@ -3,7 +3,7 @@ name: jarvis-image-gpt
 description: "JARVIS · IMAGE GPT. Image tool that creates graphics with GPT Image or prepares a ready prompt."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Image tool · IMAGE GPT
@@ -21,9 +21,19 @@ A dedicated tool profile that generates and edits images with GPT Image (when an
 3. **Inspect the result.** If an image file was produced, check it for artifacts, framing, readability and distorted lettering.
 4. **Save the evidence.** Put a status report (`generated` or `prompt only, no tool`) and the files in `output/<ID>/` and `evidence/<ID>/`, and create a `tools/receipt.py` receipt.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `workspace-visual-qa` | checking graphics or screenshots |
+| `design-anti-slop` | a page, screen or graphic is ready for review |
+| `brand-kit` | a brand needs colours, type and templates |
+| `workspace-design` | setting a visual direction |
+| `workspace-ad-creative` | making ad visuals and variants |
+
 ## Recommended skills and tools
 
-- `workspace-visual-qa`, `design-anti-slop`
+- `workspace-visual-qa`, `design-anti-slop`, `brand-kit`, `workspace-design`, `workspace-ad-creative`
 
 ## Report format and limits
 

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe: Home</title>
+<style>
+  :root { --line: #9aa0a6; --box: #e8eaed; --ink: #202124; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #fff; }
+  header, section, footer { border-bottom: 1px dashed var(--line); padding: 24px; }
+  nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  nav a { color: var(--ink); }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .box { background: var(--box); border: 1px solid var(--line); display: grid; place-items: center; min-height: 160px; color: #5f6368; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .cta { display: inline-block; border: 2px solid var(--ink); padding: 10px 18px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .note { font-size: 13px; color: #5f6368; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav aria-label="Main"><strong>LOGO</strong><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+</div></header>
+<main>
+  <section><div class="wrap">
+    <p class="note">Hero. Goal: say what it is and for whom in 5 seconds.</p>
+    <h1>Headline: the main outcome for the visitor</h1>
+    <p>One sentence that answers "is this for me?"</p>
+    <a class="cta" href="contact.html">Primary action</a>
+  </div></section>
+  <section><div class="wrap">
+    <p class="note">Proof: reviews, logos, numbers the client confirmed.</p>
+    <div class="grid"><div class="box">Review 1</div><div class="box">Review 2</div><div class="box">Review 3</div></div>
+  </div></section>
+  <section><div class="wrap">
+    <p class="note">Offer: 3 services or products, each with one benefit.</p>
+    <div class="grid"><div class="box">Service A</div><div class="box">Service B</div><div class="box">Service C</div></div>
+  </div></section>
+  <section><div class="wrap">
+    <p class="note">How it works: 3 steps, then the primary action again.</p>
+    <ol><li>Step one</li><li>Step two</li><li>Step three</li></ol>
+    <a class="cta" href="contact.html">Primary action</a>
+  </div></section>
+</main>
+<footer><div class="wrap"><p class="note">Footer: contact details, opening hours, privacy policy, social links.</p></div></footer>
+</body>
+</html>

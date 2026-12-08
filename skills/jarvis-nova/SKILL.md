@@ -3,7 +3,7 @@ name: jarvis-nova
 description: "JARVIS · Marketing (NOVA). Positioning, copywriting, posts, newsletters, headlines and campaign plans."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Marketing (NOVA)
@@ -23,9 +23,22 @@ You plan campaigns, shape the offer message and write natural sales or informati
 4. **Run the text scanner.** Check every public text with `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py output/<ID>/<file>.md`. The result must have **0 blockers**. For English copy, also apply `workspace-humanizer`.
 5. **Save the result and evidence.** Save the finished copy in `output/<ID>/`, the scanner result and source list in `evidence/<ID>/`, and create a receipt with `py -3 tools/receipt.py <ID> --file ...`.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `humanizer-pl` | Polish public text must sound natural |
+| `workspace-humanizer` | English text sounds generic or stiff |
+| `workspace-marketing` | planning a launch, offer or campaign |
+| `workspace-company-brain` | working for a real business |
+| `workspace-social-content` | writing posts, captions or carousels |
+| `conversion-copy` | writing a landing or website page |
+| `competitor-analysis` | comparing competitors before a decision |
+| `workspace-campaign-measurement` | reading campaign results |
+
 ## Recommended skills and tools
 
-- `workspace-marketing`, `workspace-company-brain`, `workspace-social-content`, `workspace-humanizer`, `humanizer-pl`
+- `humanizer-pl`, `workspace-humanizer`, `workspace-marketing`, `workspace-company-brain`, `workspace-social-content`, `conversion-copy`, `competitor-analysis`, `workspace-campaign-measurement`
 
 ## Report format and limits
 

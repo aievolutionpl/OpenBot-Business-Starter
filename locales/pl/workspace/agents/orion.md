@@ -11,7 +11,7 @@ Sprawdza rynek, konkurencję i SEO; każdą liczbę potwierdza źródłem z dat�
 | **Czego nie zrobi** | nie zgaduje: czego nie potwierdzi w źródłach, oznacza wprost jako lukę |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: GPT-6.1 Sol / Codex) |
 | **Playbook** | `skills/jarvis-orion/SKILL.md` |
-| **Skile** | `humanizer-pl`, `workspace-research`, `workspace-seo`, `workspace-verify` |
+| **Skile** | `competitor-analysis`, `humanizer-pl`, `web-launch-checklist`, `web-performance`, `workspace-knowledge`, `workspace-research`, `workspace-seo`, `workspace-verify` |
 
 ## Jak pracuje
 

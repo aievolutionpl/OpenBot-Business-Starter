@@ -51,6 +51,25 @@ Użyj lokalnego routera z [ROUTER.md](ROUTER.md) przed większym zadaniem, a nas
 | Priorytetyzacja backlogu | `workspace-backlog-triage` | Kolejność ID zadań według wpływu i zależności |
 | Dobór kolejnego skilla | `workspace-router` | Jedna następna procedura i ścieżka |
 
-## 16 playbooków ról zespołu (`skills/jarvis-*/`)
+## 14 skilli dla studia WWW i biznesu
 
-Każdy z 16 profili ma własny playbook roli przypisany w OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Zewnętrzne katalogi skilli opisuje [SKILL_CATALOG.md](SKILL_CATALOG.md), a połączenie nowych klientów opisuje [BOOTSTRAP.md](BOOTSTRAP.md).
+| Sytuacja / wąskie gardło | Skill | Co dostajesz |
+| --- | --- | --- |
+| Nowy projekt strony lub sklepu | `web-discovery-brief` | Brief z 9 sekcjami w `projects/<klient>/brief.md` |
+| Klient prosi o wycenę | `client-proposal` | Trzy warianty z cenami; agent nigdy ich nie wysyła |
+| Trzeba zaplanować podstrony przed projektem | `web-sitemap-wireframe` | Mapa strony, ścieżki użytkownika i szare makiety |
+| Landing lub podstrona ma sprzedawać | `conversion-copy` | Nagłówek, dowody, obiekcje i jedno wezwanie do działania |
+| WordPress, WooCommerce, Shopify lub Webflow | `web-cms-commerce` | Wybór platformy i plan konfiguracji najpierw na kopii testowej |
+| Strona ma być dostępna dla wszystkich | `web-accessibility` | `a11y_check.py`: PASS (podzbiór WCAG 2.2) |
+| Strona jest wolna lub ciężka | `web-performance` | `perf_budget.py`: PASS, cele Core Web Vitals |
+| Strona ma zaraz wystartować | `web-launch-checklist` | `launch_check.py`: READY plus ręczna lista startowa |
+| Przed wydaniem lub przekazaniem | `security-review-lite` | `secrets_scan.py`: CLEAN |
+| Projekt jest skończony | `client-handover` | Lista dostępów (bez haseł), instrukcja edycji, warunki wsparcia |
+| Marka potrzebuje systemu | `brand-kit` | `brand.md` i `brand-tokens.json` |
+| Porównanie z konkurencją | `competitor-analysis` | Datowana tabela porównawcza i luki do wykorzystania |
+| Szukanie leadów i pierwszy kontakt | `sales-outreach` | Lista leadów i wyłącznie szkice (z myślą o RODO) |
+| Poczta i kalendarz się piętrzą | `inbox-triage` | Uporządkowana skrzynka i szkice odpowiedzi, nic nie wysłane |
+
+## 21 playbooków ról zespołu (`skills/jarvis-*/`)
+
+Każdy z 16 profili ma własny playbook roli przypisany w OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Pięć kolejnych (`jarvis-brief`, `jarvis-frame`, `jarvis-craft`, `jarvis-stack`, `jarvis-launch`) należy do opcjonalnego [pakietu Web Studio](packs/web-studio/README.md). Każdy playbook ma tabelę **Który skill kiedy**. Zewnętrzne katalogi skilli opisuje [SKILL_CATALOG.md](SKILL_CATALOG.md), a połączenie nowych klientów opisuje [BOOTSTRAP.md](BOOTSTRAP.md).

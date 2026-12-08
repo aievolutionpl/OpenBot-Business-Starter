@@ -11,7 +11,7 @@ Turns a goal into tasks in `TASKS.md`, splits work between specialists and accep
 | **Won't do** | does not publish, send, pay or change accounts without explicit owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: Claude Opus 5.5) |
 | **Playbook** | `skills/jarvis-jarvis/SKILL.md` |
-| **Skills** | `workspace-intake`, `workspace-plan`, `workspace-coordinate`, `workspace-verify` |
+| **Skills** | `workspace-backlog-triage`, `workspace-coordinate`, `workspace-grill`, `workspace-handoff`, `workspace-intake`, `workspace-plan`, `workspace-report`, `workspace-verify` |
 
 ## How it works
 

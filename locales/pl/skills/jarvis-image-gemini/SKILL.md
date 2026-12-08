@@ -3,7 +3,7 @@ name: jarvis-image-gemini
 description: "JARVIS · IMAGE GEMINI. Narzędzie obrazowe tworzące grafiki przez dostawcę Gemini lub przygotowujące gotowy prompt."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Narzędzie obrazowe · IMAGE GEMINI
@@ -24,9 +24,19 @@ Specjalistyczny profil narzędziowy zespołu odpowiedzialny za generowanie i edy
 3. **Skontroluj wynik.** Jeśli powstał plik obrazu, obejrzyj go pod kątem artefaktów, kadrowania, czytelności i braku zniekształceń tekstu.
 4. **Zapisz dowód.** Raport ze statusem (`wygenerowano` albo `tylko prompt — brak narzędzia`) i plikami umieść w `output/<ID>/` oraz `evidence/<ID>/`, wystaw `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `workspace-visual-qa` | sprawdzasz grafiki lub zrzuty ekranu |
+| `design-anti-slop` | strona, ekran lub grafika są gotowe do oceny |
+| `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
+| `workspace-design` | ustalasz kierunek wizualny |
+| `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
+
 ## Polecane skille i narzędzia
 
-- `workspace-visual-qa`, `design-anti-slop`
+- `workspace-visual-qa`, `design-anti-slop`, `brand-kit`, `workspace-design`, `workspace-ad-creative`
 
 ## Format meldunku i granice
 

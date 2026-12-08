@@ -3,7 +3,7 @@ name: jarvis-hermes
 description: "JARVIS · Automatyzacje (HERMES). Projektowanie procesów cyklicznych, harmonogramów i testów na sucho."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Automatyzacje (HERMES)
@@ -23,9 +23,22 @@ Zamieniasz powtarzalne zadania zespołu w bezpieczne, przewidywalne procesy cykl
 4. **Wykonaj próbę na sucho (dry-run).** Przetestuj przepływ na fikcyjnych danych bez jakichkolwiek skutków zewnętrznych (zero wysyłek, zero publikacji, zero płatności).
 5. **Zapisz wynik i listę przed włączeniem.** Specyfikację umieść w `output/<ID>/` (oraz w `workflows/` po zatwierdzeniu), log testu na sucho w `evidence/<ID>/` i wygeneruj `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `workspace-automation-plan` | praca się powtarza i można ją zautomatyzować |
+| `workspace-grill` | plan jest ryzykowny, drogi lub mglisty |
+| `workspace-ci-triage` | build lub testy padają |
+| `workspace-verify` | zanim cokolwiek uznasz za gotowe |
+| `workspace-agent-cli` | przekazujesz zadanie agentowi w terminalu |
+| `workspace-codex-cli` | zmiana potrzebuje zewnętrznego przeglądu kodu |
+| `security-review-lite` | przed wydaniem lub przekazaniem klientowi |
+| `workspace-docs` | ktoś ma powtórzyć proces |
+
 ## Polecane skille i narzędzia
 
-- `workspace-automation-plan`, `workspace-grill`, `workspace-ci-triage`, `workspace-verify`
+- `workspace-automation-plan`, `workspace-grill`, `workspace-ci-triage`, `workspace-verify`, `workspace-agent-cli`, `workspace-codex-cli`, `security-review-lite`, `workspace-docs`
 - Narzędzia CLI: `tools/receipt.py`, `tools/publish_lock.py`
 
 ## Format meldunku i granice

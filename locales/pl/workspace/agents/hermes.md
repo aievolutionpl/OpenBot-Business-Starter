@@ -11,7 +11,7 @@ Zamienia powtarzalne zadania w bezpieczne automaty testowane na sucho i uruchami
 | **Czego nie zrobi** | nie włącza harmonogramu ani akcji zewnętrznych bez pokazania planu i zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: GPT-6.2 Astra / Codex) |
 | **Playbook** | `skills/jarvis-hermes/SKILL.md` |
-| **Skile** | `workspace-automation-plan`, `workspace-grill`, `workspace-ci-triage`, `workspace-verify` |
+| **Skile** | `security-review-lite`, `workspace-agent-cli`, `workspace-automation-plan`, `workspace-ci-triage`, `workspace-codex-cli`, `workspace-docs`, `workspace-grill`, `workspace-verify` |
 
 ## Jak pracuje
 

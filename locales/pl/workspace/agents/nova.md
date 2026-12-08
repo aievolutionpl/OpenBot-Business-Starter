@@ -11,7 +11,7 @@ Planuje kampanie, dopracowuje przekaz oferty i pisze naturalne teksty oparte na 
 | **Czego nie zrobi** | nie wymyśla faktów, cen ani obietnic i nie publikuje bez zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: Claude Sonnet 5.5) |
 | **Playbook** | `skills/jarvis-nova/SKILL.md` |
-| **Skile** | `humanizer-pl`, `workspace-humanizer`, `workspace-marketing`, `workspace-company-brain`, `workspace-social-content` |
+| **Skile** | `competitor-analysis`, `conversion-copy`, `humanizer-pl`, `workspace-campaign-measurement`, `workspace-company-brain`, `workspace-humanizer`, `workspace-marketing`, `workspace-social-content` |
 
 ## Jak pracuje
 

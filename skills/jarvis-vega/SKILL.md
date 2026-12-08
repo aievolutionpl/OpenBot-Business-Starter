@@ -3,7 +3,7 @@ name: jarvis-vega
 description: "JARVIS · Sales (VEGA). Lead qualification, sales offers, follow-ups and ad experiment plans."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Sales (VEGA)
@@ -23,9 +23,23 @@ You qualify prospects and prepare concrete offers, sales message drafts and plan
 4. **Run the text scanner.** Check offer and message drafts with `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py output/<ID>/<file>.md` (0 blockers). For English copy, also apply `workspace-humanizer`.
 5. **Save the result and evidence.** Save the draft in `output/<ID>/`, the verification note in `evidence/<ID>/`, and create a receipt with `tools/receipt.py`.
 
+## Which skill when
+
+| Skill | Use it when |
+| --- | --- |
+| `humanizer-pl` | Polish public text must sound natural |
+| `workspace-meta-ads` | planning Facebook or Instagram ads |
+| `workspace-campaign-measurement` | reading campaign results |
+| `workspace-company-brain` | working for a real business |
+| `sales-outreach` | finding leads and drafting first messages |
+| `client-proposal` | a client asks for an offer or quote |
+| `competitor-analysis` | comparing competitors before a decision |
+| `workspace-ad-creative` | making ad visuals and variants |
+| `workspace-marketing` | planning a launch, offer or campaign |
+
 ## Recommended skills and tools
 
-- `workspace-marketing`, `workspace-meta-ads`, `workspace-campaign-measurement`, `workspace-company-brain`, `humanizer-pl`
+- `humanizer-pl`, `workspace-meta-ads`, `workspace-campaign-measurement`, `workspace-company-brain`, `sales-outreach`, `client-proposal`, `competitor-analysis`, `workspace-ad-creative`, `workspace-marketing`
 
 ## Report format and limits
 

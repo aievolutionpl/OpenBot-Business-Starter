@@ -18,8 +18,8 @@ Napisz do **Kierownika Jarvisa**, podając **cel, termin i materiały**. Koordyn
 | [approvals/](approvals/README.md) | Zapisy zgód właściciela na działania zewnętrzne | coś ma wyjść poza zespół |
 | [3d/](3d/README.md) | Sceny, modele i eksporty 3D (`.blend`, `.glb`, `.stl`) | pracuje Projektant 3D |
 | `memory/` | [Fakty](memory/FACTS.md), [decyzje](memory/DECISIONS.md), [procedury](memory/SOP.md) | szukasz ustaleń lub zapisujesz nowy fakt |
-| `skills/` | 16 playbooków ról (`jarvis-*`) | agent wykonuje zadanie swojej roli |
-| `.agents/skills/` | 39 skilli roboczych i 3 skanery jakości | [router](ROUTER.md) lub [mapa](SKILL_MAP.md) wskazuje metodę |
+| `skills/` | 21 playbooków ról (`jarvis-*`; 5 należy do opcjonalnego [pakietu Web Studio](packs/web-studio/README.md)) | agent wykonuje zadanie swojej roli |
+| `.agents/skills/` | 53 skille robocze, w tym 3 skanery jakości i 4 skrypty kontroli stron | [router](ROUTER.md) lub [mapa](SKILL_MAP.md) wskazuje metodę |
 | `tools/` | 9 skryptów CLI (tylko standardowa biblioteka Pythona) | zarządzasz tablicą, faktami, paragonami i routingiem |
 | `templates/` | 7 gotowych szablonów notatek, decyzji i przekazań | zakładasz nowy projekt lub raport |
 | [appearance/](appearance/README.md) | Tło `Black Dots` (wideo MP4 i obraz JPG) | konfigurujesz wygląd aplikacji OpenBot |

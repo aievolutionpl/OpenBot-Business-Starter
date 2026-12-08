@@ -11,7 +11,7 @@ Generates images with Gemini when the tool is active, or prepares a ready prompt
 | **Won't do** | does not spend paid credits without a quote and owner approval, and never claims a file exists without saving it |
 | **Model** | An image-capable provider (recommended: gemini / antigravity) |
 | **Playbook** | `skills/jarvis-image-gemini/SKILL.md` |
-| **Skills** | `workspace-visual-qa`, `design-anti-slop` |
+| **Skills** | `brand-kit`, `design-anti-slop`, `workspace-ad-creative`, `workspace-design`, `workspace-visual-qa` |
 
 ## How it works
 

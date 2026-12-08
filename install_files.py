@@ -130,12 +130,26 @@ def validate(include_claude=False, lang="en"):
 
     images = set()
     file_map = {}
-    for role in roles:
+    pack_roles = []
+    for pack in manifest.get("optionalPacks", []):
+        if not pack.get("id") or not pack.get("agents") or not checked_path(PACKAGE, f"workspace/{pack['guide']}").is_file():
+            raise ValueError(f"Optional pack incomplete: {pack.get('id')}")
+        for role in pack["agents"]:
+            if role.get("inChannel") or role["kind"] != "team":
+                raise ValueError(f"Optional agent must stay outside the channel: {role['id']}")
+            if not checked_path(PACKAGE, f"workspace/{role['card']}").is_file():
+                raise ValueError(f"Optional agent card missing: {role['id']}")
+            pack_roles.append(role)
+    all_ids = [role["id"] for role in roles + pack_roles]
+    if len(set(all_ids)) != len(all_ids):
+        raise ValueError("Optional agent id collides with another agent")
+    for role in roles + pack_roles:
+        optional = role in pack_roles
         skill = f"jarvis-{role['id']}"
         marker = f"[jarvis-workspace:{role['id']}]"
         if role["skill"] != skill or role["marker"] != marker:
             raise ValueError(f"Role identifier mismatch: {role['id']}")
-        if bool(role.get("inChannel")) != (role["id"] in CHANNEL_ROLES):
+        if not optional and bool(role.get("inChannel")) != (role["id"] in CHANNEL_ROLES):
             raise ValueError(f"inChannel field mismatch: {role['id']}")
         if not role["description"].startswith(marker) or len(role["description"]) > 2000:
             raise ValueError(f"Description mismatch: {role['id']}")
@@ -209,6 +223,7 @@ def validate(include_claude=False, lang="en"):
         "roles": len(ROLES),
         "imageTools": len(IMAGE_TOOLS),
         "roleSkills": len(roles),
+        "optionalAgents": len(pack_roles),
         "workspaceSkills": len(workspace_skill_names),
         "qualityScanners": len(QUALITY_SCANNERS),
         "avatars": len(images),

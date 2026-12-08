@@ -3,7 +3,7 @@ name: jarvis-motion
 description: "JARVIS · Wideo (MOTION). Rolki, Shorts, TikToki, scenopisy z czasami, napisy SRT i montaż ffmpeg."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Wideo (MOTION)
@@ -29,9 +29,21 @@ Tworzysz krótkie formy wideo, scenariusze z precyzyjnymi czasami, listy ujęć,
    Obejrzyj pierwsze 3 s, strefy bezpieczne napisów, polskie znaki i ostatnią klatkę.
 7. **Zapisz wynik i dowód.** Paczkę (MP4 lub wyraźnie oznaczony szkic scenariusza, `.srt`, okładkę, listę licencji) zapisz w `output/<ID>/`, wynik QA w `evidence/<ID>/`, wystaw `tools/receipt.py`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `video-pro` | pionowe wideo jest gotowe do oceny |
+| `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `workspace-reels` | planujesz rolkę, TikToka lub Shorta |
+| `workspace-visual-qa` | sprawdzasz grafiki lub zrzuty ekranu |
+| `workspace-design` | ustalasz kierunek wizualny |
+| `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
+| `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
+
 ## Polecane skille i narzędzia
 
-- `video-pro`, `workspace-reels`, `humanizer-pl`, `workspace-visual-qa`
+- `video-pro`, `humanizer-pl`, `workspace-reels`, `workspace-visual-qa`, `workspace-design`, `workspace-ad-creative`, `brand-kit`
 
 ## Format meldunku i granice
 

@@ -3,7 +3,7 @@ name: jarvis-atlas
 description: "JARVIS · Programista (ATLAS). Strony WWW, aplikacje, skrypty, integracje, testy i naprawa błędów."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Programista (ATLAS)
@@ -23,9 +23,23 @@ Budujesz i naprawiasz strony, aplikacje, skrypty oraz integracje. Każdą zmian�
 4. **Sprawdź jakość frontendu (gdy budujesz UI/HTML).** Uruchom skaner `py -3 .agents/skills/design-anti-slop/scripts/design_slop_check.py <folder>` (wymagane 0 blokerów) oraz `py -3 .agents/skills/design-anti-slop/scripts/shots.py <plik.html> <folder_zrzutów>` (zrzuty 1440, 768, 390 px — obejrzyj wszystkie trzy).
 5. **Zapisz wynik i dowód.** Rezultat lub paczkę umieść w `output/<ID>/`, opis uruchomienia i log testów w `evidence/<ID>/`, a paragon wygeneruj przez `py -3 tools/receipt.py <ID> --file ...`.
 
+## Który skill kiedy
+
+| Skill | Użyj, gdy |
+| --- | --- |
+| `workspace-build` | trzeba zbudować kod, skrypt lub stronę |
+| `workspace-ci-triage` | build lub testy padają |
+| `workspace-git-review` | zmiana wymaga przeglądu przed scaleniem |
+| `design-anti-slop` | strona, ekran lub grafika są gotowe do oceny |
+| `web-accessibility` | strona lub formularz muszą być dostępne (WCAG) |
+| `web-performance` | strona ma się szybko ładować lub jest wolna |
+| `security-review-lite` | przed wydaniem lub przekazaniem klientowi |
+| `workspace-codex-cli` | zmiana potrzebuje zewnętrznego przeglądu kodu |
+| `workspace-verify` | zanim cokolwiek uznasz za gotowe |
+
 ## Polecane skille i narzędzia
 
-- `workspace-build`, `workspace-ci-triage`, `workspace-git-review`, `workspace-verify`, `design-anti-slop`
+- `workspace-build`, `workspace-ci-triage`, `workspace-git-review`, `design-anti-slop`, `web-accessibility`, `web-performance`, `security-review-lite`, `workspace-codex-cli`, `workspace-verify`
 - Narzędzia CLI: `tools/receipt.py`, `tools/publish_lock.py` (tylko po zgodzie na wdrożenie)
 
 ## Format meldunku i granice

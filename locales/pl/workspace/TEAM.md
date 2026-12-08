@@ -30,6 +30,18 @@ Pakiet zawiera **16 gotowych profili**: 12 ról podstawowego zespołu w kanale *
 | 15 | **IMAGE GEMINI** | `IMAGE-GEMINI` | Narzędzie obrazowe · generowanie lub prompt dla Gemini | [image-gemini.md](agents/image-gemini.md) | `jarvis-image-gemini` |
 | 16 | **IMAGE GPT** | `IMAGE-GPT` | Narzędzie obrazowe · generowanie lub prompt dla GPT Image | [image-gpt.md](agents/image-gpt.md) | `jarvis-image-gpt` |
 
+## Opcjonalny pakiet Web Studio (17–21, tylko na prośbę właściciela)
+
+| Nr | Nazwa w OpenBot | Kod | Zakres | Karta roli | Główny skill |
+| --- | --- | --- | --- | --- | --- |
+| 17 | **Opiekun klienta** | `BRIEF` | Rozpoznanie, brief, oferta, przekazanie | [brief.md](packs/web-studio/agents/brief.md) | `jarvis-brief` |
+| 18 | **Architekt UX** | `FRAME` | Mapa strony, makiety, teksty podstron | [frame.md](packs/web-studio/agents/frame.md) | `jarvis-frame` |
+| 19 | **Frontend developer** | `CRAFT` | Szybkie, dostępne strony | [craft.md](packs/web-studio/agents/craft.md) | `jarvis-craft` |
+| 20 | **Specjalista CMS i sklepów** | `STACK` | WordPress, WooCommerce, Shopify, Webflow | [stack.md](packs/web-studio/agents/stack.md) | `jarvis-stack` |
+| 21 | **Start i wydajność** | `LAUNCH` | Lista startowa, SEO, szybkość | [launch.md](packs/web-studio/agents/launch.md) | `jarvis-launch` |
+
+Szczegóły: [packs/web-studio/README.md](packs/web-studio/README.md).
+
 ## Jak płynie praca
 
 ```mermaid
