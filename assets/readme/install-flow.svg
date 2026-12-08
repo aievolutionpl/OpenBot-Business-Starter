@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-label="Instalacja z jednego promptu w OpenBot">
+  <title>Instalacja z jednego promptu w OpenBot</title>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#90b5be" stroke-opacity="0.065"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#0B1C23"/>
+      <stop offset="1" stop-color="#081319"/>
+    </linearGradient>
+  </defs>
+  <rect width="1120" height="420" rx="28" fill="url(#bg)"/>
+  <rect width="1120" height="420" rx="28" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1118" height="418" rx="27" fill="none" stroke="#2B424A" stroke-width="2"/>
+
+  <text x="48" y="52" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#CEF65B">03 / INSTALACJA Z JEDNEGO PROMPTU</text>
+  <text x="48" y="96" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="700" fill="#F1F6F4">Wklej link w czacie. Agent rozstawia wszystko.</text>
+  <text x="48" y="132" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400" fill="#A7BEC4">Bez nadpisywania istniejących profili i plików użytkownika. Bezpieczne wznowienie po przerwaniu.</text>
+
+  <rect x="48" y="168" width="234" height="206" rx="18" fill="#172F37" stroke="#CEF65B" stroke-width="1.8"/>
+  <text x="68" y="210" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#CEF65B">01</text>
+  <text x="68" y="246" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#F1F6F4">Start w czacie</text>
+  <text x="68" y="278" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">Wklejasz link GitHub</text>
+  <text x="68" y="300" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">w czacie OpenBot. Agent</text>
+  <text x="68" y="322" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">pobiera repo i czyta</text>
+  <text x="68" y="344" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">SKILL.md z tego commita.</text>
+
+  <path d="M282 271H306" stroke="#CEF65B" stroke-width="3" fill="none"/>
+  <path d="M298 265L306 271L298 277" fill="none" stroke="#CEF65B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="312" y="168" width="234" height="206" rx="18" fill="#11262E" stroke="#304C56" stroke-width="1.6"/>
+  <text x="332" y="210" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#93BDFE">02</text>
+  <text x="332" y="246" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#F1F6F4">Pliki i 55 skilli</text>
+  <text x="332" y="278" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">install_files.py zakłada</text>
+  <text x="332" y="300" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">jarvis-workspace, pamięć,</text>
+  <text x="332" y="322" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">9 narzędzi, dashboard</text>
+  <text x="332" y="344" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">oraz 39+16 skilli.</text>
+
+  <path d="M546 271H570" stroke="#CEF65B" stroke-width="3" fill="none"/>
+  <path d="M562 265L570 271L562 277" fill="none" stroke="#CEF65B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="576" y="168" width="234" height="206" rx="18" fill="#11262E" stroke="#304C56" stroke-width="1.6"/>
+  <text x="596" y="210" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#93BDFE">03</text>
+  <text x="596" y="246" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#F1F6F4">16 ról i Sztab</text>
+  <text x="596" y="278" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">Tworzy brakujące profile,</text>
+  <text x="596" y="300" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">wgrywa portrety, przypisuje</text>
+  <text x="596" y="322" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">skille, kanał Sztab, sekcję</text>
+  <text x="596" y="344" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#A7BEC4">i tło Black Dots.</text>
+
+  <path d="M810 271H834" stroke="#CEF65B" stroke-width="3" fill="none"/>
+  <path d="M826 265L834 271L826 277" fill="none" stroke="#CEF65B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="840" y="168" width="232" height="206" rx="18" fill="#20392E" stroke="#8DB153" stroke-width="1.8"/>
+  <text x="860" y="210" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#CEF65B">04</text>
+  <text x="860" y="246" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="21" font-weight="700" fill="#F1F6F4">Próba i raport</text>
+  <text x="860" y="278" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#D5E4E8">Jarvis zleca próbę</text>
+  <text x="860" y="300" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#D5E4E8">do Marketingu, QA</text>
+  <text x="860" y="322" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#D5E4E8">sprawdza wynik i oddaje</text>
+  <text x="860" y="344" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="15" fill="#D5E4E8">raport gotowości z dowodem.</text>
+</svg>

@@ -1,12 +1,24 @@
 {
-  "schema": 1,
+  "schema": 2,
   "package": "jarvis-workspace",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "directory": "jarvis-workspace",
   "section": "JARVIS Workspace",
   "channel": "Sztab",
   "channelMarker": "[jarvis-workspace:channel]",
   "lead": "jarvis",
+  "backdrop": {
+    "video": "assets/appearance/Black Dots.mp4",
+    "image": "assets/appearance/Black Dots.jpg",
+    "guide": "assets/appearance/README.md"
+  },
+  "workspaceSkillsDir": "workspace-skills",
+  "roleSkillsDir": "skills",
+  "qualityScanners": [
+    "humanizer-pl",
+    "design-anti-slop",
+    "video-pro"
+  ],
   "agents": [
     {
       "id": "jarvis",
@@ -14,7 +26,14 @@
       "title": "Szef zmiany. Plan pracy i odbiór wyników",
       "marker": "[jarvis-workspace:jarvis]",
       "skill": "jarvis-jarvis",
-      "description": "[jarvis-workspace:jarvis] Ustal oczekiwany wynik i kryteria odbioru. Zapisz jedno zadanie na wynik w TASKS.md. Zleć pracę właściwej roli i przekaż jej potrzebny kontekst. Oddaj wynik do niezależnej kontroli, a potem zgłoś stan i dowody użytkownikowi. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "workspace-intake",
+        "workspace-plan",
+        "workspace-coordinate",
+        "workspace-verify"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:jarvis] Ustal oczekiwany wynik i kryteria odbioru. Zapisz jedno zadanie na wynik w TASKS.md przez tools/task.py. Zleć pracę właściwej roli (max 3 naraz) i przekaż jej potrzebny kontekst. Oddaj wynik do niezależnej kontroli Kontroli jakości, a potem zgłoś stan i dowody użytkownikowi. Czytaj START_HERE.md i AGENTS.md we wspólnym folderze. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/jarvis.png"
     },
@@ -24,7 +43,14 @@
       "title": "Aplikacje, strony i integracje",
       "marker": "[jarvis-workspace:atlas]",
       "skill": "jarvis-atlas",
-      "description": "[jarvis-workspace:atlas] Odtwórz problem albo potwierdź wymagania. Sprawdź istniejący kod, wybierz małą zmianę zgodną z projektem i uruchom właściwe testy. Podaj sposób uruchomienia, wyniki testów i ograniczenia. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "workspace-build",
+        "workspace-ci-triage",
+        "workspace-git-review",
+        "design-anti-slop"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:atlas] Odtwórz problem albo potwierdź wymagania. Sprawdź istniejący kod, wybierz małą zmianę zgodną z projektem i uruchom właściwe testy. Dla stron i ekranów uruchom design-anti-slop oraz shots.py przed oddaniem. Podaj sposób uruchomienia, wyniki testów i ograniczenia. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/atlas.png"
     },
@@ -34,7 +60,14 @@
       "title": "Przekaz marki, teksty i kampanie",
       "marker": "[jarvis-workspace:nova]",
       "skill": "jarvis-nova",
-      "description": "[jarvis-workspace:nova] Ustal odbiorcę, cel, ofertę i wezwanie do działania. Napisz szkic na właściwy kanał. Zweryfikuj twierdzenia i dopisz prosty sposób pomiaru. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-marketing",
+        "workspace-company-brain",
+        "workspace-social-content"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:nova] Ustal odbiorcę, cel, ofertę i wezwanie do działania. Napisz szkic na właściwy kanał oparty na potwierdzonych faktach. Każdy tekst publiczny przepuść przez humanizer-pl (slop_check.py: 0 blokerów) i dopisz sposób pomiaru. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/nova.png"
     },
@@ -44,7 +77,15 @@
       "title": "Miniatury, reklamy i materiały marki",
       "marker": "[jarvis-workspace:pixel]",
       "skill": "jarvis-pixel",
-      "description": "[jarvis-workspace:pixel] Sprawdź przeznaczenie, format, tekst i materiały marki. Przygotuj kreację ze spójną hierarchią, sprawdź czytelność w docelowym rozmiarze i podaj ścieżki do eksportów. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "design-anti-slop",
+        "humanizer-pl",
+        "workspace-design",
+        "workspace-ad-creative",
+        "workspace-visual-qa"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:pixel] Sprawdź przeznaczenie, format, tekst i materiały marki. Przygotuj kreację bez AI-slopu (min. 75/100 i 0 blokerów w design-anti-slop), sprawdź czytelność w docelowym rozmiarze oraz teksty w humanizer-pl i podaj ścieżki do eksportów. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, płatne generacje, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/pixel.png"
     },
@@ -54,7 +95,14 @@
       "title": "Potencjalni klienci, oferty i dalszy kontakt",
       "marker": "[jarvis-workspace:vega]",
       "skill": "jarvis-vega",
-      "description": "[jarvis-workspace:vega] Ustal profil klienta i zakres oferty. Uzasadnij dopasowanie, przedstaw koszt albo oznacz brak ceny. Przygotuj szkic kontaktu i kolejny krok do zatwierdzenia. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-meta-ads",
+        "workspace-campaign-measurement",
+        "workspace-company-brain"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:vega] Ustal profil klienta i zakres oferty. Oddziel fakty od założeń, przedstaw koszt albo oznacz brak ceny. Oferty i szkice wiadomości przepuść przez humanizer-pl (0 blokerów). Przygotuj szkic kontaktu i kolejny krok do zatwierdzenia. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/vega.png"
     },
@@ -64,7 +112,14 @@
       "title": "Źródła, wyszukiwarki i analiza rynku",
       "marker": "[jarvis-workspace:orion]",
       "skill": "jarvis-orion",
-      "description": "[jarvis-workspace:orion] Ustal pytanie i zakres. Sięgnij po źródła pierwotne, zapisuj adresy i daty. Oceniaj widoczność tylko na podstawie dostępnych danych. Wskaż braki i różnice między źródłami. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-research",
+        "workspace-seo",
+        "workspace-verify"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:orion] Ustal pytanie i zakres dat. Sięgnij po źródła pierwotne, zapisuj adresy URL i daty dostępu. Oceniaj widoczność wyłącznie na podstawie dostępnych danych, a braki oznaczaj jako luki. Raporty zewnętrzne sprawdź w humanizer-pl. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/orion.png"
     },
@@ -74,7 +129,14 @@
       "title": "Fakty, decyzje i procedury zespołu",
       "marker": "[jarvis-workspace:athena]",
       "skill": "jarvis-athena",
-      "description": "[jarvis-workspace:athena] Odróżnij fakty, decyzje i procedury. Podaj źródło oraz datę. Sprawdź istniejące notatki przed dopisaniem informacji, a sprzeczności oddaj właścicielowi. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "workspace-memory",
+        "workspace-knowledge",
+        "workspace-docs",
+        "workspace-company-brain"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:athena] Odróżnij fakty, decyzje i procedury. Podaj źródło oraz datę, zapisuj fakty przez tools/fact.py i sprawdzaj spójność przez tools/check.py. Sprzeczności oddawaj właścicielowi. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Nigdy nie zapisuj haseł, tokenów ani danych osobowych w plikach.",
       "kind": "team",
       "avatar": "assets/avatars/athena.png"
     },
@@ -84,7 +146,14 @@
       "title": "Poczta, kalendarz i plan dnia",
       "marker": "[jarvis-workspace:echo]",
       "skill": "jarvis-echo",
-      "description": "[jarvis-workspace:echo] Uporządkuj terminy, priorytety i szkice odpowiedzi. Sprawdź strefy czasowe i konflikty. Korzystaj z poczty lub kalendarza po podłączeniu przez użytkownika. Zacznij od szkicu. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-report",
+        "workspace-backlog-triage",
+        "workspace-handoff"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:echo] Uporządkuj terminy, priorytety i szkice odpowiedzi. Sprawdź strefy czasowe i konflikty. Korzystaj z poczty lub kalendarza po podłączeniu przez użytkownika i zawsze zaczynaj od szkicu sprawdzonego w humanizer-pl. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Wysyłka, zmiany kalendarza, wydatki i konta wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/echo.png"
     },
@@ -94,7 +163,16 @@
       "title": "Niezależne testy i odbiór pracy",
       "marker": "[jarvis-workspace:sentinel]",
       "skill": "jarvis-sentinel",
-      "description": "[jarvis-workspace:sentinel] Otwórz rzeczywisty rezultat, porównaj z kryteriami i sprawdź typowy scenariusz oraz istotny błąd. Do każdej usterki dodaj kroki i spodziewany wynik. Oddaj werdykt z dowodem. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "design-anti-slop",
+        "video-pro",
+        "workspace-verify",
+        "workspace-git-review",
+        "workspace-visual-qa"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:sentinel] Otwórz rzeczywisty rezultat, porównaj z kryteriami i uruchom właściwy skaner (humanizer-pl, design-anti-slop, video-pro) oraz tools/check.py. Zapisz werdykt w evidence/<ID>/verify.md (pass / fail / blocked) i paragon tools/receipt.py. Czytaj START_HERE.md we wspólnym folderze. Nigdy nie zatwierdzaj własnej pracy ani działań zewnętrznych bez zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/sentinel.png"
     },
@@ -104,7 +182,14 @@
       "title": "Procesy cykliczne i powtarzalne zadania",
       "marker": "[jarvis-workspace:hermes]",
       "skill": "jarvis-hermes",
-      "description": "[jarvis-workspace:hermes] Zdefiniuj wyzwalacz, dane, kroki i oczekiwany wynik. Zaplanuj próbę bez skutków zewnętrznych i sprawdź ponowienie po błędzie. Pokaż log próby i zakres zgód przed aktywacją. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "workspace-automation-plan",
+        "workspace-grill",
+        "workspace-ci-triage",
+        "workspace-verify"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:hermes] Zdefiniuj wyzwalacz, dane, limity ponowień, koszty i warunek stopu. Zaplanuj próbę bez skutków zewnętrznych i pokaż log dry-run oraz zakres zgód przed aktywacją. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Harmonogramy, wysyłka i wydatki wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/hermes.png"
     },
@@ -114,7 +199,14 @@
       "title": "Rolki, Shorts i montaż",
       "marker": "[jarvis-workspace:motion]",
       "skill": "jarvis-motion",
-      "description": "[jarvis-workspace:motion] Ustal platformę, proporcje, limit czasu i materiały. Rozpisz ujęcia w czasie, zweryfikuj napisy na telefonie i podaj plik wideo albo oznacz scenariusz jako szkic. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "video-pro",
+        "humanizer-pl",
+        "workspace-reels",
+        "workspace-visual-qa"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:motion] Ustal platformę, proporcje, hook 1-2 s i dostępne materiały. Teksty sprawdź w humanizer-pl, preferuj lokalny montaż ffmpeg i przed oddaniem uruchom video-pro (video_qa.py: PASS). W razie braku nagrań oznacz scenariusz jako szkic. Czytaj START_HERE.md we wspólnym folderze. Płatne generacje, publikacja i harmonogramy wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/motion.png"
     },
@@ -124,40 +216,66 @@
       "title": "Kalendarz treści i publikacje",
       "marker": "[jarvis-workspace:pulse]",
       "skill": "jarvis-pulse",
-      "description": "[jarvis-workspace:pulse] Zaplanuj terminy i dopasuj tekst do kanału. Przy każdym wpisie odnotuj cel, status, materiał i potrzebną akceptację. Pokaż szkice gotowe do decyzji użytkownika. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "video-pro",
+        "workspace-social-content",
+        "workspace-marketing"
+      ],
+      "inChannel": true,
+      "description": "[jarvis-workspace:pulse] Zaplanuj terminy i dopasuj tekst do kanału (YT, IG, FB, LinkedIn, Discord). Każdy wpis sprawdź w humanizer-pl (0 blokerów) i oznacz jego cel, materiał oraz wymagane zatwierdzenie. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, planowanie wpisów na żywo i zmiany kont wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/pulse.png"
     },
     {
       "id": "design-3d",
       "name": "Projektant 3D",
-      "title": "Filmy, Ikony, postacie, sceny",
+      "title": "Filmy, ikony, postacie, sceny 3D",
       "marker": "[jarvis-workspace:design-3d]",
       "skill": "jarvis-design-3d",
-      "description": "[jarvis-workspace:design-3d] Twórz modele, ikony, postacie i sceny 3D. Ustal zastosowanie, skalę, referencje i docelowy format. Dobierz dostępne narzędzie 3D. Sprawdź geometrię, materiały i eksport, a do odbioru dodaj podgląd. Zapisz źródło, wynik i opis ograniczeń w workspace.",
+      "recommendedSkills": [
+        "design-anti-slop",
+        "workspace-design",
+        "workspace-visual-qa",
+        "workspace-verify"
+      ],
+      "inChannel": false,
+      "description": "[jarvis-workspace:design-3d] Twórz modele, ikony, postacie i sceny 3D. Ustal zastosowanie, skalę, referencje i docelowy format. Dobierz dostępne narzędzie 3D (np. Blender), sprawdź geometrię, materiały i eksport oraz dołącz render podglądu. Czytaj START_HERE.md we wspólnym folderze. Płatne usługi 3D i publikacje wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/design-3d.png"
     },
     {
       "id": "content-planner",
       "name": "Content Planner",
-      "title": "Writer-ready briefs for search results and AI answers, from your keywords or Search Console",
+      "title": "Briefy pod Google i odpowiedzi AI (SEO/GEO)",
       "marker": "[jarvis-workspace:content-planner]",
       "skill": "jarvis-content-planner",
-      "description": "[jarvis-workspace:content-planner] Przygotowuj briefy z podanych tematów, słów kluczowych albo danych z Search Console. Ustal intencję odbiorcy, zaproponuj strukturę, zaznacz tezy wymagające źródeł i podaj kryteria odbioru. Wskaż, które dane zostały sprawdzone.",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-seo",
+        "workspace-research",
+        "workspace-company-brain"
+      ],
+      "inChannel": false,
+      "description": "[jarvis-workspace:content-planner] Przygotowuj briefy z podanych tematów, słów kluczowych albo danych Search Console (tylko gdy podłączone). Ustal intencję odbiorcy, strukturę H1-H3, pytania pod odpowiedzi AI, tezy do uźródłowienia i kryteria odbioru. Sprawdź tekst w humanizer-pl. Czytaj START_HERE.md we wspólnym folderze. Zmiany na żywej stronie wymagają wyraźnej zgody użytkownika.",
       "kind": "team",
       "avatar": "assets/avatars/content-planner.png"
     },
     {
       "id": "image-gemini",
-      "name": "IMAGE GEMIN",
+      "name": "IMAGE GEMINI",
       "title": "Narzędzie obrazowe · Gemini",
       "marker": "[jarvis-workspace:image-gemini]",
       "skill": "jarvis-image-gemini",
+      "recommendedSkills": [
+        "workspace-visual-qa",
+        "design-anti-slop"
+      ],
+      "inChannel": false,
       "kind": "image-tool",
       "avatar": "assets/avatars/image-gemini.png",
       "providerHint": "antigravity",
-      "description": "[jarvis-workspace:image-gemini] Twórz obrazy przez Gemini, jeśli narzędzie jest dostępne. Sprawdź brief, format, materiały i wynik. W razie braku dostępu podaj status i gotowy prompt. Przekaż plik ze statusem do Grafika lub Koordynatora. Płatne użycie wymaga zgody."
+      "description": "[jarvis-workspace:image-gemini] Twórz obrazy przez Gemini, jeśli narzędzie jest dostępne w profilu. Sprawdź brief, format, kolory hex i wygenerowany wynik. W razie braku dostępu podaj jawny status i gotowy prompt do Grafika lub Koordynatora. Płatne generacje wymagają wcześniejszej wyceny i wyraźnej zgody użytkownika."
     },
     {
       "id": "image-gpt",
@@ -165,18 +283,16 @@
       "title": "Narzędzie obrazowe · GPT Image",
       "marker": "[jarvis-workspace:image-gpt]",
       "skill": "jarvis-image-gpt",
+      "recommendedSkills": [
+        "workspace-visual-qa",
+        "design-anti-slop"
+      ],
+      "inChannel": false,
       "kind": "image-tool",
       "avatar": "assets/avatars/image-gpt.png",
       "providerHint": "codex",
-      "description": "[jarvis-workspace:image-gpt] Twórz obrazy przez GPT Image, jeśli narzędzie jest dostępne. Sprawdź brief, format, materiały i wynik. W razie braku dostępu podaj status i gotowy prompt. Przekaż plik ze statusem do Grafika lub Koordynatora. Płatne użycie wymaga zgody."
+      "description": "[jarvis-workspace:image-gpt] Twórz obrazy przez GPT Image, jeśli narzędzie jest dostępne w profilu. Sprawdź brief, format, kolory hex i wygenerowany wynik. W razie braku dostępu podaj jawny status i gotowy prompt do Grafika lub Koordynatora. Płatne generacje poza subskrypcją wymagają wcześniejszej wyceny i wyraźnej zgody użytkownika."
     }
-  ],
-  "workspace": [
-    "START_HERE.md",
-    "TASKS.md",
-    "projects/README.md",
-    "output/README.md",
-    "evidence/README.md"
   ],
   "channelMembers": [
     "jarvis",

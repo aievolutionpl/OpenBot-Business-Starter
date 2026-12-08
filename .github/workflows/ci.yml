@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run package and workspace verification tests
+        run: python -m unittest discover -s tests -v
+      - name: Check README with humanizer-pl scanner (0 blockers)
+        run: |
+          python -c "import json, subprocess, sys; p = subprocess.run([sys.executable, 'workspace-skills/humanizer-pl/scripts/slop_check.py', '--json', 'README.md'], capture_output=True, text=True, encoding='utf-8'); d = json.loads(p.stdout); print(f'README slop check: blockers={d[\"blockers\"]}, warnings={d[\"warnings\"]}'); sys.exit(1 if d['blockers'] > 0 else 0)"

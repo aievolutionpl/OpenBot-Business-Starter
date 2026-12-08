@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #1d2b24; --paper: #eef1ec; --accent: #2f7d4f; }
+  body { font-family: 'Fraunces', Georgia, serif; background: var(--paper); color: var(--ink); }
+  .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+  .price { font-size: 4rem; }
+  a.btn { background: var(--accent); color: #fff; padding: 14px 20px; display: inline-block; }
+  main { padding: 32px; }
+  img { max-width: 100%; display: block; }
+  @media (max-width: 720px) { .split { grid-template-columns: 1fr; gap: 24px; } }
+</style>
+</head>
+<body>
+  <main class="split">
+    <div>
+      <h1>Chleb żytni na zakwasie, gotowy o 6:30</h1>
+      <p>Pieczemy na Mokotowie od 2009 roku. Zamówienie do 20:00 dowozimy rano do biur w promieniu 3 km.</p>
+      <a class="btn" href="#zamow">Zamów chleb na jutro</a>
+    </div>
+    <figure><img src="chleb.jpg" alt="Bochenek żytni na desce"><figcaption>14 zł za bochenek 800 g</figcaption></figure>
+  </main>
+</body>
+</html>

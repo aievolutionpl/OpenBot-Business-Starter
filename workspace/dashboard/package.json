@@ -1,0 +1,10 @@
+{
+  "name": "jarvis-team-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lokalny dashboard zespołu agentów AI w stylu Obsidian Glass",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

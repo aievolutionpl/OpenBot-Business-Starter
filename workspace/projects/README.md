@@ -1,3 +1,3 @@
 # Projekty
 
-Załóż folder projektu. Zapisz cel, brief, materiały i źródła. Dane dostępowe trzymaj w narzędziu do zarządzania sekretami.
+Załóż osobny podfolder dla każdego projektu lub klienta (`projects/<nazwa>/`). Zapisz cel, brief, materiały i źródła (najlepiej na bazie `templates/CONTEXT.md`). Dane dostępowe i hasła trzymaj wyłącznie w narzędziu do zarządzania sekretami OpenBot.

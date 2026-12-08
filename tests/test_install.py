@@ -1,13 +1,33 @@
 import json
+import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 PACKAGE = Path(__file__).resolve().parents[1]
 INSTALLER = PACKAGE / "install_files.py"
+
+SECRET_PATTERNS = {
+    "private key": re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+    "AWS access key": re.compile(rb"\bAKIA[0-9A-Z]{16}\b"),
+    "GitHub token": re.compile(rb"\b(?:ghp|gho|ghs|ghu|github_pat)_[A-Za-z0-9_]{20,}"),
+    "OpenAI or Anthropic key": re.compile(rb"\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}"),
+    "Slack token": re.compile(rb"\bxox[abprs]-[A-Za-z0-9-]{10,}"),
+    "Google API key": re.compile(rb"\bAIza[0-9A-Za-z_-]{35}\b"),
+}
+PRIVATE_MARKERS = [
+    ("windows user path", re.compile(rb"[A-Za-z]:\\+" + rb"Users\\+[A-Za-z0-9._-]+")),
+    ("unix user path", re.compile(rb"/(?:Us" + rb"ers|ho" + rb"me)/[a-z][a-z0-9._-]+/")),
+    ("personal email", re.compile(rb"[a-z0-9._%+-]+@(?:gma" + rb"il|yahoo|outlook|hotmail|proton|wp|onet|o2)\.[a-z]{2,}", re.I)),
+    ("openbot agent uuid", re.compile(rb"\bag" + rb"ent-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I)),
+]
+TEXT_EXTENSIONS = {".md", ".py", ".json", ".mjs", ".js", ".html", ".css", ".yml", ".yaml", ".svg", ".txt"}
 
 
 class InstallTest(unittest.TestCase):
@@ -30,29 +50,73 @@ class InstallTest(unittest.TestCase):
         return completed.stderr
 
     def test_package(self):
-        result = self.run_installer()
+        result = self.run_installer("--summary-only")
+        self.assertEqual(result["package"], "valid")
         self.assertEqual((result["roles"], result["imageTools"]), (14, 2))
-        self.assertEqual((result["skills"], result["avatars"]), (16, 16))
+        self.assertEqual(result["roleSkills"], 16)
+        self.assertEqual(result["workspaceSkills"], 39)
+        self.assertEqual(result["qualityScanners"], 3)
+        self.assertEqual(result["avatars"], 16)
+        self.assertGreater(result["totalFiles"], 200)
+
+        manifest = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
+        team = json.loads((PACKAGE / "workspace" / "team.json").read_text(encoding="utf-8"))
+        registry = json.loads((PACKAGE / "workspace" / "registry.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(team["agents"]), 16)
+        self.assertEqual(len(registry["agents"]), 16)
+        by_id = {a["id"]: a for a in manifest["agents"]}
+        for t in team["agents"]:
+            m = by_id[t["id"]]
+            for field in ("name", "title", "skill", "recommendedSkills", "inChannel", "kind"):
+                self.assertEqual(t[field], m[field], f"Rozbieżność {t['id']}.{field}")
+        self.assertEqual([r["id"] for r in registry["agents"]], [m["id"] for m in manifest["agents"]])
+
+    def test_no_secrets_or_personal_data(self):
+        findings = []
+        for root, dirs, names in os.walk(PACKAGE):
+            root_path = Path(root)
+            dirs[:] = [d for d in dirs if d not in {".git", "__pycache__", ".pytest_cache", "node_modules", "local"}]
+            for name in names:
+                path = root_path / name
+                if path.suffix.lower() not in TEXT_EXTENSIONS and name not in {"LICENSE", ".gitignore"}:
+                    continue
+                data = path.read_bytes()
+                for label, pattern in list(SECRET_PATTERNS.items()) + PRIVATE_MARKERS:
+                    if pattern.search(data):
+                        findings.append(f"{path.relative_to(PACKAGE).as_posix()}: {label}")
+        self.assertEqual(findings, [], f"Wykryto niedozwolone dane: {findings}")
 
     def test_preview_install_and_repeat(self):
         preview = self.run_installer("--shared", self.shared)
         self.assertEqual(set(preview["files"].values()), {"missing"})
         self.assertFalse(self.workspace.exists())
+
         first = self.run_installer("--shared", self.shared, "--apply")
-        self.assertEqual(len(first["files"]), 5)
         self.assertEqual(set(first["files"].values()), {"created"})
+        self.assertTrue((self.workspace / "appearance" / "Black Dots.mp4").is_file())
+        self.assertTrue((self.workspace / ".agents" / "skills" / "humanizer-pl" / "SKILL.md").is_file())
+        self.assertTrue((self.workspace / "skills" / "jarvis-jarvis" / "SKILL.md").is_file())
+        self.assertTrue((self.workspace / "avatars" / "jarvis.png").is_file())
+
         second = self.run_installer("--shared", self.shared, "--apply")
         self.assertEqual(set(second["files"].values()), {"present"})
 
+        with_claude = self.run_installer("--shared", self.shared, "--apply", "--claude", "--summary-only")
+        self.assertEqual(with_claude["counts"]["created"], 129)
+        self.assertTrue((self.workspace / ".claude" / "skills" / "humanizer-pl" / "SKILL.md").is_file())
+
     def test_preserve_edit_and_restore_missing_file(self):
-        self.run_installer("--shared", self.shared, "--apply")
+        self.run_installer("--shared", self.shared, "--apply", "--summary-only")
         tasks = self.workspace / "TASKS.md"
-        tasks.write_text("Mój wpis", encoding="utf-8")
+        tasks.write_text("Mój wpis użytkownika", encoding="utf-8")
         (self.workspace / "output/README.md").unlink()
+        (self.workspace / ".agents/skills/humanizer-pl/SKILL.md").unlink()
+
         result = self.run_installer("--shared", self.shared, "--apply")
         self.assertEqual(result["files"]["TASKS.md"], "preserved")
         self.assertEqual(result["files"]["output/README.md"], "created")
-        self.assertEqual(tasks.read_text(encoding="utf-8"), "Mój wpis")
+        self.assertEqual(result["files"][".agents/skills/humanizer-pl/SKILL.md"], "created")
+        self.assertEqual(tasks.read_text(encoding="utf-8"), "Mój wpis użytkownika")
 
     def test_path_conflict_does_not_partially_install(self):
         self.workspace.mkdir()
@@ -69,10 +133,113 @@ class InstallTest(unittest.TestCase):
         for name in results[0]["files"]:
             statuses = {result["files"][name] for result in results}
             self.assertEqual(statuses, {"created", "present"})
-            self.assertEqual(
-                (self.workspace / name).read_bytes(),
-                (PACKAGE / "workspace" / name).read_bytes(),
+        self.assertEqual(
+            (self.workspace / "START_HERE.md").read_bytes(),
+            (PACKAGE / "workspace" / "START_HERE.md").read_bytes(),
+        )
+
+    def test_installed_workspace_tools_work(self):
+        self.run_installer("--shared", self.shared, "--apply", "--summary-only")
+
+        def run_tool(rel_cmd):
+            return subprocess.run(
+                [sys.executable, *[str(self.workspace / c) if i == 0 else c for i, c in enumerate(rel_cmd)]],
+                cwd=self.workspace,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
             )
+
+        check_res = run_tool(["tools/check.py"])
+        self.assertEqual(check_res.returncode, 0, check_res.stdout + check_res.stderr)
+        self.assertIn("every link and contract input resolves", check_res.stdout)
+
+        task_res = run_tool(["tools/task.py", "check"])
+        self.assertEqual(task_res.returncode, 0, task_res.stdout + task_res.stderr)
+        self.assertIn("check ok", task_res.stdout)
+
+        fact_res = run_tool(["tools/fact.py", "check"])
+        self.assertEqual(fact_res.returncode, 0, fact_res.stdout + fact_res.stderr)
+        self.assertIn("index matches 0 fact files", fact_res.stdout)
+
+        rev_res = run_tool(["tools/review.py", "daily"])
+        self.assertEqual(rev_res.returncode, 0, rev_res.stdout + rev_res.stderr)
+
+        route_res = run_tool(["tools/route.py", "Napisz post na Facebooka", "--json"])
+        self.assertEqual(route_res.returncode, 0, route_res.stderr)
+        self.assertEqual(json.loads(route_res.stdout)["status"], "matched")
+
+        team_3d = run_tool(["tools/team_route.py", "Zrób model 3D w Blenderze"])
+        self.assertEqual(team_3d.returncode, 0, team_3d.stderr)
+        self.assertEqual(json.loads(team_3d.stdout)["primary"], "design-3d")
+
+        team_cp = run_tool(["tools/team_route.py", "Przygotuj brief SEO z Search Console"])
+        self.assertEqual(team_cp.returncode, 0, team_cp.stderr)
+        self.assertEqual(json.loads(team_cp.stdout)["primary"], "content-planner")
+
+        slop_res = run_tool([
+            ".agents/skills/humanizer-pl/scripts/slop_check.py",
+            str(self.workspace / ".agents/skills/humanizer-pl/references/test-clean.md"),
+        ])
+        self.assertEqual(slop_res.returncode, 0, slop_res.stdout + slop_res.stderr)
+
+        design_res = run_tool([
+            ".agents/skills/design-anti-slop/scripts/design_slop_check.py",
+            str(self.workspace / ".agents/skills/design-anti-slop/references/test-clean.html"),
+        ])
+        self.assertEqual(design_res.returncode, 0, design_res.stdout + design_res.stderr)
+
+        if shutil.which("node"):
+            dash_check = subprocess.run(
+                [
+                    "node",
+                    "-e",
+                    (
+                        "import('./dashboard/lib/scanner.mjs').then(async ({scanWorkspace}) => {"
+                        "const d = await scanWorkspace(process.cwd());"
+                        "const withAvatars = d.agents.filter(a => a.avatar).length;"
+                        "if (d.agents.length !== 16 || withAvatars !== 16) {"
+                        "  console.error('Bad dashboard scan', d.agents.length, withAvatars);"
+                        "  process.exit(1);"
+                        "}"
+                        "console.log('dashboard ok:', d.agents.length, withAvatars);"
+                        "});"
+                    ),
+                ],
+                cwd=self.workspace,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(dash_check.returncode, 0, dash_check.stdout + dash_check.stderr)
+
+    def test_readme_links_and_assets_exist(self):
+        md_link = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+        html_ref = re.compile(r"""(?:src|href)=["']([^"']+)["']""")
+        missing = []
+        for doc_name in ("README.md", "INSTALL.md", "SKILL.md", "assets/appearance/README.md"):
+            doc_path = PACKAGE / doc_name
+            text = doc_path.read_text(encoding="utf-8")
+            for target in md_link.findall(text) + html_ref.findall(text):
+                parsed = urlsplit(target)
+                if parsed.scheme or parsed.netloc or not parsed.path:
+                    continue
+                resolved = (doc_path.parent / unquote(parsed.path)).resolve()
+                if not resolved.exists():
+                    missing.append(f"{doc_name} -> {target}")
+        self.assertEqual(missing, [], f"Brakujące linki lub zasoby: {missing}")
+
+    def test_readme_zero_slop_blockers(self):
+        slop = PACKAGE / "workspace-skills" / "humanizer-pl" / "scripts" / "slop_check.py"
+        res = subprocess.run(
+            [sys.executable, str(slop), "--json", str(PACKAGE / "README.md")],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        self.assertIn(res.returncode, (0, 2), res.stderr + res.stdout)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["blockers"], 0, f"Blokery humanizer-pl w README: {data}")
 
 
 if __name__ == "__main__":

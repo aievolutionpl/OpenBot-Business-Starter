@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "package": "jarvis-workspace",
+  "version": "1.0.0",
+  "channel": "Sztab",
+  "channelId": null,
+  "section": "JARVIS Workspace",
+  "sectionId": null,
+  "backdrop": "pending",
+  "agents": [
+    {"id": "jarvis", "nativeId": null, "status": "unmapped", "displayName": "Kierownik Jarvis"},
+    {"id": "atlas", "nativeId": null, "status": "unmapped", "displayName": "Programista"},
+    {"id": "nova", "nativeId": null, "status": "unmapped", "displayName": "Marketing"},
+    {"id": "pixel", "nativeId": null, "status": "unmapped", "displayName": "Grafik"},
+    {"id": "vega", "nativeId": null, "status": "unmapped", "displayName": "Sprzedaż"},
+    {"id": "orion", "nativeId": null, "status": "unmapped", "displayName": "Research i SEO"},
+    {"id": "athena", "nativeId": null, "status": "unmapped", "displayName": "Wiedza firmy"},
+    {"id": "echo", "nativeId": null, "status": "unmapped", "displayName": "Organizator"},
+    {"id": "sentinel", "nativeId": null, "status": "unmapped", "displayName": "Kontrola jakości"},
+    {"id": "hermes", "nativeId": null, "status": "unmapped", "displayName": "Automatyzacje"},
+    {"id": "motion", "nativeId": null, "status": "unmapped", "displayName": "Wideo"},
+    {"id": "pulse", "nativeId": null, "status": "unmapped", "displayName": "Social media"},
+    {"id": "design-3d", "nativeId": null, "status": "unmapped", "displayName": "Projektant 3D"},
+    {"id": "content-planner", "nativeId": null, "status": "unmapped", "displayName": "Content Planner"},
+    {"id": "image-gemini", "nativeId": null, "status": "unmapped", "displayName": "IMAGE GEMINI"},
+    {"id": "image-gpt", "nativeId": null, "status": "unmapped", "displayName": "IMAGE GPT"}
+  ]
+}

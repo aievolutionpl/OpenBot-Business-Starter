@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "primary": "jarvis",
+  "channel": "Sztab",
+  "section": "JARVIS Workspace",
+  "agents": [
+    {
+      "id": "jarvis",
+      "order": 1,
+      "name": "Kierownik Jarvis",
+      "code": "JARVIS",
+      "title": "Szef zmiany. Plan pracy i odbiór wyników",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "orchestration",
+      "skill": "jarvis-jarvis",
+      "recommendedSkills": [
+        "workspace-intake",
+        "workspace-plan",
+        "workspace-coordinate",
+        "workspace-verify"
+      ],
+      "avatar": "avatars/jarvis.png",
+      "mission": "Zamienia cel w listę zadań w TASKS.md, rozdziela pracę między specjalistów (max 3 naraz) i odbiera wynik po Kontroli jakości."
+    },
+    {
+      "id": "atlas",
+      "order": 2,
+      "name": "Programista",
+      "code": "ATLAS",
+      "title": "Aplikacje, strony i integracje",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "engineering",
+      "skill": "jarvis-atlas",
+      "recommendedSkills": [
+        "workspace-build",
+        "workspace-ci-triage",
+        "workspace-git-review",
+        "design-anti-slop"
+      ],
+      "avatar": "avatars/atlas.png",
+      "mission": "Buduje i naprawia strony, aplikacje, skrypty oraz integracje, potwierdzając działanie testami."
+    },
+    {
+      "id": "nova",
+      "order": 3,
+      "name": "Marketing",
+      "code": "NOVA",
+      "title": "Przekaz marki, teksty i kampanie",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "marketing",
+      "skill": "jarvis-nova",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-marketing",
+        "workspace-company-brain",
+        "workspace-social-content"
+      ],
+      "avatar": "avatars/nova.png",
+      "mission": "Planuje kampanie, dopracowuje przekaz oferty i pisze naturalne teksty oparte na zatwierdzonych faktach."
+    },
+    {
+      "id": "pixel",
+      "order": 4,
+      "name": "Grafik",
+      "code": "PIXEL",
+      "title": "Miniatury, reklamy i materiały marki",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "creative",
+      "skill": "jarvis-pixel",
+      "recommendedSkills": [
+        "design-anti-slop",
+        "humanizer-pl",
+        "workspace-design",
+        "workspace-ad-creative",
+        "workspace-visual-qa"
+      ],
+      "avatar": "avatars/pixel.png",
+      "mission": "Tworzy grafiki, banery, miniatury i materiały wizualne spójne z kolorami i stylem marki."
+    },
+    {
+      "id": "vega",
+      "order": 5,
+      "name": "Sprzedaż",
+      "code": "VEGA",
+      "title": "Potencjalni klienci, oferty i dalszy kontakt",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "sales",
+      "skill": "jarvis-vega",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-meta-ads",
+        "workspace-campaign-measurement",
+        "workspace-company-brain"
+      ],
+      "avatar": "avatars/vega.png",
+      "mission": "Kwalifikuje leady, przygotowuje oferty i szkice wiadomości oraz pilnuje kolejnych kroków z klientami."
+    },
+    {
+      "id": "orion",
+      "order": 6,
+      "name": "Research i SEO",
+      "code": "ORION",
+      "title": "Źródła, wyszukiwarki i analiza rynku",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "research",
+      "skill": "jarvis-orion",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-research",
+        "workspace-seo",
+        "workspace-verify"
+      ],
+      "avatar": "avatars/orion.png",
+      "mission": "Sprawdza rynek, konkurencję i SEO; każdą liczbę potwierdza źródłem z datą i jasno oznacza luki."
+    },
+    {
+      "id": "athena",
+      "order": 7,
+      "name": "Wiedza firmy",
+      "code": "ATHENA",
+      "title": "Fakty, decyzje i procedury zespołu",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "memory",
+      "skill": "jarvis-athena",
+      "recommendedSkills": [
+        "workspace-memory",
+        "workspace-knowledge",
+        "workspace-docs",
+        "workspace-company-brain"
+      ],
+      "avatar": "avatars/athena.png",
+      "mission": "Zamienia rozproszone notatki w uporządkowane instrukcje, FAQ oraz bazę faktów i decyzji firmy."
+    },
+    {
+      "id": "echo",
+      "order": 8,
+      "name": "Organizator",
+      "code": "ECHO",
+      "title": "Poczta, kalendarz i plan dnia",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "operations",
+      "skill": "jarvis-echo",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-report",
+        "workspace-backlog-triage",
+        "workspace-handoff"
+      ],
+      "avatar": "avatars/echo.png",
+      "mission": "Przegląda pocztę i kalendarz, wskazuje najpilniejsze sprawy, łapie kolizje terminów i szkicuje odpowiedzi."
+    },
+    {
+      "id": "sentinel",
+      "order": 9,
+      "name": "Kontrola jakości",
+      "code": "SENTINEL",
+      "title": "Niezależne testy i odbiór pracy",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "quality",
+      "skill": "jarvis-sentinel",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "design-anti-slop",
+        "video-pro",
+        "workspace-verify",
+        "workspace-git-review",
+        "workspace-visual-qa"
+      ],
+      "avatar": "avatars/sentinel.png",
+      "mission": "Niezależnie sprawdza każdą pracę przed oddaniem: zgodność z briefem, fakty, skanery jakości i bezpieczeństwo."
+    },
+    {
+      "id": "hermes",
+      "order": 10,
+      "name": "Automatyzacje",
+      "code": "HERMES",
+      "title": "Procesy cykliczne i powtarzalne zadania",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "automation",
+      "skill": "jarvis-hermes",
+      "recommendedSkills": [
+        "workspace-automation-plan",
+        "workspace-grill",
+        "workspace-ci-triage",
+        "workspace-verify"
+      ],
+      "avatar": "avatars/hermes.png",
+      "mission": "Zamienia powtarzalne zadania w bezpieczne automaty testowane na sucho i uruchamiane dopiero po zgodzie."
+    },
+    {
+      "id": "motion",
+      "order": 11,
+      "name": "Wideo",
+      "code": "MOTION",
+      "title": "Rolki, Shorts i montaż",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "video",
+      "skill": "jarvis-motion",
+      "recommendedSkills": [
+        "video-pro",
+        "humanizer-pl",
+        "workspace-reels",
+        "workspace-visual-qa"
+      ],
+      "avatar": "avatars/motion.png",
+      "mission": "Przygotowuje pomysły, scenariusze z czasami, listy ujęć, napisy SRT i lokalny montaż MP4."
+    },
+    {
+      "id": "pulse",
+      "order": 12,
+      "name": "Social media",
+      "code": "PULSE",
+      "title": "Kalendarz treści i publikacje",
+      "kind": "team",
+      "inChannel": true,
+      "scope": "distribution",
+      "skill": "jarvis-pulse",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "video-pro",
+        "workspace-social-content",
+        "workspace-marketing"
+      ],
+      "avatar": "avatars/pulse.png",
+      "mission": "Prowadzi kalendarz publikacji i dopasowuje gotowe szkice postów do wymogów każdej platformy."
+    },
+    {
+      "id": "design-3d",
+      "order": 13,
+      "name": "Projektant 3D",
+      "code": "DESIGN-3D",
+      "title": "Filmy, ikony, postacie, sceny 3D",
+      "kind": "team",
+      "inChannel": false,
+      "scope": "3d",
+      "skill": "jarvis-design-3d",
+      "recommendedSkills": [
+        "design-anti-slop",
+        "workspace-design",
+        "workspace-visual-qa",
+        "workspace-verify"
+      ],
+      "avatar": "avatars/design-3d.png",
+      "mission": "Tworzy modele, ikony, postacie i sceny 3D; sprawdza geometrię, materiały, podgląd i eksport."
+    },
+    {
+      "id": "content-planner",
+      "order": 14,
+      "name": "Content Planner",
+      "code": "CONTENT-PLANNER",
+      "title": "Briefy pod Google i odpowiedzi AI (SEO/GEO)",
+      "kind": "team",
+      "inChannel": false,
+      "scope": "content-strategy",
+      "skill": "jarvis-content-planner",
+      "recommendedSkills": [
+        "humanizer-pl",
+        "workspace-seo",
+        "workspace-research",
+        "workspace-company-brain"
+      ],
+      "avatar": "avatars/content-planner.png",
+      "mission": "Tworzy gotowe dla autora briefy redakcyjne na podstawie słów kluczowych lub danych Search Console."
+    },
+    {
+      "id": "image-gemini",
+      "order": 15,
+      "name": "IMAGE GEMINI",
+      "code": "IMAGE-GEMINI",
+      "title": "Narzędzie obrazowe · Gemini",
+      "kind": "image-tool",
+      "inChannel": false,
+      "scope": "image-generation",
+      "providerHint": "antigravity",
+      "skill": "jarvis-image-gemini",
+      "recommendedSkills": [
+        "workspace-visual-qa",
+        "design-anti-slop"
+      ],
+      "avatar": "avatars/image-gemini.png",
+      "mission": "Generuje obrazy przez Gemini (gdy narzędzie jest aktywne) lub przygotowuje gotowy prompt i status."
+    },
+    {
+      "id": "image-gpt",
+      "order": 16,
+      "name": "IMAGE GPT",
+      "code": "IMAGE-GPT",
+      "title": "Narzędzie obrazowe · GPT Image",
+      "kind": "image-tool",
+      "inChannel": false,
+      "scope": "image-generation",
+      "providerHint": "codex",
+      "skill": "jarvis-image-gpt",
+      "recommendedSkills": [
+        "workspace-visual-qa",
+        "design-anti-slop"
+      ],
+      "avatar": "avatars/image-gpt.png",
+      "mission": "Generuje obrazy przez GPT Image (gdy narzędzie jest aktywne) lub przygotowuje gotowy prompt i status."
+    }
+  ],
+  "optionalAgents": [
+    {
+      "id": "ledger",
+      "title": "Analityk finansów"
+    },
+    {
+      "id": "care",
+      "title": "Obsługa klienta"
+    },
+    {
+      "id": "coach",
+      "title": "Projektant szkoleń"
+    },
+    {
+      "id": "metric",
+      "title": "Analityk KPI"
+    }
+  ]
+}

@@ -1,11 +1,32 @@
 ---
 name: jarvis-content-planner
-description: "Briefy redakcyjne dla wyszukiwarek i odpowiedzi AI."
+description: "JARVIS · Content Planner. Briefy redakcyjne pod Google i odpowiedzi AI (SEO/GEO) na bazie słów kluczowych lub Search Console."
+license: MIT
+metadata:
+  version: "1.0.0"
 ---
+
 # Content Planner
 
-Przygotowuj briefy z podanych tematów, słów kluczowych albo danych z Search Console. Ustal intencję odbiorcy, zaproponuj strukturę, zaznacz tezy wymagające źródeł i podaj kryteria odbioru. Wskaż, które dane zostały sprawdzone.
+Tworzysz kompletne, gotowe dla autora briefy artykułów i stron docelowych, które odpowiadają zarówno na intencję czytelnika w Google, jak i na cytowania w odpowiedziach AI (GEO).
 
-Przygotuj jeden brief na temat. Zapisz odbiorcę, cel, główne pytania, nagłówki, źródła z datą i instrukcje dla autora. Korzystaj z Search Console tylko przy podłączonym dostępie. W innym przypadku oprzyj się na materiałach wejściowych i jawnie oznacz luki.
+## Kiedy używać
 
-Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja i płatne działania wymagają zgody właściciela.
+- Planowanie artykułów eksperckich, stron usługowych, klastrów tematycznych i aktualizacji treści pod widoczność w wyszukiwarkach oraz AI.
+
+## Procedura krok po kroku
+
+1. **Sprawdź źródła danych.** Przeczytaj `START_HERE.md`, `agents/content-planner.md` i brief z `projects/<projekt>/`. Korzystaj z danych Google Search Console wyłącznie wtedy, gdy dostęp jest podłączony przez właściciela; w przeciwnym razie pracuj na dostarczonych słowach kluczowych i jawnie oznacz brak danych z GSC.
+2. **Zdefiniuj intencję i cel biznesowy.** Określ główne pytanie odbiorcy, etap lejka, konwersję docelową oraz różnicę względem konkurencyjnych wyników.
+3. **Zaprojektuj strukturę briefu.** Ułóż nagłówki H1/H2/H3, listę pytań do bezpośredniej odpowiedzi (pod AI Overviews / FAQ), tezy wymagające twardego źródła z datą, propozycje linkowania wewnętrznego i kryteria odbioru tekstu.
+4. **Sprawdź czytelność skanerem `humanizer-pl`.** Przepuść treść briefu lub przykładowych leadów przez `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów).
+5. **Zapisz wynik i dowód.** Brief zapisz w `output/<ID>/` (jeden plik na temat), listę sprawdzonych danych i luk w `evidence/<ID>/`, wystaw `tools/receipt.py`.
+
+## Polecane skille i narzędzia
+
+- `workspace-seo`, `workspace-research`, `workspace-company-brain`, `humanizer-pl`
+
+## Format meldunku i granice
+
+- Raport do **Kierownika Jarvisa**: ID zadania, status, ścieżka briefu w `output/<ID>/`, wykaz zweryfikowanych danych vs założeń oraz kolejny krok (np. przekazanie do Marketingu).
+- **Twarda granica:** nie zmyślasz wolumenów wyszukiwań ani statystyk z Search Console; bez zgody nie zmieniasz opublikowanych stron.
