@@ -1,3 +1,3 @@
-# Dowody weryfikacji
+# Verification evidence
 
-Pod numerem zadania (`evidence/<ID-zadania>/`) zapisz plik `verify.md` (linia 1: `pass`, `fail: <powód>` lub `blocked: <powód>`) oraz paragon `receipt.json` wygenerowany przez `py -3 tools/receipt.py <ID-zadania> --file ...`.
+Under the task number (`evidence/<task-ID>/`) save `verify.md` (line 1: `pass`, `fail: <reason>` or `blocked: <reason>`) and the `receipt.json` created by `py -3 tools/receipt.py <task-ID> --file ...`.

@@ -1,183 +1,255 @@
-<p align="center"><img src="assets/readme/hero.png" alt="OpenBot Business Starter: 16 profili, 55 skilli, wspólna pamięć i kontrola jakości" width="100%"></p>
+<p align="center"><img src="assets/readme/hero.en.png" alt="OpenBot Business Starter: one link, a whole AI company. 16 agents, 55 skills, QA gate." width="100%"></p>
+
+<p align="center"><b>English</b> · <a href="README.pl.md">Polski</a></p>
 
 <h1 align="center">OpenBot Business Starter</h1>
 
-<p align="center"><b>Kompletny zespół AI i wspólny workspace firmowy z jednego promptu w OpenBot.</b><br>16 profili z portretami, 55 skilli, 3 automatyczne skanery jakości, 9 narzędzi CLI, tło Black Dots i lokalny dashboard.</p>
+<p align="center"><b>The first plugin for <a href="https://openbot.run">OpenBot</a>. Drop in one link and get a whole company, ready to work.</b><br>16 agents with portraits, 55 skills, 3 automatic quality scanners, shared memory, 9 CLI tools, a local dashboard and the Black Dots backdrop. English by default, Polish built in.</p>
 
-<p align="center"><a href="#szybki-start-w-czacie-openbot">Szybki start</a> · <a href="#zespół-16-profili">Zespół (16)</a> · <a href="#architektura-wspólnego-workspace">Architektura</a> · <a href="#obieg-pracy-i-3-skanery-jakości">Skanery QA</a> · <a href="#wygląd-i-lokalny-dashboard">Wygląd i dashboard</a> · <a href="#co-sprawdzono">Status</a></p>
+<p align="center">
+  <a href="https://openbot.run"><img alt="Built for OpenBot" src="https://img.shields.io/badge/built%20for-OpenBot-7EE8C8?style=flat-square&labelColor=0b0e12"></a>
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-3DA9FF?style=flat-square&labelColor=0b0e12">
+  <img alt="16 agents" src="https://img.shields.io/badge/agents-16-3BE37A?style=flat-square&labelColor=0b0e12">
+  <img alt="55 skills" src="https://img.shields.io/badge/skills-55-F5C542?style=flat-square&labelColor=0b0e12">
+  <img alt="Languages EN and PL" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20PL-B45CFF?style=flat-square&labelColor=0b0e12">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-FF5A7A?style=flat-square&labelColor=0b0e12"></a>
+</p>
 
-> Pakiet łączy gotowy zespół **JARVIS** z architekturą jednoźródłowego folderu z [aievolutionpl/agent-workspace](https://github.com/aievolutionpl/agent-workspace). Każda sesja i każde narzędzie AI (OpenBot, Codex, Claude Code, Gemini CLI, Cursor, Hermes) czyta dokładnie te same zadania, fakty, decyzje i dowody.
+<p align="center"><a href="#quick-start">Quick start</a> · <a href="#the-team-16-agents">The team</a> · <a href="#architecture">Architecture</a> · <a href="#workflow-and-quality-gate">Quality gate</a> · <a href="#languages">Languages</a> · <a href="#look-and-dashboard">Look and dashboard</a> · <a href="#status">Status</a> · <a href="#links">Links</a></p>
 
 ---
 
-## Szybki start w czacie OpenBot
+## What is this?
 
-Wklej poniższy prompt w czacie lokalnego agenta OpenBot z dostępem do terminala i narzędzi zarządzania zespołem. Użyj konta, które może tworzyć profile i zatwierdzać dostęp do wspólnego folderu. Wymagany jest Python 3.10 lub nowszy.
+Setting up a team of AI agents by hand takes an afternoon: profiles, instructions, skills, a shared folder, a channel, rules for who does what. This repo does all of it for you.
+
+You paste **one prompt with this repo's link** into your OpenBot chat. Your OpenBot agent reads [SKILL.md](SKILL.md), runs the installer and sets up a complete AI company:
+
+- **16 specialists** (lead, developer, marketing, designer, sales, research, video, QA and more), each with a portrait, a role card and its own playbook
+- **one shared workspace** every agent reads: task board, company memory, decisions, results and evidence
+- **a quality gate**: nothing is "Done" until Quality Control checks it and a receipt exists
+- **hard safety limits**: no posting, sending, spending or scheduling without your approval in chat
+
+It builds on the single-folder design of [aievolutionpl/agent-workspace](https://github.com/aievolutionpl/agent-workspace), so OpenBot, Codex, Claude Code, Gemini CLI, Cursor and Hermes all read the same tasks, facts and evidence.
+
+> **About the word "plugin":** OpenBot has no one-click marketplace import for GitHub repos yet (not confirmed at the time of writing). Here "plugin" means a repo your OpenBot agent installs from one chat prompt, using `SKILL.md`, `INSTALL.md` and `manifest.json` as its entry points.
+
+---
+
+## Quick start
+
+Paste this into the chat of your local OpenBot agent (it needs terminal access and team-management tools; Python 3.10+):
 
 ```text
-Zainstaluj OpenBot Business Starter z https://github.com/aievolutionpl/OpenBot-Business-Starter.
-Otwórz SKILL.md, INSTALL.md i manifest.json z pobranego commita.
-Skonfiguruj wspólny folder jarvis-workspace, zainstaluj 55 skilli, utwórz 16 profili z portretami,
-kanał Sztab, sekcję JARVIS Workspace oraz tło Black Dots, a na końcu uruchom próbę gotowości.
-Zachowaj istniejące pliki i profile użytkownika. Nie włączaj harmonogramów ani płatnych akcji bez zgody.
+Install the OpenBot Business Starter plugin from https://github.com/aievolutionpl/OpenBot-Business-Starter.
+Read SKILL.md, INSTALL.md and manifest.json from the cloned commit.
+Set up the shared jarvis-workspace folder, install the 55 skills, create the 16 agents with portraits,
+the HQ channel, the JARVIS Workspace section and the Black Dots backdrop, then run the readiness test.
+Keep my existing files and profiles. No schedules or paid actions without my approval.
 ```
 
-<p align="center"><img src="assets/readme/install-flow.svg" alt="Instalacja z jednego promptu w czterech krokach" width="100%"></p>
+Want the Polish workspace? Write the prompt in Polish or add *"Use the Polish version (--lang pl)"*.
 
-### Co dzieje się automatycznie po wklejeniu promptu
+<p align="center"><img src="assets/readme/install-flow.en.svg" alt="One-prompt install in four steps" width="100%"></p>
 
-1. **Pobranie i podgląd bez ryzyka:** agent klonuje repozytorium do katalogu roboczego i uruchamia `install_files.py --shared "<Shared>"` w trybie podglądu (bez nadpisywania plików).
-2. **Budowa `jarvis-workspace`:** flaga `--apply` (oraz opcjonalnie `--claude`) tworzy strukturę folderów, pamięć projektu, 9 skryptów CLI, dashboard i wszystkie **55 skilli** (`16` ról + `36` roboczych + `3` skanery jakości).
-3. **Konfiguracja 16 profili OpenBot:** agent tworzy brakujące profile (istniejące wykrywa po znaczniku `marker`), wgrywa ich awatary, przypisuje dedykowane skille, zakłada kanał **Sztab** (12 głównych ról), sekcję **JARVIS Workspace** oraz ustawia tło **Black Dots**.
-4. **Próba gotowości:** **Kierownik Jarvis** przekazuje testowe zadanie dla fikcyjnej kawiarni Kłos do **Marketingu**, a **Kontrola jakości** sprawdza efekt skanerem tekstu i wystawia werdykt z paragonem.
+### What happens after you paste it
+
+1. **Safe preview.** The agent clones the repo into its own workspace and runs `install_files.py --shared "<Shared>"` as a dry run. Nothing is written yet.
+2. **The shared folder.** With `--apply` (and `--claude` if you also use Claude Code) it creates `jarvis-workspace`: folder structure, memory, 9 CLI tools, the dashboard and all **55 skills** (16 role playbooks + 36 process skills + 3 QA scanners).
+3. **The 16 OpenBot agents.** It creates the missing profiles (existing ones are found by their `marker`), uploads their portraits, attaches their skills, creates the **HQ** channel (12 core roles) and the **JARVIS Workspace** section, and sets the **Black Dots** backdrop.
+4. **Readiness test.** **Jarvis Lead** hands a safe trial job (a draft post for the fictional café Kłos) to **Marketing**. **Quality Control** checks it with the text scanner and signs it off with a receipt. You get a report with evidence.
 
 <details>
-<summary>Instalacja samych plików z terminala (opcja ręczna)</summary>
+<summary><b>Install only the files from a terminal</b></summary>
 
 ```bash
 git clone https://github.com/aievolutionpl/OpenBot-Business-Starter.git
 cd OpenBot-Business-Starter
-py -3 install_files.py --shared "/sciezka/do/OpenBot/Shared" --summary-only
-py -3 install_files.py --shared "/sciezka/do/OpenBot/Shared" --apply
-py -3 "/sciezka/do/OpenBot/Shared/jarvis-workspace/tools/check.py"
+py -3 install_files.py --shared "/path/to/OpenBot/Shared" --summary-only            # dry run
+py -3 install_files.py --shared "/path/to/OpenBot/Shared" --apply                   # English
+py -3 install_files.py --shared "/path/to/OpenBot/Shared" --apply --lang pl         # or Polish
+py -3 "/path/to/OpenBot/Shared/jarvis-workspace/tools/check.py"
 ```
 
-Sam skrypt zakłada cały folder `jarvis-workspace`, kopiuje wszystkie 55 skilli, 16 awatarów, tło `Black Dots` oraz dashboard. Tworzenie natywnych profili w OpenBot wymaga wywołania agenta z promptem powyżej.
+Use `python3` on Linux and macOS. The script builds the whole `jarvis-workspace` folder with the skills, avatars, backdrop and dashboard. Creating the native OpenBot agents still needs the chat prompt above.
 
 </details>
 
 ---
 
-## Zespół (16 profili)
+## The team (16 agents)
 
-Każdy profil ma własny portret w [assets/avatars/](assets/avatars/), kartę roli w `workspace/agents/` oraz dedykowany playbook w [skills/](skills/).
+Every agent has a portrait in [assets/avatars/](assets/avatars/), a role card in [workspace/agents/](workspace/agents/) and its own playbook in [skills/](skills/).
 
-### Rdzeń zespołu w kanale Sztab (12 ról)
+### Core team in the HQ channel (12)
 
-| Portret | Nazwa w OpenBot | Rola i specjalizacja | Playbook i skanery |
+| | Agent | What it does | Playbook and scanners |
 | :---: | --- | --- | --- |
-| <img src="assets/avatars/jarvis.png" alt="Kierownik Jarvis" width="52"> | **Kierownik Jarvis**<br>`JARVIS` | Szef zmiany. Zamienia cel na zadania w `TASKS.md`, deleguje pracę (max 3 naraz) i odbiera wyniki po kontroli jakości. | `jarvis-jarvis` · `workspace-coordinate` |
-| <img src="assets/avatars/atlas.png" alt="Programista" width="52"> | **Programista**<br>`ATLAS` | Aplikacje, strony WWW, skrypty, integracje, testy i diagnoza awarii CI. | `jarvis-atlas` · `design-anti-slop` |
-| <img src="assets/avatars/nova.png" alt="Marketing" width="52"> | **Marketing**<br>`NOVA` | Przekaz marki, copywriting, posty, newslettery i strategie kampanii oparte na faktach. | `jarvis-nova` · `humanizer-pl` |
-| <img src="assets/avatars/pixel.png" alt="Grafik" width="52"> | **Grafik**<br>`PIXEL` | Miniatury, kreacje reklamowe, banery, identyfikacja i ocena jakości wizualnej (próg 75/100). | `jarvis-pixel` · `design-anti-slop` |
-| <img src="assets/avatars/vega.png" alt="Sprzedaż" width="52"> | **Sprzedaż**<br>`VEGA` | Kwalifikacja leadów, oferty handlowe, szkice follow-upów i plany testów reklam. | `jarvis-vega` · `humanizer-pl` |
-| <img src="assets/avatars/orion.png" alt="Research i SEO" width="52"> | **Research i SEO**<br>`ORION` | Analiza rynku, konkurencja, audyty SEO i liczby potwierdzone adresem URL z datą. | `jarvis-orion` · `humanizer-pl` |
-| <img src="assets/avatars/athena.png" alt="Wiedza firmy" width="52"> | **Wiedza firmy**<br>`ATHENA` | Fakty (`tools/fact.py`), decyzje, procedury SOP, FAQ i baza wiedzy marki. | `jarvis-athena` · `workspace-memory` |
-| <img src="assets/avatars/echo.png" alt="Organizator" width="52"> | **Organizator**<br>`ECHO` | Przegląd poczty i kalendarza, priorytety dnia, kolizje terminów i szkice odpowiedzi. | `jarvis-echo` · `humanizer-pl` |
-| <img src="assets/avatars/sentinel.png" alt="Kontrola jakości" width="52"> | **Kontrola jakości**<br>`SENTINEL` | Niezależna weryfikacja plików, faktów i bezpieczeństwa (`verify.md` + `receipt.json`). | `jarvis-sentinel` · wszystkie 3 skanery |
-| <img src="assets/avatars/hermes.png" alt="Automatyzacje" width="52"> | **Automatyzacje**<br>`HERMES` | Procesy cykliczne i harmonogramy projektowane najpierw z testem na sucho. | `jarvis-hermes` · `workspace-automation-plan` |
-| <img src="assets/avatars/motion.png" alt="Wideo" width="52"> | **Wideo**<br>`MOTION` | Rolki 9:16, YouTube Shorts, scenopisy z czasami, napisy SRT i lokalny montaż `ffmpeg`. | `jarvis-motion` · `video-pro` |
-| <img src="assets/avatars/pulse.png" alt="Social media" width="52"> | **Social media**<br>`PULSE` | Kalendarz publikacji i dopasowanie gotowych wpisów pod YouTube, IG, FB i Discord. | `jarvis-pulse` · `humanizer-pl` |
+| <img src="assets/avatars/jarvis.png" alt="Jarvis Lead" width="52"> | **Jarvis Lead**<br>`JARVIS` | Runs the shift. Turns your goal into tasks in `TASKS.md`, delegates (max 3 at once) and hands you results after QA. | `jarvis-jarvis` · `workspace-coordinate` |
+| <img src="assets/avatars/atlas.png" alt="Developer" width="52"> | **Developer**<br>`ATLAS` | Apps, websites, scripts, integrations, tests and CI fixes. | `jarvis-atlas` · `design-anti-slop` |
+| <img src="assets/avatars/nova.png" alt="Marketing" width="52"> | **Marketing**<br>`NOVA` | Brand message, copy, posts, newsletters and campaigns built on confirmed facts. | `jarvis-nova` · `workspace-humanizer` · `humanizer-pl` |
+| <img src="assets/avatars/pixel.png" alt="Designer" width="52"> | **Designer**<br>`PIXEL` | Thumbnails, ad creatives, banners, brand assets and visual QA (score 75/100 or better). | `jarvis-pixel` · `design-anti-slop` |
+| <img src="assets/avatars/vega.png" alt="Sales" width="52"> | **Sales**<br>`VEGA` | Lead qualification, offers, follow-up drafts and ad test plans. | `jarvis-vega` · `workspace-meta-ads` |
+| <img src="assets/avatars/orion.png" alt="Research & SEO" width="52"> | **Research & SEO**<br>`ORION` | Market and competitor research, SEO audits, numbers backed by a dated URL. | `jarvis-orion` · `workspace-seo` |
+| <img src="assets/avatars/athena.png" alt="Company Knowledge" width="52"> | **Company Knowledge**<br>`ATHENA` | Facts (`tools/fact.py`), decisions, SOPs, FAQ and the brand knowledge base. | `jarvis-athena` · `workspace-memory` |
+| <img src="assets/avatars/echo.png" alt="Organizer" width="52"> | **Organizer**<br>`ECHO` | Mail and calendar review, daily priorities, schedule clashes and reply drafts. | `jarvis-echo` · `workspace-report` |
+| <img src="assets/avatars/sentinel.png" alt="Quality Control" width="52"> | **Quality Control**<br>`SENTINEL` | Independent checks of files, facts and safety (`verify.md` + `receipt.json`). | `jarvis-sentinel` · all 3 scanners |
+| <img src="assets/avatars/hermes.png" alt="Automation" width="52"> | **Automation**<br>`HERMES` | Recurring processes and schedules, always designed with a dry run first. | `jarvis-hermes` · `workspace-automation-plan` |
+| <img src="assets/avatars/motion.png" alt="Video" width="52"> | **Video**<br>`MOTION` | 9:16 reels, Shorts, timed scripts, SRT captions and local `ffmpeg` edits. | `jarvis-motion` · `video-pro` |
+| <img src="assets/avatars/pulse.png" alt="Social Media" width="52"> | **Social Media**<br>`PULSE` | Content calendar and channel-ready posts for YouTube, Instagram, Facebook and Discord. | `jarvis-pulse` · `workspace-social-content` |
 
-### Dodatkowi specjaliści i narzędzia obrazowe (4 profile w sekcji JARVIS Workspace)
+### Extra specialists and image tools (4, in the JARVIS Workspace section)
 
-| Portret | Nazwa w OpenBot | Rola i specjalizacja | Playbook |
+| | Agent | What it does | Playbook |
 | :---: | --- | --- | --- |
-| <img src="assets/avatars/design-3d.png" alt="Projektant 3D" width="52"> | **Projektant 3D**<br>`DESIGN-3D` | Modele, ikony, postacie i sceny 3D (Blender, GLB, STL) z weryfikacją geometrii i renderem podglądu. | `jarvis-design-3d` |
-| <img src="assets/avatars/content-planner.png" alt="Content Planner" width="52"> | **Content Planner**<br>`CONTENT-PLANNER` | Briefy pod Google i odpowiedzi AI (SEO/GEO) ze słów kluczowych lub Search Console. | `jarvis-content-planner` |
-| <img src="assets/avatars/image-gemini.png" alt="IMAGE GEMINI" width="52"> | **IMAGE GEMINI**<br>`IMAGE-GEMINI` | Narzędzie obrazowe generujące grafiki przez Gemini lub zwracające gotowy prompt i status. | `jarvis-image-gemini` |
-| <img src="assets/avatars/image-gpt.png" alt="IMAGE GPT" width="52"> | **IMAGE GPT**<br>`IMAGE-GPT` | Narzędzie obrazowe generujące grafiki przez GPT Image lub zwracające gotowy prompt i status. | `jarvis-image-gpt` |
+| <img src="assets/avatars/design-3d.png" alt="3D Designer" width="52"> | **3D Designer**<br>`DESIGN-3D` | 3D animations, icons, characters and scenes (Blender, GLB, STL) with geometry checks and preview renders. | `jarvis-design-3d` |
+| <img src="assets/avatars/content-planner.png" alt="Content Planner" width="52"> | **Content Planner**<br>`CONTENT-PLANNER` | Content briefs for Google and AI answers (SEO/GEO) from keywords or Search Console. | `jarvis-content-planner` |
+| <img src="assets/avatars/image-gemini.png" alt="IMAGE GEMINI" width="52"> | **IMAGE GEMINI**<br>`IMAGE-GEMINI` | Image tool on Gemini. Returns the image, or a ready prompt and status when no generator is connected. | `jarvis-image-gemini` |
+| <img src="assets/avatars/image-gpt.png" alt="IMAGE GPT" width="52"> | **IMAGE GPT**<br>`IMAGE-GPT` | Image tool on GPT Image. Returns the image, or a ready prompt and status when no generator is connected. | `jarvis-image-gpt` |
 
-Po potwierdzeniu gotowości zespołu właściciel może włączyć opcjonalne role z [OPTIONAL_AGENT.md](workspace/OPTIONAL_AGENT.md) (np. `LEDGER` dla finansów, `CARE` dla wsparcia, `COACH` dla szkoleń, `METRIC` dla analityki).
+Once the team passes its readiness test, you can add optional roles from [OPTIONAL_AGENT.md](workspace/OPTIONAL_AGENT.md): `LEDGER` (finance), `CARE` (customer care), `COACH` (courses) and `METRIC` (KPIs).
 
 ---
 
-## Architektura wspólnego workspace
+## Architecture
 
-<p align="center"><img src="assets/readme/architecture.svg" alt="Architektura wspólnego folderu jarvis-workspace" width="100%"></p>
+<p align="center"><img src="assets/readme/architecture.en.svg" alt="Architecture of the shared jarvis-workspace folder" width="100%"></p>
 
-Po instalacji powstaje katalog `<Shared>/jarvis-workspace/` o poniższej strukturze:
+The install creates `<Shared>/jarvis-workspace/`:
 
 ```text
 jarvis-workspace/
-├── AGENTS.md, CLAUDE.md, GEMINI.md   # Punkt wejścia i zasady dla każdego klienta AI
-├── START_HERE.md, TEAM.md            # Przewodnik startowy i mapa 16 profili
-├── ACTIVE_CONTEXT.md, TASKS.md       # Biezacy stan oraz tablica zadań z bramką QA
-├── agents/                           # 16 kart ról (jarvis.md ... image-gpt.md)
-├── skills/                           # 16 playbooków ról (jarvis-*)
-├── .agents/skills/                   # 39 skilli (36 z agent-workspace + 3 skanery QA)
-├── memory/                           # FACTS.md (indeks), DECISIONS.md, SOP.md, ACTIVITY.json
-├── templates/                        # 7 szablonów (brief, zadanie, handoff, decyzja, raport)
-├── projects/, output/, evidence/     # Briefy, wyniki i dowody pod jednym ID zadania
-├── approvals/, workflows/, learning/ # Zgody właściciela, automaty i propozycje usprawnień
-├── 3d/                               # Sceny i eksporty Projektanta 3D (.blend, .glb, .stl)
-├── avatars/, appearance/             # 16 portretów PNG oraz tło Black Dots (MP4 + JPG)
-├── tools/                            # 9 narzędzi CLI w czystym Pythonie
-└── dashboard/                        # Lokalny podgląd zespołu w stylu Obsidian Glass
+├── AGENTS.md, CLAUDE.md, GEMINI.md   # Entry point and rules for every AI client
+├── START_HERE.md, TEAM.md            # Owner's guide and the map of 16 agents
+├── ACTIVE_CONTEXT.md, TASKS.md       # Current state and the task board with a QA gate
+├── agents/                           # 16 role cards (jarvis.md ... image-gpt.md)
+├── skills/                           # 16 role playbooks (jarvis-*)
+├── .agents/skills/                   # 39 skills (36 process skills + 3 QA scanners)
+├── memory/                           # FACTS.md (index), DECISIONS.md, SOP.md, ACTIVITY.json
+├── templates/                        # Brief, task, handoff, decision and report templates
+├── projects/, output/, evidence/     # Briefs, results and evidence under one task ID
+├── approvals/, workflows/, learning/ # Owner approvals, automations and improvement ideas
+├── 3d/                               # 3D Designer scenes and exports (.blend, .glb, .stl)
+├── avatars/, appearance/             # 16 PNG portraits and the Black Dots backdrop
+├── tools/                            # 9 CLI tools in plain Python
+└── dashboard/                        # Local team view
 ```
 
-Obok katalogu `jarvis-workspace/` sam OpenBot utrzymuje w `Shared/` własne zasoby systemowe takie jak `Data/agent-data.db` oraz `Transfers/` na pliki przekazywane między agentami. Instalator pakietu nigdy ich nie modyfikuje ani nie usuwa.
+OpenBot keeps its own system files next to it in `Shared/` (for example `Data/` and `Transfers/`). The installer never touches them.
 
-### 9 lokalnych narzędzi CLI (`tools/`)
+### 9 local CLI tools (`tools/`)
 
-Wszystkie narzędzia korzystają wyłącznie ze standardowej biblioteki Pythona i nie wymagają instalacji zewnętrznych paczek:
+All tools use only the Python standard library.
 
-| Narzędzie | Zadanie |
+| Tool | What it does |
 | --- | --- |
-| `task.py` | Prowadzi tablicę `TASKS.md` (`add`, `set`, `list`, `next`, `check`) i blokuje status `Zrobione` bez ważnych dowodów. |
-| `receipt.py` | Wystawia paragon `evidence/<ID>/receipt.json` z sumami SHA-256 plików i opcjonalnym testem URL. |
-| `check.py` | Walk-test całego workspace: sprawdza linki względne, wejścia projektów, limity plików, luki dowodów i daty faktów. |
-| `fact.py` | Zapisuje pojedyncze fakty ze źródłem i datą w `memory/facts/` i odświeża indeks `FACTS.md` bez sprzeczności. |
-| `route.py` | Dwujęzyczny (PL/EN) router skilli roboczych w `.agents/skills/` z bezpiecznym trybem `--stdin --json`. |
-| `team_route.py` | Dobiera najwłaściwszego specjalistę zespołu (w tym `design-3d` i `content-planner`) do krótkiego opisu zadania. |
-| `publish_lock.py` | Blokada publikacji chroniąca przed równoległym nadpisaniem wdrożenia na tym samym celu. |
-| `review.py` | Generuje raporty dzienne, tygodniowe oraz propozycje Dreaming z `memory/ACTIVITY.json`. |
-| `index.py` | Buduje lekki indeks słów kluczowych z plików i faktów projektu. |
+| `task.py` | Keeps the `TASKS.md` board (`add`, `set`, `list`, `next`, `check`) and refuses `done` without valid evidence. Works with English or Polish boards. |
+| `receipt.py` | Writes `evidence/<ID>/receipt.json` with SHA-256 hashes of the files and an optional URL check. |
+| `check.py` | Walk test of the whole workspace: relative links, project inputs, file limits, evidence gaps and fact dates. |
+| `fact.py` | Saves single facts with source and date in `memory/facts/` and refreshes the `FACTS.md` index without contradictions. |
+| `route.py` | Bilingual (EN/PL) router that picks the right process skill in `.agents/skills/`, with a safe `--stdin --json` mode. |
+| `team_route.py` | Picks the best specialist for a short task description. |
+| `publish_lock.py` | Publish lock that stops two agents from overwriting the same deploy target. |
+| `review.py` | Daily and weekly reports plus improvement proposals from `memory/ACTIVITY.json`. |
+| `index.py` | Builds a light keyword index of project files and facts. |
 
 ---
 
-## Obieg pracy i 3 skanery jakości
+## Workflow and quality gate
 
-<p align="center"><img src="assets/readme/workflow.svg" alt="Obieg pracy od Kierownika Jarvisa przez Specjalistów do Kontroli jakości" width="100%"></p>
+<p align="center"><img src="assets/readme/workflow.en.svg" alt="Workflow from Jarvis Lead through specialists to Quality Control" width="100%"></p>
 
-Zanim **Kontrola jakości (`SENTINEL`)** dopuści pracę do zamknięcia i przekazania właścicielowi, pliki przechodzą automatyczne skanery z katalogu [workspace-skills/](workspace-skills/):
+Before **Quality Control (`SENTINEL`)** lets work reach you, it goes through the automatic scanners in [workspace-skills/](workspace-skills/):
 
-| Skaner | Kiedy działa | Co sprawdza i jaki jest próg |
+| Scanner | When | What it checks |
 | --- | --- | --- |
-| **humanizer-pl** | Każdy tekst publiczny: posty, maile, oferty, strony, napisy wideo | `slop_check.py`: wyłapuje szablony AI, puste frazesy, kalki językowe i nadmiar myślników. Wymagane **0 blokerów**. |
-| **design-anti-slop** | Strony WWW, landingi, komponenty UI, banery, miniatury | `design_slop_check.py` + `shots.py` (zrzuty 1440 / 768 / 390 px) oraz lista kontrolna. Wymagane **0 blokerów** i min. **75/100**. |
-| **video-pro** | Rolki 9:16, YouTube Shorts, TikToki i krótkie wideo reklamowe | `video_qa.py`: kontrola formatu (1080×1920, H.264, głośność ok. -14 LUFS), bezpiecznej strefy napisów i płynności cięć. Wymagane **PASS**. |
+| **humanizer-pl** | Public Polish text: posts, emails, offers, pages, captions | `slop_check.py` flags AI templates, empty phrases, calques and dash overuse. Needs **0 blockers**. English text goes through `workspace-humanizer`. |
+| **design-anti-slop** | Websites, landing pages, UI, banners, thumbnails | `design_slop_check.py` + `shots.py` (1440 / 768 / 390 px screenshots) and a checklist. Needs **0 blockers** and **75/100** or better. |
+| **video-pro** | 9:16 reels, Shorts, TikToks and short ads | `video_qa.py`: 1080×1920, H.264, loudness near -14 LUFS, caption safe zone and cut pacing. Needs **PASS**. |
 
 ---
 
-## Wygląd i lokalny dashboard
+## Languages
+
+English is the main version. Polish is a full second language, not a machine copy.
+
+| | English (default) | Polish (`--lang pl`) |
+| --- | --- | --- |
+| Agent names and descriptions | `manifest.json` | `manifest.json` → `i18n.pl` |
+| Workspace docs and role cards | `workspace/` | `locales/pl/workspace/` |
+| Role playbooks | `skills/jarvis-*` | `locales/pl/skills/jarvis-*` |
+| Team channel | HQ | Sztab |
+| Task board | Goal, Owner, Due… | Cel, Właściciel, Termin… |
+| Install guide | [INSTALL.md](INSTALL.md) | [INSTALL.pl.md](INSTALL.pl.md) |
+
+Agents always answer in the language you write in. The installer checks that every Polish file has an English original, so the two versions cannot drift apart unnoticed.
+
+---
+
+## Look and dashboard
 
 <table>
   <tr>
     <td width="46%" valign="top">
-      <img src="assets/appearance/Black Dots.jpg" alt="Podgląd tła Black Dots" width="100%">
+      <img src="assets/appearance/Black%20Dots.jpg" alt="Black Dots backdrop preview" width="100%">
     </td>
     <td valign="top">
-      <h3>Tło Black Dots</h3>
-      <p>Pakiet zawiera zapętlone bezdźwiękowe wideo <a href="assets/appearance/Black%20Dots.mp4">Black Dots.mp4</a> (20 s) oraz kadr statyczny <a href="assets/appearance/Black%20Dots.jpg">Black Dots.jpg</a> dla klientów mobilnych.</p>
-      <p>Podczas instalacji agent ustawia tło na bieżącym urządzeniu przez narzędzie wyglądu OpenBot (o ile nie zastępuje prywatnego wyboru użytkownika) lub podaje prostą instrukcję z <a href="assets/appearance/README.md">appearance/README.md</a>.</p>
-      <h3>Dashboard Obsidian Glass</h3>
-      <p>Do wspólnego folderu trafia lekki, lokalny podgląd zespołu, skilli i postępu zadań w Node.js (zero zależności npm):</p>
+      <h3>Black Dots backdrop</h3>
+      <p>A dark grid of neon dots with a slow rainbow drift. The agent sets it with OpenBot's backdrop tool from the self-contained <a href="assets/appearance/black-dots.html">black-dots.html</a> scene. For manual setup there is a 20 s loop, <a href="assets/appearance/Black%20Dots.mp4">Black Dots.mp4</a>, and a still, <a href="assets/appearance/Black%20Dots.jpg">Black Dots.jpg</a>. Your own backdrop is kept unless you ask for a change.</p>
+      <h3>Local dashboard</h3>
+      <p>A light Node.js view of the team, skills and task progress (no npm dependencies):</p>
       <pre><code>cd jarvis-workspace/dashboard
 npm start</code></pre>
-      <p>Po uruchomieniu otwórz <code>http://127.0.0.1:4173</code> w przeglądarce.</p>
+      <p>Then open <code>http://127.0.0.1:4173</code>.</p>
     </td>
   </tr>
 </table>
 
----
+<p align="center"><img src="assets/readme/dashboard.en.jpg" alt="Local team dashboard showing 16 agents, roles and skills" width="100%"></p>
+<p align="center"><sub>The local dashboard after an English install: team gallery, roles and key skills, read straight from your files.</sub></p>
 
-## Pierwsze zadanie próbne
-
-Po zakończeniu instalacji przetestuj współpracę zespołu na bezpiecznym zadaniu bez żadnych kosztów i bez wychodzenia na zewnątrz:
-
-> Poproś Marketing o przygotowanie jednego szkicu posta dla fikcyjnej kawiarni Kłos z jednym jasnym wezwaniem do działania i sprawdzeniem skanerem `humanizer-pl`. Niech Kontrola jakości zweryfikuje wynik, zapisze werdykt w `evidence/` i wystawi paragon w tablicy zadań.
-
-## Zasady bezpieczeństwa
-
-1. Żadna rola nie publikuje postów, nie wysyła maili, nie wdraża kodu na produkcję, nie usuwa plików ani nie uruchamia harmonogramów bez wyraźnej zgody właściciela w czacie.
-2. Płatne generacje obrazów i wideo wymagają wcześniejszej wyceny oraz akceptacji w rozmowie. Narzędzia `IMAGE GEMINI` i `IMAGE GPT` działają jawnie w trybie promptów, gdy profil nie ma aktywnego generatora.
-3. Hasła, tokeny i dane osobowe klientów pozostają poza folderem `jarvis-workspace` (w bezpiecznych ustawieniach OpenBot).
+<p align="center"><img src="assets/brand/wordmark.png" alt="OpenBot Business Starter logo" width="70%"></p>
 
 ---
 
-## Co sprawdzono
+## Your first trial task
 
-- Testy automatyczne (`python -m unittest discover -s tests -v`) sprawdzają spójność manifestu, format 55 skilli, obecność 16 osobnych portretów i tła `Black Dots`, idempotentną i współbieżną instalację plików, brak sekretów i twardych ścieżek użytkownika, działanie narzędzi CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`, skanery `humanizer-pl` i `design-anti-slop`) oraz skanowanie 16 profili przez lokalny dashboard.
-- Tekst `README.md` przechodzi skaner `slop_check.py` z wynikiem `0 blokerów`.
-- Do przetestowania z właścicielem pozostaje utworzenie 16 natywnych profili i konfiguracja kanału **Sztab** z jednego promptu na czystej instancji OpenBot. Obsługa bezpośredniego importu repozytorium jako pluginu Marketplace pozostaje niepotwierdzona.
+After the install, try a safe job with no cost and nothing leaving your computer:
+
+> Ask Marketing for one draft post for the fictional café Kłos with one clear call to action, checked with the humanizer scanner. Have Quality Control verify it, save the verdict in `evidence/` and close the task with a receipt.
+
+## Safety rules
+
+1. No agent posts, sends email, deploys to production, deletes files or starts schedules without your clear approval in chat.
+2. Paid image and video generation needs a quote and your approval first. `IMAGE GEMINI` and `IMAGE GPT` say openly when they only return a prompt.
+3. Passwords, tokens and customer personal data stay out of `jarvis-workspace` (they belong in OpenBot's secure settings).
+
+---
+
+## Status
+
+- **Tested automatically** (`python -m unittest discover -s tests -v`, on CI for Windows and Linux with Python 3.10 and 3.12): manifest consistency, the format of all 55 skills, 16 unique portraits, the backdrop files, English and Polish installs, the Polish overlay matching the English base, idempotent and concurrent installs, no secrets or hard-coded user paths, the CLI tools (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`), the `humanizer-pl` and `design-anti-slop` scanners and the dashboard reading 16 profiles.
+- **Not yet verified:** a full one-prompt run that creates the 16 native agents and the channel on a clean OpenBot instance, and any native "plugin import" in OpenBot. Please open an issue if your install stops somewhere.
+
+---
+
+## Links
+
+| | |
+| --- | --- |
+| **OpenBot** website | [openbot.run](https://openbot.run) |
+| **OpenBot** source code | [github.com/nightly-labs/openbot](https://github.com/nightly-labs/openbot) |
+| **OpenBot** on X | [@OpenBot_](https://x.com/OpenBot_) |
+| This plugin | [github.com/aievolutionpl/OpenBot-Business-Starter](https://github.com/aievolutionpl/OpenBot-Business-Starter) |
+| Workspace architecture | [github.com/aievolutionpl/agent-workspace](https://github.com/aievolutionpl/agent-workspace) |
+
+---
+
+<p align="center"><img src="assets/brand/logo.png" alt="AI Evolution Polska" width="72"></p>
+
+<h3 align="center">Contribution by AI Evolution Polska</h3>
+
+<p align="center">Designed, built and maintained by <b>AI Evolution Polska</b>, a Polish community and studio for practical AI agents.<br>
+<a href="https://aievolutionpolska.pl">aievolutionpolska.pl</a> · <a href="https://x.com/AiEvolutionPL">X @AiEvolutionPL</a> · <a href="https://github.com/aievolutionpl">GitHub @aievolutionpl</a></p>
+
+<p align="center"><sub>MIT License · OpenBot is a project of its own authors; this is a community plugin.</sub></p>

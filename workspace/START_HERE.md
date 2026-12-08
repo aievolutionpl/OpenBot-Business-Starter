@@ -1,56 +1,58 @@
-# Start tutaj — Twój workspace JARVIS
+# Start here: your JARVIS workspace
 
-Ten wspólny folder trzyma cały zespół OpenBot oraz inne podłączone narzędzia AI (Codex, Claude Code, Gemini CLI, Cursor, Hermes) w jednym rytmie pracy: te same zadania, pamięć projektów, procedury, wyniki i dowody weryfikacji.
+This shared folder keeps the whole OpenBot team and any other connected AI tools (Codex, Claude Code, Gemini CLI, Cursor, Hermes) on one rhythm: the same tasks, project memory, procedures, results and verification evidence.
 
-Napisz do **Kierownika Jarvisa**, podając **cel, termin i materiały**. Koordynator nada numer zadania w tablicy, przekaże pracę właściwym specjalistom i odbierze wynik przez Kontrolę jakości.
+Message **Jarvis Lead** with a **goal, a deadline and your materials**. The lead gives the task a number on the board, hands the work to the right specialists and accepts the result only after Quality Control has checked it.
 
-## Co gdzie leży
+## What lives where
 
-| Folder / plik | Co zawiera | Zaglądasz, gdy… |
+| Folder / file | What it holds | Open it when… |
 | --- | --- | --- |
-| [TEAM.md](TEAM.md) | Skład zespołu (16 profili) i przepływ pracy | chcesz wiedzieć, komu zlecić zadanie |
-| `agents/` | Karta każdej z 16 ról (`jarvis.md` … `image-gpt.md`) | sprawdzasz szczegóły konkretnej roli |
-| [TASKS.md](TASKS.md) | Tablica zadań prowadzona przez `tools/task.py` | sprawdzasz postęp, terminy i dowody |
-| [ACTIVE_CONTEXT.md](ACTIVE_CONTEXT.md) | Bieżący stan pracy i jeden kolejny krok | wracasz po przerwie lub w nowej sesji |
-| [projects/](projects/README.md) | Briefy i materiały źródłowe projektów | zaczynasz projekt lub wczytujesz kontekst |
-| [output/](output/README.md) | Gotowe rezultaty (`output/<ID>/`) | odbierasz wynik zadania |
-| [evidence/](evidence/README.md) | Dowody testów (`verify.md` i `receipt.json`) | sprawdzasz, co naprawdę zweryfikowano |
-| [approvals/](approvals/README.md) | Zapisy zgód właściciela na działania zewnętrzne | coś ma wyjść poza zespół |
-| [3d/](3d/README.md) | Sceny, modele i eksporty 3D (`.blend`, `.glb`, `.stl`) | pracuje Projektant 3D |
-| `memory/` | [Fakty](memory/FACTS.md), [decyzje](memory/DECISIONS.md), [procedury](memory/SOP.md) | szukasz ustaleń lub zapisujesz nowy fakt |
-| `skills/` | 16 playbooków ról (`jarvis-*`) | agent wykonuje zadanie swojej roli |
-| `.agents/skills/` | 39 skilli roboczych i 3 skanery jakości | [router](ROUTER.md) lub [mapa](SKILL_MAP.md) wskazuje metodę |
-| `tools/` | 9 skryptów CLI (tylko standardowa biblioteka Pythona) | zarządzasz tablicą, faktami, paragonami i routingiem |
-| `templates/` | 7 gotowych szablonów notatek, decyzji i przekazań | zakładasz nowy projekt lub raport |
-| [appearance/](appearance/README.md) | Tło `Black Dots` (wideo MP4 i obraz JPG) | konfigurujesz wygląd aplikacji OpenBot |
-| `dashboard/` | Lokalny podgląd zespołu w stylu Obsidian Glass | chcesz obejrzeć karty zespołu i wyniki w przeglądarce |
+| [TEAM.md](TEAM.md) | The team (16 profiles) and how work flows | you want to know who to ask |
+| `agents/` | One card per role (`jarvis.md` … `image-gpt.md`) | you need the details of one role |
+| [TASKS.md](TASKS.md) | Task board kept by `tools/task.py` | you check progress, deadlines and evidence |
+| [ACTIVE_CONTEXT.md](ACTIVE_CONTEXT.md) | Current state and the single next step | you come back after a break or start a new session |
+| [projects/](projects/README.md) | Briefs and source material per project | you start a project or load its context |
+| [output/](output/README.md) | Finished results (`output/<ID>/`) | you collect the result of a task |
+| [evidence/](evidence/README.md) | Test evidence (`verify.md` and `receipt.json`) | you check what was really verified |
+| [approvals/](approvals/README.md) | Owner approvals for external actions | something is about to leave the team |
+| [3d/](3d/README.md) | 3D scenes, models and exports (`.blend`, `.glb`, `.stl`) | the 3D Designer is working |
+| `memory/` | [Facts](memory/FACTS.md), [decisions](memory/DECISIONS.md), [procedures](memory/SOP.md) | you look for an agreed fact or record a new one |
+| `skills/` | 16 role playbooks (`jarvis-*`) | an agent works inside its role |
+| `.agents/skills/` | 39 working skills, including 3 quality scanners | the [router](ROUTER.md) or the [skill map](SKILL_MAP.md) points to a method |
+| `tools/` | 9 CLI scripts (Python standard library only) | you manage the board, facts, receipts and routing |
+| `templates/` | 7 templates for notes, decisions and handoffs | you open a new project or report |
+| [appearance/](appearance/README.md) | The `Black Dots` backdrop (MP4 video and JPG image) | you set up the look of the OpenBot app |
+| `dashboard/` | Local team dashboard in an Obsidian Glass style | you want to see team cards and results in a browser |
 
-## Trzy żelazne zasady
+## Three hard rules
 
-1. **Nic nie wychodzi na zewnątrz bez wyraźnej zgody właściciela** (publikacje, wysyłki, płatności, wdrożenia, usuwanie danych, zmiana kont i uprawnień).
-2. **Każde zadanie ma numer, wynik i dowód** w `output/<ID>/` oraz `evidence/<ID>/`, a wyniki publiczne lub ryzykowne sprawdza **Kontrola jakości**.
-3. **Żadnych sekretów w plikach.** Hasła, klucze API i prywatne dane klientów trzymaj wyłącznie w bezpiecznych narzędziach OpenBot.
+1. **Nothing leaves the team without explicit owner approval** (publishing, sending, payments, deployments, deleting data, changing accounts or permissions).
+2. **Every task has a number, a result and evidence** in `output/<ID>/` and `evidence/<ID>/`. Public or risky results are checked by **Quality Control**.
+3. **No secrets in files.** Passwords, API keys and private customer data live only in OpenBot's secure tools.
 
-## Trzy skanery jakości przed oddaniem
+## Three quality scanners before hand-off
 
-| Co oddajesz | Polecenie (z katalogu głównego workspace) | Wymagany wynik |
+| What you deliver | Command (from the workspace root) | Required result |
 | --- | --- | --- |
-| Tekst publiczny | `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik.md>` | `0 blokerów` |
-| Strona, HTML, UI | `py -3 .agents/skills/design-anti-slop/scripts/design_slop_check.py <folder>` + `shots.py` | `0 blokerów`, 3 zrzuty obejrzane |
-| Wideo | `py -3 .agents/skills/video-pro/scripts/video_qa.py <film.mp4> --platform reels` | `PASS` |
+| Public text | `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file.md>` | `0 blockers` |
+| Page, HTML, UI | `py -3 .agents/skills/design-anti-slop/scripts/design_slop_check.py <folder>` + `shots.py` | `0 blockers`, 3 screenshots reviewed |
+| Video | `py -3 .agents/skills/video-pro/scripts/video_qa.py <film.mp4> --platform reels` | `PASS` |
 
-## Pierwsza próba i przydatne komendy
+`humanizer-pl` is tuned for Polish copy. For English copy, also run the `workspace-humanizer` skill.
 
-Poproś w czacie **Kierownika Jarvisa** lub kanał **Sztab**:
-> Przekaż Marketingowi przygotowanie jednego szkicu posta dla fikcyjnej kawiarni Kłos. Poproś Kontrolę jakości o sprawdzenie CTA oraz uruchomienie skanera tekstu i zapisz wynik oraz dowód w workspace.
+## First trial and handy commands
 
-Przydatne polecenia lokalne:
+Ask **Jarvis Lead** in chat, or post in the **HQ** channel:
+> Ask Marketing to draft one post for the fictional Kłos café. Ask Quality Control to check the call to action and run the text scanner, then save the result and the evidence in the workspace.
+
+Handy local commands:
 
 ```bash
-py -3 tools/check.py                          # sprawdza spójność linków i dowodów
-py -3 tools/task.py check                     # sprawdza tablicę TASKS.md
-py -3 tools/route.py "Napisz post na IG"      # dobiera skill roboczy
-py -3 tools/team_route.py "Zrób stronę WWW"   # wskazuje właściwego specjalistę
+py -3 tools/check.py                              # checks links and evidence
+py -3 tools/task.py check                         # checks the TASKS.md board
+py -3 tools/route.py "Write an Instagram post"    # picks a working skill
+py -3 tools/team_route.py "Build a website"       # points to the right specialist
 ```
 
-Podgląd zespołu w przeglądarce: wejdź do folderu `dashboard/` i uruchom `npm start` (otwiera `http://127.0.0.1:4173`).
+Team dashboard in the browser: go to `dashboard/` and run `npm start` (opens `http://127.0.0.1:4173`).

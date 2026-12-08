@@ -82,7 +82,7 @@ async function sendFile(res, filePath, extraHeaders = {}) {
     if (err && err.code === 'ENOENT') {
       sendError(res, 404, 'Nie znaleziono pliku.');
     } else {
-      sendError(res, 500, 'Nie udało się odczytać pliku.');
+      sendError(res, 500, 'Could not read the file.');
     }
   }
 }
@@ -97,7 +97,7 @@ export function createServer({ companyDir }) {
       const pathname = url.pathname;
 
       if (req.method !== 'GET' && req.method !== 'HEAD') {
-        return sendError(res, 405, 'Dozwolone są wyłącznie żądania odczytu.');
+        return sendError(res, 405, 'Only read requests are allowed.');
       }
 
       // API: pełne dane prezentacyjne workspace'u (świeży skan z dysku)
@@ -112,11 +112,11 @@ export function createServer({ companyDir }) {
         const normalized = sub.replace(/\\/g, '/').replace(/^\/+/, '');
         const target = path.resolve(avatarsDir, normalized);
         if (!isInsideDir(target, avatarsDir)) {
-          return sendError(res, 403, 'Niedozwolona ścieżka portretu.');
+          return sendError(res, 403, 'Portrait path not allowed.');
         }
         const ext = path.extname(target).toLowerCase();
         if (!IMAGE_EXTS.has(ext)) {
-          return sendError(res, 400, 'Nieobsługiwany format obrazu.');
+          return sendError(res, 400, 'Unsupported image format.');
         }
         return await sendFile(res, target, { 'Cache-Control': 'public, max-age=300' });
       }
@@ -129,11 +129,11 @@ export function createServer({ companyDir }) {
           ALLOWED_ARTIFACT_FILES.has(rel) ||
           ALLOWED_ARTIFACT_PREFIXES.some((prefix) => rel.startsWith(prefix));
         if (!allowed) {
-          return sendError(res, 403, 'Dostęp ograniczony do plików wyników i dokumentacji zespołu.');
+          return sendError(res, 403, 'Access is limited to result files and team docs.');
         }
         const target = path.resolve(resolvedCompanyDir, rel);
         if (!isInsideDir(target, resolvedCompanyDir)) {
-          return sendError(res, 403, 'Nieprawidłowa ścieżka pliku.');
+          return sendError(res, 403, 'Invalid file path.');
         }
         let st;
         try {
@@ -142,7 +142,7 @@ export function createServer({ companyDir }) {
           return sendError(res, 404, 'Nie znaleziono wskazanego rezultatu.');
         }
         if (!st.isFile()) {
-          return sendError(res, 400, 'Wskazana ścieżka nie jest plikiem.');
+          return sendError(res, 400, 'The path is not a file.');
         }
 
         const ext = path.extname(target).toLowerCase();
@@ -208,12 +208,12 @@ export function createServer({ companyDir }) {
       const staticRel = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
       const staticTarget = path.resolve(PUBLIC_DIR, staticRel);
       if (!isInsideDir(staticTarget, PUBLIC_DIR)) {
-        return sendError(res, 403, 'Brak dostępu.');
+        return sendError(res, 403, 'Access denied.');
       }
       return await sendFile(res, staticTarget, { 'Cache-Control': 'no-cache' });
     } catch (err) {
-      console.error('[dashboard] Błąd żądania:', err);
-      return sendError(res, 500, 'Wystąpił błąd serwera.');
+      console.error('[dashboard] Request error:', err);
+      return sendError(res, 500, 'Server error.');
     }
   });
 }
@@ -222,7 +222,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   const opts = parseArgs(process.argv);
   const server = createServer(opts);
   server.listen(opts.port, opts.host, () => {
-    console.log(`Dashboard zespołu uruchomiony: http://${opts.host}:${opts.port}`);
-    console.log(`Źródło danych: ${opts.companyDir}`);
+    console.log(`Team dashboard running: http://${opts.host}:${opts.port}`);
+    console.log(`Data source: ${opts.companyDir}`);
   });
 }

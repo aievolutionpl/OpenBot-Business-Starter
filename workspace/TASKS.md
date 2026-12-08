@@ -1,6 +1,6 @@
-# Tablica zadań
+# Task board
 
-Prowadzona przez `tools/task.py` (Koordynator). Ręczne zmiany są dozwolone, ale zachowaj kolumny.
+Kept by `tools/task.py` (the lead). Manual edits are fine, but keep the columns.
 
-| ID | Cel | Właściciel | Termin | Kryterium odbioru | Status | Zależy od | Dowód | Następny krok |
+| ID | Goal | Owner | Due | Acceptance | Status | Depends on | Evidence | Next step |
 |---|---|---|---|---|---|---|---|---|

@@ -1,25 +1,29 @@
 ---
 name: openbot-business-starter
-description: "Zainstaluj kompletny workspace JARVIS w OpenBot: wspólną strukturę folderów, pamięć, 9 narzędzi CLI, dashboard, 55 skilli (w tym 3 skanery QA), 16 profili agentów z awatarami, kanał Sztab oraz tło Black Dots."
+description: "Install the complete JARVIS company workspace in OpenBot from one GitHub link: shared folder structure, memory, 9 CLI tools, dashboard, 55 skills (3 QA scanners), 16 agent profiles with avatars, the HQ team channel and the Black Dots backdrop. English by default, Polish with --lang pl."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # OpenBot Business Starter
 
-Ten skill instaluje gotowe środowisko pracy dla zespołu AI na podstawie `manifest.json`, `install_files.py` oraz szczegółowego przewodnika w [INSTALL.md](INSTALL.md).
+This skill turns one OpenBot instance into a ready-to-work AI company. It reads `manifest.json`, runs `install_files.py` and follows the detailed guide in [INSTALL.md](INSTALL.md) ([Polski](INSTALL.pl.md)).
 
-## Zasady nadrzędne
+## Ground rules
 
-1. **Czytaj ten sam commit.** Pobierz repozytorium do katalogu roboczego, zapisz SHA commita i korzystaj z `manifest.json`, `INSTALL.md` oraz `install_files.py` z dokładnie tej wersji.
-2. **Idempotentność i ochrona zmian.** Zachowuj zmodyfikowane pliki użytkownika (`preserved`), istniejące profile rozpoznawane po `marker`, niestandardowe ustawienia sekcji oraz własne tło czatu.
-3. **Zero sekretów i zero działań zewnętrznych bez zgody.** Nie podłączaj nowych kont, nie uruchamiaj harmonogramów, nie wykonuj płatnych generacji obrazów przy próbie gotowości i nie zapisuj tokenów w plikach.
+1. **One commit.** Clone the repository into your own workspace, record the commit SHA and read `manifest.json`, `INSTALL.md` and `install_files.py` from exactly that commit.
+2. **Idempotent and respectful.** Keep files the user changed (`preserved`), existing profiles found by `marker`, custom section order and the user's own backdrop.
+3. **No secrets, nothing external without approval.** Connect no accounts, start no schedules, run no paid image generation during the readiness test, and write no tokens to files.
 
-## Skrócony przebieg instalacji
+## Language
 
-1. Zlokalizuj istniejący katalog `Shared` bieżącej instancji OpenBot (w nim powstanie podkatalog `jarvis-workspace`).
-2. Uruchom podgląd bez zapisu: `py -3 install_files.py --shared "<Shared>"` (lub `python3`). Zweryfikuj poprawność pakietu i ścieżkę docelową.
-3. Zainstaluj strukturę i 55 skilli: `py -3 install_files.py --shared "<Shared>" --apply` (opcjonalnie `--claude`, jeśli użytkownik korzysta też z Claude Code).
-4. Zweryfikuj zainstalowany folder narzędziami: `py -3 "<Shared>/jarvis-workspace/tools/check.py"`, `task.py check`, `fact.py check`.
-5. Przeprowadź pełną konfigurację natywnych profili (16 ról z `manifest.json`), skilli ról i skanerów jakości, awatarów (`<Shared>/jarvis-workspace/avatars/<id>.png`), kanału **Sztab** (12 członków), sekcji **JARVIS Workspace**, tła **Black Dots** oraz próby gotowości zgodnie z dokładnymi krokami w [INSTALL.md](INSTALL.md).
+Pick the workspace language from the owner's chat: **English** by default, **Polish** when the owner writes in Polish or asks for it. Pass it as `--lang en|pl`. With `pl`, use each agent's `i18n.pl` name, title and description from `manifest.json` and the channel name from `i18n.pl.channel`.
+
+## Short install path
+
+1. Find the existing `Shared` folder of this OpenBot instance; `jarvis-workspace` is created inside it.
+2. Dry run: `py -3 install_files.py --shared "<Shared>" --lang <en|pl> --summary-only` (or `python3`). Expect `"package": "valid"`.
+3. Install: `py -3 install_files.py --shared "<Shared>" --lang <en|pl> --apply` (add `--claude` when the owner also uses Claude Code).
+4. Check: `py -3 "<Shared>/jarvis-workspace/tools/check.py"`, `task.py check`, `fact.py check`.
+5. Create the 16 profiles, role skills, QA scanners, avatars, the **HQ** channel (12 members), the **JARVIS Workspace** section, the **Black Dots** backdrop and the readiness test exactly as in [INSTALL.md](INSTALL.md).

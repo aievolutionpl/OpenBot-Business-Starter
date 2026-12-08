@@ -19,84 +19,84 @@ const AGENT_PALETTE = [
   { bg: '#24223c', accent: '#a78bfa', accent2: '#f472b6' }
 ];
 
-// Polskie etykiety dla kluczowych obszarów i skilli oraz słowa kluczowe wyszukiwania
+// Display labels for areas and skills
 const SKILL_LABELS = {
-  'task-router': 'Planowanie i koordynacja',
-  engineering: 'Strony, aplikacje i kod',
-  marketing: 'Copywriting i kampanie',
-  creative: 'Grafika i identyfikacja',
-  sales: 'Sprzedaż i oferty',
-  'research-seo': 'Research i SEO',
-  memory: 'Baza wiedzy i procedury',
-  operations: 'Poczta, kalendarz i priorytety',
-  quality: 'Kontrola jakości i bezpieczeństwo',
-  automation: 'Automatyzacje i harmonogramy',
-  cinematic: 'Wideo, rolki i montaż',
-  distribution: 'Publikacje i social media',
-  'workspace-build': 'Budowa stron i aplikacji',
-  'workspace-ci-triage': 'Diagnostyka CI i testów',
-  'workspace-git-review': 'Przegląd zmian w kodzie',
-  'workspace-codex-cli': 'Przegląd kodu (Codex)',
-  'workspace-verify': 'Weryfikacja z dowodem',
-  'workspace-handoff': 'Przekazywanie wyników',
-  'workspace-marketing': 'Strategia kampanii',
-  'workspace-social-content': 'Posty i karuzele',
-  'workspace-meta-ads': 'Reklamy Meta Ads',
-  'workspace-humanizer': 'Naturalny styl tekstów',
-  'workspace-company-brain': 'Kontekst i fakty marki',
-  'workspace-campaign-measurement': 'Pomiar skuteczności kampanii',
-  'workspace-design': 'Projektowanie wizualne',
-  'workspace-ad-creative': 'Kreacje reklamowe',
-  'workspace-visual-qa': 'Kontrola wizualna grafik',
-  'workspace-intake': 'Kwalifikacja zleceń i leadów',
-  'workspace-research': 'Analiza źródeł i konkurencji',
-  'workspace-seo': 'Audyt SEO i widoczność',
-  'workspace-knowledge': 'Porządkowanie wiedzy',
-  'workspace-memory': 'Fakty i decyzje projektu',
-  'workspace-restructure': 'Porządkowanie folderów',
-  'workspace-docs': 'Instrukcje i dokumentacja',
-  'workspace-report': 'Raporty dzienne i tygodniowe',
-  'workspace-backlog-triage': 'Priorytetyzacja zadań',
-  'workspace-grill': 'Krytyczny przegląd planu',
-  'workspace-reels': 'Rolki 9:16, Shorts i montaż',
-  'workspace-automation-plan': 'Projektowanie automatów',
-  'humanizer-pl': 'Tekst bez śladów AI (skaner)',
-  'design-anti-slop': 'Projekt i grafika bez AI-slopu',
-  'video-pro': 'Wideo, napisy i kontrola QA',
-  'jarvis-jarvis': 'Koordynacja zespołu',
-  'jarvis-atlas': 'Inżynieria i kod',
-  'jarvis-nova': 'Marketing i copy',
-  'jarvis-pixel': 'Grafika i identyfikacja',
-  'jarvis-vega': 'Sprzedaż i oferty',
-  'jarvis-orion': 'Research i SEO',
-  'jarvis-athena': 'Baza wiedzy i pamięć',
-  'jarvis-echo': 'Poczta, kalendarz i plan dnia',
-  'jarvis-sentinel': 'Kontrola jakości i odbiór',
-  'jarvis-hermes': 'Automatyzacje procesów',
-  'jarvis-motion': 'Wideo i montaż',
-  'jarvis-pulse': 'Publikacje social media',
-  'jarvis-design-3d': 'Modelowanie i sceny 3D',
-  'jarvis-content-planner': 'Briefy redakcyjne SEO/GEO',
-  'jarvis-image-gemini': 'Generowanie obrazów (Gemini)',
-  'jarvis-image-gpt': 'Generowanie obrazów (GPT Image)'
+  'task-router': 'Planning and coordination',
+  engineering: 'Websites, apps and code',
+  marketing: 'Copywriting and campaigns',
+  creative: 'Design and brand identity',
+  sales: 'Sales and offers',
+  'research-seo': 'Research and SEO',
+  memory: 'Knowledge base and procedures',
+  operations: 'Mail, calendar and priorities',
+  quality: 'Quality and safety checks',
+  automation: 'Automation and schedules',
+  cinematic: 'Video, reels and editing',
+  distribution: 'Publishing and social media',
+  'workspace-build': 'Building websites and apps',
+  'workspace-ci-triage': 'CI and test diagnosis',
+  'workspace-git-review': 'Code change review',
+  'workspace-codex-cli': 'Code review (Codex)',
+  'workspace-verify': 'Verification with evidence',
+  'workspace-handoff': 'Result handoffs',
+  'workspace-marketing': 'Campaign strategy',
+  'workspace-social-content': 'Posts and carousels',
+  'workspace-meta-ads': 'Meta ads',
+  'workspace-humanizer': 'Natural writing style',
+  'workspace-company-brain': 'Brand context and facts',
+  'workspace-campaign-measurement': 'Campaign measurement',
+  'workspace-design': 'Visual design',
+  'workspace-ad-creative': 'Ad creatives',
+  'workspace-visual-qa': 'Visual QA',
+  'workspace-intake': 'Request and lead intake',
+  'workspace-research': 'Source and competitor research',
+  'workspace-seo': 'SEO audit and visibility',
+  'workspace-knowledge': 'Knowledge organisation',
+  'workspace-memory': 'Project facts and decisions',
+  'workspace-restructure': 'Folder restructuring',
+  'workspace-docs': 'Guides and documentation',
+  'workspace-report': 'Daily and weekly reports',
+  'workspace-backlog-triage': 'Task prioritisation',
+  'workspace-grill': 'Plan stress test',
+  'workspace-reels': '9:16 reels, Shorts and editing',
+  'workspace-automation-plan': 'Automation design',
+  'humanizer-pl': 'Polish text without AI traces (scanner)',
+  'design-anti-slop': 'Design without AI slop (scanner)',
+  'video-pro': 'Video, captions and QA (scanner)',
+  'jarvis-jarvis': 'Team coordination',
+  'jarvis-atlas': 'Engineering and code',
+  'jarvis-nova': 'Marketing and copy',
+  'jarvis-pixel': 'Design and brand identity',
+  'jarvis-vega': 'Sales and offers',
+  'jarvis-orion': 'Research and SEO',
+  'jarvis-athena': 'Knowledge and memory',
+  'jarvis-echo': 'Mail, calendar and daily plan',
+  'jarvis-sentinel': 'Quality control and sign-off',
+  'jarvis-hermes': 'Process automation',
+  'jarvis-motion': 'Video and editing',
+  'jarvis-pulse': 'Social media publishing',
+  'jarvis-design-3d': '3D modelling and scenes',
+  'jarvis-content-planner': 'SEO/GEO content briefs',
+  'jarvis-image-gemini': 'Image generation (Gemini)',
+  'jarvis-image-gpt': 'Image generation (GPT Image)'
 };
 
 // Polskie synonimy domenowe do wyszukiwania (np. „montaż” znajduje specjalistę od wideo)
 const SEARCH_SYNONYMS = {
-  cinematic: ['montaż', 'montaz', 'wideo', 'video', 'film', 'filmy', 'rolka', 'rolki', 'shorts', 'tiktok', 'storyboard', 'napisy', 'srt', 'ujęcia', 'kamera', 'klip', 'klipy', 'reels'],
+  cinematic: ['video', 'editing', 'clip', 'captions', 'montaż', 'montaz', 'wideo', 'video', 'film', 'filmy', 'rolka', 'rolki', 'shorts', 'tiktok', 'storyboard', 'napisy', 'srt', 'ujęcia', 'kamera', 'klip', 'klipy', 'reels'],
   video: ['montaż', 'montaz', 'wideo', 'film', 'rolki', 'shorts', 'klip', 'napisy'],
-  engineering: ['kod', 'programowanie', 'strona', 'landing', 'aplikacja', 'skrypt', 'błąd', 'bug', 'formularz', 'html', 'css', 'naprawa', 'frontend', 'backend', 'deploy'],
-  marketing: ['copywriting', 'copy', 'teksty', 'post', 'newsletter', 'hasła', 'kampania', 'promocja', 'treści', 'oferta'],
-  creative: ['grafika', 'baner', 'miniatura', 'thumbnail', 'logo', 'obraz', 'wizualizacja', 'identyfikacja', 'design', 'png', 'plakat'],
-  sales: ['sprzedaż', 'klient', 'klienci', 'oferta', 'wycena', 'leady', 'crm', 'follow-up', 'reklamy', 'facebook', 'meta ads'],
+  engineering: ['code', 'website', 'app', 'script', 'fix', 'kod', 'programowanie', 'strona', 'landing', 'aplikacja', 'skrypt', 'błąd', 'bug', 'formularz', 'html', 'css', 'naprawa', 'frontend', 'backend', 'deploy'],
+  marketing: ['copy', 'campaign', 'promotion', 'content', 'copywriting', 'copy', 'teksty', 'post', 'newsletter', 'hasła', 'kampania', 'promocja', 'treści', 'oferta'],
+  creative: ['design', 'banner', 'graphics', 'image', 'grafika', 'baner', 'miniatura', 'thumbnail', 'logo', 'obraz', 'wizualizacja', 'identyfikacja', 'design', 'png', 'plakat'],
+  sales: ['sales', 'client', 'offer', 'quote', 'leads', 'sprzedaż', 'klient', 'klienci', 'oferta', 'wycena', 'leady', 'crm', 'follow-up', 'reklamy', 'facebook', 'meta ads'],
   'research-seo': ['research', 'badanie', 'google', 'seo', 'konkurencja', 'fakty', 'źródła', 'raport', 'wyszukiwarka', 'ceny'],
   research: ['research', 'seo', 'google', 'konkurencja', 'źródła', 'analiza'],
-  memory: ['wiedza', 'faq', 'instrukcja', 'procedura', 'sop', 'notatki', 'ustalenia', 'dokumentacja', 'pamięć'],
-  operations: ['poczta', 'mail', 'email', 'kalendarz', 'termin', 'spotkanie', 'priorytety', 'dzień', 'skrzynka'],
-  quality: ['qa', 'kontrola', 'jakość', 'sprawdź', 'audyt', 'bezpieczeństwo', 'błędy', 'literówki', 'weryfikacja', 'recenzja'],
-  automation: ['automatyzacja', 'automat', 'cron', 'harmonogram', 'webhook', 'integracja', 'autopilot', 'cykliczny'],
-  distribution: ['publikacja', 'publikacje', 'social media', 'youtube', 'instagram', 'facebook', 'discord', 'kalendarz postów', 'dystrybucja'],
-  orchestration: ['szef', 'koordynacja', 'plan', 'delegowanie', 'projekt', 'zespół', 'kampania']
+  memory: ['knowledge', 'procedure', 'notes', 'docs', 'memory', 'wiedza', 'faq', 'instrukcja', 'procedura', 'sop', 'notatki', 'ustalenia', 'dokumentacja', 'pamięć'],
+  operations: ['calendar', 'meeting', 'inbox', 'priorities', 'poczta', 'mail', 'email', 'kalendarz', 'termin', 'spotkanie', 'priorytety', 'dzień', 'skrzynka'],
+  quality: ['quality', 'check', 'review', 'verify', 'safety', 'qa', 'kontrola', 'jakość', 'sprawdź', 'audyt', 'bezpieczeństwo', 'błędy', 'literówki', 'weryfikacja', 'recenzja'],
+  automation: ['automation', 'schedule', 'integration', 'automatyzacja', 'automat', 'cron', 'harmonogram', 'webhook', 'integracja', 'autopilot', 'cykliczny'],
+  distribution: ['publishing', 'posts', 'content calendar', 'publikacja', 'publikacje', 'social media', 'youtube', 'instagram', 'facebook', 'discord', 'kalendarz postów', 'dystrybucja'],
+  orchestration: ['lead', 'coordination', 'delegate', 'team', 'szef', 'koordynacja', 'plan', 'delegowanie', 'projekt', 'zespół', 'kampania']
 };
 
 const WORKFLOW_DESC_PL = {
@@ -254,11 +254,11 @@ function parseAgentMarkdown(mdText, fileId) {
       if (cells.length >= 2) {
         const key = cells[0].replace(/\*\*/g, '').trim().toLowerCase();
         const val = cells[1].trim();
-        if (key.includes('przyjdź z') || key.includes('przyjdz z') || key.includes('z czym')) {
+        if (key.includes('come with') || key.includes('przyjdź z') || key.includes('przyjdz z') || key.includes('z czym')) {
           result.comeWith = val;
-        } else if (key.includes('dostajesz') || key.includes('wynik')) {
+        } else if (key.includes('you get') || key.includes('dostajesz') || key.includes('wynik')) {
           result.deliverables = val;
-        } else if (key.includes('czego nie')) {
+        } else if (key.includes("won't do") || key.includes('will not') || key.includes('czego nie')) {
           result.wontDo = val;
         } else if (key === 'model') {
           result.model = val;
@@ -279,7 +279,7 @@ function parseAgentMarkdown(mdText, fileId) {
 
 function parseTeamMarkdown(mdText) {
   const info = {
-    teamName: 'Zespół agentów AI',
+    teamName: 'AI agent team',
     teamSubtitle: '',
     warningsByName: new Map(),
     tableByName: new Map()
@@ -291,7 +291,7 @@ function parseTeamMarkdown(mdText) {
 
   for (const rawLine of lines) {
     const line = rawLine.trim();
-    if (line.startsWith('# ') && info.teamName === 'Zespół agentów AI') {
+    if (line.startsWith('# ') && info.teamName === 'AI agent team') {
       info.teamName = line.slice(2).split(':')[0].trim();
       continue;
     }
@@ -459,19 +459,20 @@ function matchAvatar(agent, { fullFiles, thumbFiles, roleFiles = [] }) {
 }
 
 function formatStatusPl(rawStatus, warningNote) {
-  if (!rawStatus) return { state: 'ready', label: 'Gotowy', note: warningNote || '' };
+  if (!rawStatus) return { state: 'ready', label: 'Ready', note: warningNote || '' };
   const lower = rawStatus.toLowerCase();
+  if (lower === 'unmapped') return { state: 'ready', label: 'Profile not linked yet', note: warningNote || '' };
   if (lower.includes('limited') || lower.includes('error') || lower.includes('certificate')) {
     return {
       state: 'attention',
-      label: 'Gotowy z uwagą',
+      label: 'Ready, needs attention',
       note: warningNote || rawStatus
     };
   }
   if (lower.includes('ready')) {
     return {
       state: 'ready',
-      label: 'Gotowy',
+      label: 'Ready',
       note: warningNote || ''
     };
   }
@@ -587,8 +588,7 @@ async function parseTasksTable(companyDir, agents) {
   const st = await statSafe(tasksPath);
   const rows = [];
   const lines = md.replace(/\r\n/g, '\n').split('\n');
-  // Kolumny czytamy po nagłówku (tools/task.py: ID, Cel, Właściciel, Termin, Kryterium odbioru,
-  // Status, Zależy od, Dowód, Następny krok). Stary układ: ID, Kto, Status, Dowód, Następny krok.
+  // Columns are read by header (tools/task.py, English or Polish board). Legacy layout: ID, Kto, Status, Dowód, Następny krok.
   let col = null;
   const key = (h) => stripDiacritics(h.toLowerCase());
   for (const rawLine of lines) {
@@ -605,17 +605,17 @@ async function parseTasksTable(companyDir, agents) {
       for (const n of names) if (col[n] !== undefined) return cells[col[n]] || '';
       return '';
     };
-    const who = get('wlasciciel', 'kto');
+    const who = get('owner', 'wlasciciel', 'kto');
     rows.push({
       id: cells[0],
-      goal: get('cel'),
+      goal: get('goal', 'cel'),
       who,
-      due: get('termin'),
-      acceptance: get('kryterium odbioru'),
+      due: get('due', 'termin'),
+      acceptance: get('acceptance', 'kryterium odbioru'),
       status: get('status'),
-      dependsOn: get('zalezy od'),
-      evidence: get('dowod'),
-      nextStep: get('nastepny krok'),
+      dependsOn: get('depends on', 'zalezy od'),
+      evidence: get('evidence', 'dowod'),
+      nextStep: get('next step', 'nastepny krok'),
       agent: resolveAgentByToken(who.split('+')[0], agents)
     });
   }
@@ -625,10 +625,10 @@ async function parseTasksTable(companyDir, agents) {
 function classifyStatus(statusText) {
   const s = stripDiacritics(String(statusText || '').toLowerCase());
   if (s.includes('zrobione') || s.includes('done') || s.includes('ukonczon') || s.includes('gotowe')) return 'done';
-  if (s.includes('toku') || s.includes('progress') || s.includes('trwa')) return 'in_progress';
+  if (s.includes('toku') || s.includes('running') || s.includes('progress') || s.includes('trwa')) return 'in_progress';
   if (s.includes('blok') || s.includes('fail')) return 'blocked';
   if (s.includes('kontrol') || s.includes('review') || s.includes('przydziel') || s.includes('propozycj') ||
-      s.includes('zatwierdz') || s.includes('assigned') || s.includes('proposed')) return 'in_progress';
+      s.includes('zatwierdz') || s.includes('approved') || s.includes('assigned') || s.includes('proposed')) return 'in_progress';
   if (s.includes('anulow') || s.includes('cancel')) return 'blocked';
   return 'done';
 }
@@ -821,9 +821,9 @@ async function discoverTasksAndOutputs(companyDir, agents, primaryId) {
       tasks.push({
         id: row.id,
         taskGroup: row.id,
-        title: `${row.id}: ${row.goal || (row.id === 'TEAM-03' ? 'karty i struktura zespołu' : row.id === 'SZTAB-01' ? 'uruchomienie wspólnego kanału Sztab' : cleanEvidence)}`,
-        summary: [row.due && `Termin: ${row.due}`, row.acceptance && `Odbiór: ${row.acceptance}`, cleanEvidence && `Dowód: ${cleanEvidence}`]
-          .filter(Boolean).join(' · ') || 'Brak dowodu',
+        title: `${row.id}: ${row.goal || (row.id === 'TEAM-03' ? 'team cards and structure' : row.id === 'SZTAB-01' ? 'launch of the shared HQ channel' : cleanEvidence)}`,
+        summary: [row.due && `Due: ${row.due}`, row.acceptance && `Acceptance: ${row.acceptance}`, cleanEvidence && `Evidence: ${cleanEvidence}`]
+          .filter(Boolean).join(' · ') || 'No evidence',
         agentId: owner.id,
         agentName: owner.name,
         status: classifyStatus(row.status),
@@ -1170,7 +1170,7 @@ export async function scanWorkspace(companyDir) {
     generatedAt: nowIso,
     team: {
       name: teamInfo.teamName,
-      subtitle: teamInfo.teamSubtitle || 'Zespół specjalistów AI gotowych do przydzielania zadań.',
+      subtitle: teamInfo.teamSubtitle || 'A team of AI specialists ready for work.',
       primaryAgentId: primaryId,
       totalAgents: agents.length
     },

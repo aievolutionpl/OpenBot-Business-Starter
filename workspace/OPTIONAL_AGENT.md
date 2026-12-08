@@ -1,10 +1,10 @@
-# Dodawanie opcjonalnych ról po instalacji
+# Adding optional roles after install
 
-Po potwierdzeniu gotowości podstawowego zespołu (16 profili) możesz rozszerzyć go o kolejne specjalizacje, na przykład:
+Once the core team (16 profiles) is confirmed ready, you can add more specialists, for example:
 
-- **Analityk finansów (`LEDGER`)** — analiza kosztów, marż i raportów CSV (domyślnie wyłącznie odczyt; zero przelewów i zmian rozliczeń).
-- **Obsługa klienta (`CARE`)** — kategoryzacja zgłoszeń i szkice odpowiedzi (wysyłka wyłącznie po akceptacji).
-- **Trener / Projektant szkoleń (`COACH`)** — materiały szkoleniowe, ćwiczenia i notatki trenera.
-- **Analityk KPI (`METRIC`)** — tablice wyników, lejki i porównania okresów.
+- **Finance Analyst (`LEDGER`):** costs, margins and CSV reports (read-only by default; no transfers or billing changes).
+- **Customer Care (`CARE`):** ticket triage and reply drafts (sent only after approval).
+- **Trainer / Course Designer (`COACH`):** training materials, exercises and trainer notes.
+- **KPI Analyst (`METRIC`):** scoreboards, funnels and period comparisons.
 
-Aby dodać nową rolę, utwórz jej kartę w `agents/<id>.md`, dedykowany skill w `skills/jarvis-<id>/SKILL.md`, zaktualizuj `team.json` i zarejestruj profil w OpenBot dopiero po zatwierdzeniu zakresu przez właściciela.
+To add a role, create its card in `agents/<id>.md` and its skill in `skills/jarvis-<id>/SKILL.md`, update `team.json`, and register the profile in OpenBot only after the owner approves the scope.

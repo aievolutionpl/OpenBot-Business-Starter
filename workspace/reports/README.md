@@ -1,3 +1,3 @@
-# Raporty
+# Reports
 
-Okresowe podsumowania dzienne i tygodniowe generowane narzędziem `tools/review.py` lub według szablonu `templates/report.md`.
+Daily and weekly summaries produced by `tools/review.py` or with the `templates/report.md` template.

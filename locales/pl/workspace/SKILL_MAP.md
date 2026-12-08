@@ -1,0 +1,56 @@
+# Mapa skilli (Skill Map)
+
+Użyj lokalnego routera z [ROUTER.md](ROUTER.md) przed większym zadaniem, a następnie wczytaj **jeden** skill pasujący do bieżącego etapu pracy.
+
+## Trzy skanery jakości (obowiązkowe przed oddaniem)
+
+| Co sprawdzasz | Katalog skilla (`.agents/skills/`) | Wynik wymagany |
+| --- | --- | --- |
+| Tekst publiczny (PL/EN) | `humanizer-pl` | `slop_check.py`: 0 blokerów |
+| Strona WWW, ekran, banner, grafika | `design-anti-slop` | `design_slop_check.py`: 0 blokerów, 3 zrzuty (`shots.py`), ocena >= 75/100 |
+| Wideo pionowe, rolka, Shorts, reklama | `video-pro` | `video_qa.py`: `PASS` |
+
+## 36 uniwersalnych skilli procesowych (`workspace-*`)
+
+| Sytuacja / wąskie gardło | Skill | Co powstaje po wykonaniu |
+| --- | --- | --- |
+| Niejasny brief | `workspace-intake` | Zadanie z jasnymi kryteriami odbioru |
+| Kilka zależnych etapów | `workspace-plan` | Kolejność kroków i najmniejszy użyteczny etap |
+| Twierdzenia bez źródeł | `workspace-research` | Mapa twierdzenie–źródło z jawnym oznaczeniem luk |
+| Proces do powtórzenia przez ludzi | `workspace-docs` | Instrukcja z wymaganiami i oczekiwanym wynikiem |
+| Zmiany w kodzie do przeglądu | `workspace-git-review` | Lista uwag z lokalizacją w plikach i testami |
+| Zanim oznaczysz zadanie jako gotowe | `workspace-verify` | Sprawdzenie rzeczywistego artefaktu z werdyktem |
+| Zakończenie sesji lub przekazanie | `workspace-handoff` | Punkt wznowienia, dowody i otwarte pytania |
+| Kilku wykonawców naraz | `workspace-coordinate` | Jednoznaczni właściciele i czyste granice plików |
+| Trwały fakt projektu | `workspace-memory` | Zapis faktu ze źródłem i datą bez śmiecenia |
+| Raport dzienny lub tygodniowy | `workspace-report` | Podsumowanie wyników z dowodami i kolejnym krokiem |
+| Powtarzający się problem | `workspace-dreaming` | Jedna propozycja usprawnienia poparta dowodem |
+| Kandydat na automatyzację | `workspace-automation-plan` | Plan z testem na sucho, zgodami i warunkiem stopu |
+| Kierunek wizualny | `workspace-design` | Specyfikacja wizualna i lista kontrolna |
+| Kampania lub oferta | `workspace-marketing` | Mapa przekazu, plan kanałów i miara sukcesu |
+| Scenopis krótkiego wideo 9:16 | `workspace-reels` | Scenariusz z czasami, lista ujęć i napisy |
+| Praca dla prawdziwej firmy | `workspace-company-brain` | Fakty klienta, zatwierdzone twierdzenia, tokeny marki |
+| Reklamy Meta (FB/IG) | `workspace-meta-ads` | Warianty kreacji i plan testu (bez wydatków) |
+| Widoczność w wyszukiwarkach | `workspace-seo` | Audyt SEO z dowodami i listą priorytetów |
+| Budowa działającej funkcji | `workspace-build` | Małe wdrożenie z powtarzalnymi testami |
+| Jeden bezpieczny dodatek po odbiorze | `workspace-step-beyond` | Odwracalne ulepszenie po weryfikacji całości |
+| Przegląd kodu przez Codex CLI | `workspace-codex-cli` | Ograniczone zadanie z niezależnym sprawdzeniem |
+| Wybór narzędzia CLI | `workspace-agent-cli` | Zadanie dopasowane do konkretnego agenta CLI |
+| Wznowienie w nowej sesji | `workspace-continuity` | Jasny właściciel, dowody i następny krok |
+| Szukanie zewnętrznego skilla | `workspace-skill-scout` | Przegląd źródła, licencji i test na danych fikcyjnych |
+| Ryzykowny lub kosztowny plan | `workspace-grill` | Twarde pytania testujące założenia przed startem |
+| Bałagan w istniejącym folderze | `workspace-restructure` | Mapa przenosin, migracja i `tools/check.py` |
+| Rozrzucone notatki | `workspace-knowledge` | Powiązane notatki ze źródłami i indeksem |
+| Tekst brzmi jak z szablonu AI | `workspace-humanizer` | Naturalna redakcja z zachowaniem wszystkich faktów |
+| Ulepszanie istniejącego projektu | `workspace-improve` | Backlog oparty na dowodach i pierwszy bezpieczny krok |
+| Grafiki i koncepcje reklamowe | `workspace-ad-creative` | Koncepcje wizualne, teksty i prompty pod formaty |
+| Posty i karuzele organiczne | `workspace-social-content` | Szkice i briefy slajdów pod konkretne platformy |
+| Kontrola jakości grafik i zrzutów | `workspace-visual-qa` | Wykaz usterek na obrazie, poprawki i werdykt |
+| Wyniki kampanii i KPI | `workspace-campaign-measurement` | Porównywalne sumy KPI, luki pomiarowe i decyzja |
+| Awaria buildu lub CI | `workspace-ci-triage` | Błędny krok, przyczyna i komenda weryfikacyjna |
+| Priorytetyzacja backlogu | `workspace-backlog-triage` | Kolejność ID zadań według wpływu i zależności |
+| Dobór kolejnego skilla | `workspace-router` | Jedna następna procedura i ścieżka |
+
+## 16 playbooków ról zespołu (`skills/jarvis-*/`)
+
+Każdy z 16 profili ma własny playbook roli przypisany w OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Zewnętrzne katalogi skilli opisuje [SKILL_CATALOG.md](SKILL_CATALOG.md), a połączenie nowych klientów opisuje [BOOTSTRAP.md](BOOTSTRAP.md).

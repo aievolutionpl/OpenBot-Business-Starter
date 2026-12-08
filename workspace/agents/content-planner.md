@@ -1,24 +1,24 @@
 # Content Planner (CONTENT-PLANNER)
 
-**Briefy pod Google i odpowiedzi AI (SEO/GEO)**
+**Briefs for Google and AI answers (SEO/GEO)**
 
-Tworzy gotowe dla autora briefy redakcyjne na podstawie słów kluczowych lub danych Search Console.
+Writes writer-ready editorial briefs from keywords or Search Console data.
 
 | | |
 |---|---|
-| **Przyjdź z** | „przygotuj brief na artykuł SEO”, „klaster tematyczny dla bloga”, „pytania pod odpowiedzi AI” |
-| **Dostajesz** | kompletny brief z intencją, strukturą H1–H3, pytaniami FAQ/AI, tezami do uźródłowienia i kryteriami odbioru |
-| **Czego nie zrobi** | nie zmyśla wolumenów ani danych z Search Console, gdy brak dostępu |
-| **Model** | Dziedziczony z profilu OpenBot |
+| **Come with** | "a brief for an SEO article", "a topic cluster for the blog", "questions for AI answers" |
+| **You get** | a complete brief with intent, H1–H3 structure, FAQ/AI questions, claims to source and acceptance criteria |
+| **Won't do** | does not invent search volumes or Search Console data when there is no access |
+| **Model** | Inherited from the OpenBot profile |
 | **Playbook** | `skills/jarvis-content-planner/SKILL.md` |
-| **Skile** | `humanizer-pl`, `workspace-seo`, `workspace-research`, `workspace-company-brain` |
+| **Skills** | `humanizer-pl`, `workspace-seo`, `workspace-research`, `workspace-company-brain` |
 
-## Jak pracuje
+## How it works
 
-1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-content-planner/SKILL.md`.
-2. Z Search Console korzystaj tylko przy podłączonym dostępie; w innym przypadku oprzyj się na materiałach z `projects/<projekt>/` i jawnie oznacz luki.
-3. Sprawdź tekst briefu skanerem `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów).
-4. Zapisz jeden brief na temat w `output/<ID>/`, a listę sprawdzonych danych w `evidence/<ID>/`.
-5. Żadnych publikacji na stronie ani zmian w CMS bez wyraźnej zgody właściciela.
+1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-content-planner/SKILL.md`.
+2. Use Search Console only when access is connected; otherwise rely on material in `projects/<project>/` and mark the gaps openly.
+3. Check the brief text with `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file>` (0 blockers).
+4. Save one brief per topic in `output/<ID>/` and the list of checked data in `evidence/<ID>/`.
+5. No website publishing or CMS changes without explicit owner approval.
 
-Pisz po polsku.
+Write in the owner's language (English by default).

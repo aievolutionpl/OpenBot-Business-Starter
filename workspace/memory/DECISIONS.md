@@ -1,4 +1,4 @@
-# Rejestr decyzji
+# Decision log
 
-| Data | Właściciel | Decyzja | Uzasadnienie | Data przeglądu |
+| Date | Owner | Decision | Reason | Review date |
 |---|---|---|---|---|

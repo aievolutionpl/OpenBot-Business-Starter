@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="466" viewBox="0 0 1120 466" role="img" aria-label="Obieg pracy i kontrola jakości">
+<title>Obieg pracy i kontrola jakości</title>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.1" fill="#9fb3bb" fill-opacity=".16"/></pattern>
+<linearGradient id="rb" x1="0" x2="1"><stop offset="0.00" stop-color="#3BE37A"/><stop offset="0.20" stop-color="#F5C542"/><stop offset="0.40" stop-color="#FF5A7A"/><stop offset="0.60" stop-color="#B45CFF"/><stop offset="0.80" stop-color="#3DA9FF"/><stop offset="1.00" stop-color="#22E3D3"/></linearGradient>
+</defs>
+<rect width="1120" height="466" rx="26" fill="#040507"/>
+<rect width="1120" height="466" rx="26" fill="url(#dots)"/>
+<rect x="1" y="1" width="1118" height="464" rx="25" fill="none" stroke="#1d242a" stroke-width="2"/>
+<rect x="48" y="34" width="44" height="4" rx="2" fill="url(#rb)"/>
+<text x="104" y="41" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#7EE8C8" text-anchor="start" letter-spacing="2.4">02 / OBIEG PRACY I KONTROLA JAKOŚCI</text>
+<text x="48" y="90" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#F4F7F6" text-anchor="start">Od briefu do sprawdzonego wyniku z paragonem.</text>
+<text x="48" y="124" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#9AA9AF" text-anchor="start">Nic nie jest Zrobione bez skanera jakości, werdyktu Kontroli jakości i Twojej zgody na działania zewnętrzne.</text>
+<rect x="48" y="160" width="232" height="168" rx="18" fill="#0B0E12" stroke="#3BE37A" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="70" cy="186" r="5" fill="#3BE37A"/>
+<circle cx="70" cy="186" r="10" fill="#3BE37A" fill-opacity=".18"/>
+<text x="88" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#3BE37A" text-anchor="start" letter-spacing="1.6">KROK 1 · ZLECENIE</text>
+<text x="70" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Kierownik Jarvis</text>
+<text x="70" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Nadaje ID zadania,</text>
+<text x="70" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">zapisuje je w TASKS.md</text>
+<text x="70" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">i dobiera specjalistę.</text>
+<path d="M284 244H310" stroke="#7EE8C8" stroke-width="2.4"/>
+<path d="M303 238L310 244L303 250" fill="none" stroke="#F4F7F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="314" y="160" width="232" height="168" rx="18" fill="#0B0E12" stroke="#3DA9FF" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="336" cy="186" r="5" fill="#3DA9FF"/>
+<circle cx="336" cy="186" r="10" fill="#3DA9FF" fill-opacity=".18"/>
+<text x="354" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#3DA9FF" text-anchor="start" letter-spacing="1.6">KROK 2 · WYKONANIE</text>
+<text x="336" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Specjaliści (max 3)</text>
+<text x="336" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Programista, Marketing,</text>
+<text x="336" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Grafik, Research, Wideo…</text>
+<text x="336" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Zapis w output/&lt;ID&gt;/</text>
+<path d="M550 244H576" stroke="#7EE8C8" stroke-width="2.4"/>
+<path d="M569 238L576 244L569 250" fill="none" stroke="#F4F7F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="580" y="160" width="232" height="168" rx="18" fill="#0B0E12" stroke="#FF5A7A" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="602" cy="186" r="5" fill="#FF5A7A"/>
+<circle cx="602" cy="186" r="10" fill="#FF5A7A" fill-opacity=".18"/>
+<text x="620" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FF5A7A" text-anchor="start" letter-spacing="1.6">KROK 3 · ODBIÓR QA</text>
+<text x="602" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Kontrola jakości</text>
+<text x="602" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">humanizer · design · video</text>
+<text x="602" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">verify.md (pass / fail)</text>
+<text x="602" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">+ receipt.json</text>
+<path d="M816 244H842" stroke="#7EE8C8" stroke-width="2.4"/>
+<path d="M835 238L842 244L835 250" fill="none" stroke="#F4F7F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="846" y="160" width="232" height="168" rx="18" fill="#0B0E12" stroke="#F5C542" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="868" cy="186" r="5" fill="#F5C542"/>
+<circle cx="868" cy="186" r="10" fill="#F5C542" fill-opacity=".18"/>
+<text x="886" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#F5C542" text-anchor="start" letter-spacing="1.6">KROK 4 · DECYZJA</text>
+<text x="868" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Ty, właściciel</text>
+<text x="868" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Dostajesz plik z dowodem.</text>
+<text x="868" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Zatwierdzasz wysyłkę,</text>
+<text x="868" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">publikację lub koszt.</text>
+<rect x="48" y="352" width="1024" height="82" rx="16" fill="#0B0E12" stroke="#FF5A7A" stroke-opacity=".7" stroke-width="1.6"/>
+<text x="72" y="386" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#F4F7F6" text-anchor="start">Twarda bramka: tools/task.py nie zamknie zadania bez verify.md i receipt.json.</text>
+<text x="72" y="414" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Żadnych cichych publikacji, płatności, maili ani harmonogramów bez Twojej wyraźnej zgody w czacie.</text>
+</svg>

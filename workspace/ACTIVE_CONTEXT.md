@@ -1,5 +1,5 @@
-# Aktywny kontekst
+# Active context
 
-- **Stan początkowy:** workspace `jarvis-workspace` zainstalowany; w strukturze są karty 16 profili (`agents/`), 39 skilli w `.agents/skills/`, 16 playbooków w `skills/`, 9 narzędzi CLI w `tools/` oraz lokalny dashboard w `dashboard/`.
-- **Następny krok:** otwórz [START_HERE.md](START_HERE.md) i uruchom próbę gotowości (szkic posta dla fikcyjnej kawiarni Kłos przez Marketing + odbiór przez Kontrolę jakości z wpisem w [TASKS.md](TASKS.md)).
-- **Przypomnienie:** nie zapisuj haseł, kluczy API ani danych osobowych klientów w tym folderze.
+- **Starting state:** the `jarvis-workspace` is installed, with 16 profile cards (`agents/`), 39 skills in `.agents/skills/`, 16 playbooks in `skills/`, 9 CLI tools in `tools/` and a local dashboard in `dashboard/`.
+- **Next step:** open [START_HERE.md](START_HERE.md) and run the readiness trial (a post draft for the fictional Kłos café by Marketing, signed off by Quality Control, with an entry in [TASKS.md](TASKS.md)).
+- **Reminder:** do not store passwords, API keys or customer personal data in this folder.

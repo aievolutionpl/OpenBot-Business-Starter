@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="398" viewBox="0 0 1120 398" role="img" aria-label="Instalacja z jednego promptu w OpenBot">
+<title>Instalacja z jednego promptu w OpenBot</title>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.1" fill="#9fb3bb" fill-opacity=".16"/></pattern>
+<linearGradient id="rb" x1="0" x2="1"><stop offset="0.00" stop-color="#3BE37A"/><stop offset="0.20" stop-color="#F5C542"/><stop offset="0.40" stop-color="#FF5A7A"/><stop offset="0.60" stop-color="#B45CFF"/><stop offset="0.80" stop-color="#3DA9FF"/><stop offset="1.00" stop-color="#22E3D3"/></linearGradient>
+</defs>
+<rect width="1120" height="398" rx="26" fill="#040507"/>
+<rect width="1120" height="398" rx="26" fill="url(#dots)"/>
+<rect x="1" y="1" width="1118" height="396" rx="25" fill="none" stroke="#1d242a" stroke-width="2"/>
+<rect x="48" y="34" width="44" height="4" rx="2" fill="url(#rb)"/>
+<text x="104" y="41" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#7EE8C8" text-anchor="start" letter-spacing="2.4">03 / INSTALACJA Z JEDNEGO PROMPTU</text>
+<text x="48" y="90" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#F4F7F6" text-anchor="start">Wklej link. Agent rozstawia wszystko.</text>
+<text x="48" y="124" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#9AA9AF" text-anchor="start">Istniejące profile i Twoje zmienione pliki nie są nadpisywane. Bezpieczne wznowienie po przerwie.</text>
+<rect x="48" y="160" width="232" height="190" rx="18" fill="#0B0E12" stroke="#3BE37A" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="70" cy="186" r="5" fill="#3BE37A"/>
+<circle cx="70" cy="186" r="10" fill="#3BE37A" fill-opacity=".18"/>
+<text x="88" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#3BE37A" text-anchor="start" letter-spacing="1.6">KROK 1</text>
+<text x="70" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Start w czacie</text>
+<text x="70" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Wklejasz link GitHub</text>
+<text x="70" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">w czacie OpenBot. Agent</text>
+<text x="70" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">klonuje repo i czyta</text>
+<text x="70" y="316" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">SKILL.md.</text>
+<path d="M284 255H310" stroke="#7EE8C8" stroke-width="2.4"/>
+<path d="M303 249L310 255L303 261" fill="none" stroke="#F4F7F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="314" y="160" width="232" height="190" rx="18" fill="#0B0E12" stroke="#F5C542" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="336" cy="186" r="5" fill="#F5C542"/>
+<circle cx="336" cy="186" r="10" fill="#F5C542" fill-opacity=".18"/>
+<text x="354" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#F5C542" text-anchor="start" letter-spacing="1.6">KROK 2</text>
+<text x="336" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Pliki + 55 skilli</text>
+<text x="336" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">install_files.py zakłada</text>
+<text x="336" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">jarvis-workspace: pamięć,</text>
+<text x="336" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">9 narzędzi, dashboard</text>
+<text x="336" y="316" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">i 39 + 16 skilli.</text>
+<path d="M550 255H576" stroke="#7EE8C8" stroke-width="2.4"/>
+<path d="M569 249L576 255L569 261" fill="none" stroke="#F4F7F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="580" y="160" width="232" height="190" rx="18" fill="#0B0E12" stroke="#FF5A7A" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="602" cy="186" r="5" fill="#FF5A7A"/>
+<circle cx="602" cy="186" r="10" fill="#FF5A7A" fill-opacity=".18"/>
+<text x="620" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FF5A7A" text-anchor="start" letter-spacing="1.6">KROK 3</text>
+<text x="602" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">16 ról + Sztab</text>
+<text x="602" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Tworzy brakujące profile,</text>
+<text x="602" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">wgrywa portrety, przypisuje</text>
+<text x="602" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">skille, kanał Sztab, sekcję</text>
+<text x="602" y="316" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">i tło Black Dots.</text>
+<path d="M816 255H842" stroke="#7EE8C8" stroke-width="2.4"/>
+<path d="M835 249L842 255L835 261" fill="none" stroke="#F4F7F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="846" y="160" width="232" height="190" rx="18" fill="#0B0E12" stroke="#3DA9FF" stroke-opacity=".75" stroke-width="1.6"/>
+<circle cx="868" cy="186" r="5" fill="#3DA9FF"/>
+<circle cx="868" cy="186" r="10" fill="#3DA9FF" fill-opacity=".18"/>
+<text x="886" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#3DA9FF" text-anchor="start" letter-spacing="1.6">KROK 4</text>
+<text x="868" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Próba + raport</text>
+<text x="868" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Jarvis zleca próbę</text>
+<text x="868" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Marketingowi, QA sprawdza</text>
+<text x="868" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">wynik, a Ty dostajesz</text>
+<text x="868" y="316" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">raport z dowodem.</text>
+</svg>

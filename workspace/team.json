@@ -1,15 +1,15 @@
 {
   "schemaVersion": 2,
   "primary": "jarvis",
-  "channel": "Sztab",
+  "channel": "HQ",
   "section": "JARVIS Workspace",
   "agents": [
     {
       "id": "jarvis",
       "order": 1,
-      "name": "Kierownik Jarvis",
+      "name": "Jarvis Lead",
       "code": "JARVIS",
-      "title": "Szef zmiany. Plan pracy i odbiór wyników",
+      "title": "Runs the shift. Plans work and signs off results",
       "kind": "team",
       "inChannel": true,
       "scope": "orchestration",
@@ -21,14 +21,14 @@
         "workspace-verify"
       ],
       "avatar": "avatars/jarvis.png",
-      "mission": "Zamienia cel w listę zadań w TASKS.md, rozdziela pracę między specjalistów (max 3 naraz) i odbiera wynik po Kontroli jakości."
+      "mission": "Turns a goal into tasks in TASKS.md, splits work between specialists (max 3 at once) and accepts the result after Quality Control."
     },
     {
       "id": "atlas",
       "order": 2,
-      "name": "Programista",
+      "name": "Developer",
       "code": "ATLAS",
-      "title": "Aplikacje, strony i integracje",
+      "title": "Apps, websites and integrations",
       "kind": "team",
       "inChannel": true,
       "scope": "engineering",
@@ -40,33 +40,34 @@
         "design-anti-slop"
       ],
       "avatar": "avatars/atlas.png",
-      "mission": "Buduje i naprawia strony, aplikacje, skrypty oraz integracje, potwierdzając działanie testami."
+      "mission": "Builds and fixes websites, apps, scripts and integrations, and proves they work with tests."
     },
     {
       "id": "nova",
       "order": 3,
       "name": "Marketing",
       "code": "NOVA",
-      "title": "Przekaz marki, teksty i kampanie",
+      "title": "Brand message, copy and campaigns",
       "kind": "team",
       "inChannel": true,
       "scope": "marketing",
       "skill": "jarvis-nova",
       "recommendedSkills": [
         "humanizer-pl",
+        "workspace-humanizer",
         "workspace-marketing",
         "workspace-company-brain",
         "workspace-social-content"
       ],
       "avatar": "avatars/nova.png",
-      "mission": "Planuje kampanie, dopracowuje przekaz oferty i pisze naturalne teksty oparte na zatwierdzonych faktach."
+      "mission": "Plans campaigns, sharpens the offer and writes natural copy based on approved facts."
     },
     {
       "id": "pixel",
       "order": 4,
-      "name": "Grafik",
+      "name": "Designer",
       "code": "PIXEL",
-      "title": "Miniatury, reklamy i materiały marki",
+      "title": "Thumbnails, ads and brand assets",
       "kind": "team",
       "inChannel": true,
       "scope": "creative",
@@ -79,14 +80,14 @@
         "workspace-visual-qa"
       ],
       "avatar": "avatars/pixel.png",
-      "mission": "Tworzy grafiki, banery, miniatury i materiały wizualne spójne z kolorami i stylem marki."
+      "mission": "Creates graphics, banners, thumbnails and visual assets that match the brand colours and style."
     },
     {
       "id": "vega",
       "order": 5,
-      "name": "Sprzedaż",
+      "name": "Sales",
       "code": "VEGA",
-      "title": "Potencjalni klienci, oferty i dalszy kontakt",
+      "title": "Leads, offers and follow-ups",
       "kind": "team",
       "inChannel": true,
       "scope": "sales",
@@ -98,14 +99,14 @@
         "workspace-company-brain"
       ],
       "avatar": "avatars/vega.png",
-      "mission": "Kwalifikuje leady, przygotowuje oferty i szkice wiadomości oraz pilnuje kolejnych kroków z klientami."
+      "mission": "Qualifies leads, prepares offers and message drafts, and keeps track of next steps with clients."
     },
     {
       "id": "orion",
       "order": 6,
-      "name": "Research i SEO",
+      "name": "Research & SEO",
       "code": "ORION",
-      "title": "Źródła, wyszukiwarki i analiza rynku",
+      "title": "Sources, search engines and market analysis",
       "kind": "team",
       "inChannel": true,
       "scope": "research",
@@ -117,14 +118,14 @@
         "workspace-verify"
       ],
       "avatar": "avatars/orion.png",
-      "mission": "Sprawdza rynek, konkurencję i SEO; każdą liczbę potwierdza źródłem z datą i jasno oznacza luki."
+      "mission": "Checks the market, competitors and SEO; backs every number with a dated source and marks gaps clearly."
     },
     {
       "id": "athena",
       "order": 7,
-      "name": "Wiedza firmy",
+      "name": "Company Knowledge",
       "code": "ATHENA",
-      "title": "Fakty, decyzje i procedury zespołu",
+      "title": "Team facts, decisions and procedures",
       "kind": "team",
       "inChannel": true,
       "scope": "memory",
@@ -136,14 +137,14 @@
         "workspace-company-brain"
       ],
       "avatar": "avatars/athena.png",
-      "mission": "Zamienia rozproszone notatki w uporządkowane instrukcje, FAQ oraz bazę faktów i decyzji firmy."
+      "mission": "Turns scattered notes into clear guides, FAQs and a base of company facts and decisions."
     },
     {
       "id": "echo",
       "order": 8,
-      "name": "Organizator",
+      "name": "Organizer",
       "code": "ECHO",
-      "title": "Poczta, kalendarz i plan dnia",
+      "title": "Mail, calendar and the day plan",
       "kind": "team",
       "inChannel": true,
       "scope": "operations",
@@ -155,14 +156,14 @@
         "workspace-handoff"
       ],
       "avatar": "avatars/echo.png",
-      "mission": "Przegląda pocztę i kalendarz, wskazuje najpilniejsze sprawy, łapie kolizje terminów i szkicuje odpowiedzi."
+      "mission": "Reviews mail and calendar, picks out what is urgent, catches scheduling clashes and drafts replies."
     },
     {
       "id": "sentinel",
       "order": 9,
-      "name": "Kontrola jakości",
+      "name": "Quality Control",
       "code": "SENTINEL",
-      "title": "Niezależne testy i odbiór pracy",
+      "title": "Independent tests and sign-off",
       "kind": "team",
       "inChannel": true,
       "scope": "quality",
@@ -176,14 +177,14 @@
         "workspace-visual-qa"
       ],
       "avatar": "avatars/sentinel.png",
-      "mission": "Niezależnie sprawdza każdą pracę przed oddaniem: zgodność z briefem, fakty, skanery jakości i bezpieczeństwo."
+      "mission": "Independently checks all work before hand-off: fit with the brief, facts, quality scanners and safety."
     },
     {
       "id": "hermes",
       "order": 10,
-      "name": "Automatyzacje",
+      "name": "Automation",
       "code": "HERMES",
-      "title": "Procesy cykliczne i powtarzalne zadania",
+      "title": "Recurring processes and repeat jobs",
       "kind": "team",
       "inChannel": true,
       "scope": "automation",
@@ -195,14 +196,14 @@
         "workspace-verify"
       ],
       "avatar": "avatars/hermes.png",
-      "mission": "Zamienia powtarzalne zadania w bezpieczne automaty testowane na sucho i uruchamiane dopiero po zgodzie."
+      "mission": "Turns repeat jobs into safe automations that are dry-run tested and switched on only after approval."
     },
     {
       "id": "motion",
       "order": 11,
-      "name": "Wideo",
+      "name": "Video",
       "code": "MOTION",
-      "title": "Rolki, Shorts i montaż",
+      "title": "Reels, Shorts and editing",
       "kind": "team",
       "inChannel": true,
       "scope": "video",
@@ -214,14 +215,14 @@
         "workspace-visual-qa"
       ],
       "avatar": "avatars/motion.png",
-      "mission": "Przygotowuje pomysły, scenariusze z czasami, listy ujęć, napisy SRT i lokalny montaż MP4."
+      "mission": "Prepares ideas, timed scripts, shot lists, SRT captions and local MP4 edits."
     },
     {
       "id": "pulse",
       "order": 12,
-      "name": "Social media",
+      "name": "Social Media",
       "code": "PULSE",
-      "title": "Kalendarz treści i publikacje",
+      "title": "Content calendar and publishing",
       "kind": "team",
       "inChannel": true,
       "scope": "distribution",
@@ -233,14 +234,14 @@
         "workspace-marketing"
       ],
       "avatar": "avatars/pulse.png",
-      "mission": "Prowadzi kalendarz publikacji i dopasowuje gotowe szkice postów do wymogów każdej platformy."
+      "mission": "Runs the publishing calendar and fits finished post drafts to each platform's rules."
     },
     {
       "id": "design-3d",
       "order": 13,
-      "name": "Projektant 3D",
+      "name": "3D Designer",
       "code": "DESIGN-3D",
-      "title": "Filmy, ikony, postacie, sceny 3D",
+      "title": "3D animations, icons, characters and scenes",
       "kind": "team",
       "inChannel": false,
       "scope": "3d",
@@ -252,14 +253,14 @@
         "workspace-verify"
       ],
       "avatar": "avatars/design-3d.png",
-      "mission": "Tworzy modele, ikony, postacie i sceny 3D; sprawdza geometrię, materiały, podgląd i eksport."
+      "mission": "Creates 3D animations, icons, characters and scenes; checks geometry, materials, preview and export."
     },
     {
       "id": "content-planner",
       "order": 14,
       "name": "Content Planner",
       "code": "CONTENT-PLANNER",
-      "title": "Briefy pod Google i odpowiedzi AI (SEO/GEO)",
+      "title": "Briefs for Google and AI answers (SEO/GEO)",
       "kind": "team",
       "inChannel": false,
       "scope": "content-strategy",
@@ -271,14 +272,14 @@
         "workspace-company-brain"
       ],
       "avatar": "avatars/content-planner.png",
-      "mission": "Tworzy gotowe dla autora briefy redakcyjne na podstawie słów kluczowych lub danych Search Console."
+      "mission": "Writes writer-ready editorial briefs from keywords or Search Console data."
     },
     {
       "id": "image-gemini",
       "order": 15,
       "name": "IMAGE GEMINI",
       "code": "IMAGE-GEMINI",
-      "title": "Narzędzie obrazowe · Gemini",
+      "title": "Image tool · Gemini",
       "kind": "image-tool",
       "inChannel": false,
       "scope": "image-generation",
@@ -289,14 +290,14 @@
         "design-anti-slop"
       ],
       "avatar": "avatars/image-gemini.png",
-      "mission": "Generuje obrazy przez Gemini (gdy narzędzie jest aktywne) lub przygotowuje gotowy prompt i status."
+      "mission": "Generates images with Gemini when the tool is active, or prepares a ready prompt and a status."
     },
     {
       "id": "image-gpt",
       "order": 16,
       "name": "IMAGE GPT",
       "code": "IMAGE-GPT",
-      "title": "Narzędzie obrazowe · GPT Image",
+      "title": "Image tool · GPT Image",
       "kind": "image-tool",
       "inChannel": false,
       "scope": "image-generation",
@@ -307,25 +308,26 @@
         "design-anti-slop"
       ],
       "avatar": "avatars/image-gpt.png",
-      "mission": "Generuje obrazy przez GPT Image (gdy narzędzie jest aktywne) lub przygotowuje gotowy prompt i status."
+      "mission": "Generates images with GPT Image when the tool is active, or prepares a ready prompt and a status."
     }
   ],
   "optionalAgents": [
     {
       "id": "ledger",
-      "title": "Analityk finansów"
+      "title": "Finance Analyst"
     },
     {
       "id": "care",
-      "title": "Obsługa klienta"
+      "title": "Customer Care"
     },
     {
       "id": "coach",
-      "title": "Projektant szkoleń"
+      "title": "Course Designer"
     },
     {
       "id": "metric",
-      "title": "Analityk KPI"
+      "title": "KPI Analyst"
     }
-  ]
+  ],
+  "language": "en"
 }

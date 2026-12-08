@@ -1,3 +1,3 @@
-# Automatyzacje i przepływy
+# Automations and workflows
 
-Wszystkie harmonogramy i procesy cykliczne pozostają domyślnie wyłączone do czasu wyraźnej zgody właściciela w czacie i pomyślnego testu na sucho (`evidence/<ID>/`).
+All schedules and recurring processes stay off until the owner approves them in chat and a dry run passes (`evidence/<ID>/`).

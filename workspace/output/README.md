@@ -1,3 +1,3 @@
-# Wyniki zadań
+# Task results
 
-Dla każdego zadania utwórz podfolder odpowiadający jego numerowi z tablicy `TASKS.md` (`output/<ID-zadania>/`).
+For each task, create a subfolder named after its number on the `TASKS.md` board (`output/<task-ID>/`).

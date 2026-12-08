@@ -1,3 +1,3 @@
-# Zatwierdzone procedury (SOP)
+# Approved procedures (SOP)
 
-Zapisuj tu wyłącznie sprawdzone, powtarzalne procedury zatwierdzone dla zespołu. Dla nowych projektów używaj szablonów z `templates/`.
+Record only tested, repeatable procedures approved for the team. For new projects use the templates in `templates/`.

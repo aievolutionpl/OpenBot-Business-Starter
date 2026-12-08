@@ -1,14 +1,36 @@
-# Tło workspace: Black Dots
+# Workspace backdrop: Black Dots
 
-Domyślnym tłem pakietu OpenBot Business Starter jest zapętlone, bezdźwiękowe wideo [Black Dots.mp4](Black%20Dots.mp4) (pętla 20 s). Dla klientów obsługujących tylko obrazy statyczne (np. aplikacja mobilna lub tryb oszczędny) dołączony jest kadr [Black Dots.jpg](Black%20Dots.jpg).
+**English** · [Polski](#polski)
 
-Podczas pierwszej konfiguracji ustaw tło bieżącego urządzenia. Zachowaj własne tło użytkownika, jeśli je wcześniej ustawił i nie prosi o zmianę. Jeśli pliki `Black Dots` są już na liście w ustawieniach, użyj istniejącego wyboru zamiast dodawać duplikat.
+Black Dots is a dark grid of small neon dots with a slow rainbow drift. The centre stays calm so the chat stays readable. Three files ship with the package:
 
-| Klient | Pierwsza konfiguracja |
+| File | Use |
 | --- | --- |
-| **OpenBot (agent z narzędziami UI)** | Jeśli dostępne jest narzędzie `openbot.set_backdrop`, ustaw wideo z pliku `Black Dots.mp4` w tym folderze i potwierdź nazwę wybranego tła w raporcie. |
-| **OpenBot Desktop (ręcznie)** | Otwórz **Ustawienia → Wygląd → Tło** (**Settings → Appearance → Backdrop**), kliknij **Prześlij…** i wybierz `Black Dots.mp4`. Ustawienie obejmuje okno aplikacji na tym urządzeniu. |
-| **OpenBot Mobile** | W ustawieniach wyglądu wybierz obraz statyczny `Black Dots.jpg`. |
-| **Hermes Desktop (wtyczka Wallpaper)** | Otwórz paletę poleceń, uruchom **Wallpaper: Choose image or video…** i wskaż `Black Dots.mp4`. |
+| [black-dots.html](black-dots.html) | Live animated scene for `openbot.set_backdrop` (self-contained HTML, no network, stops for reduced motion) |
+| [Black Dots.mp4](Black%20Dots.mp4) | 20 s silent loop for manual upload in OpenBot Desktop or Hermes Desktop |
+| [Black Dots.jpg](Black%20Dots.jpg) | Still frame for mobile or static-only clients |
 
-Instalator plików kopiuje te pliki lokalnie do `<Shared>/jarvis-workspace/appearance/`. Klienci terminalowi mogą z nich nie korzystać i działać bez tła.
+Keep the user's own backdrop if they set one and did not ask for a change.
+
+| Client | First setup |
+| --- | --- |
+| **OpenBot agent with UI tools** | Call `openbot.set_backdrop` with the full text of `black-dots.html` as `html`, title `Black Dots`, bubbles `yours: #1f6feb`, `agents: #16181d`. The user can undo it. |
+| **OpenBot Desktop (by hand)** | Open the appearance settings, choose to upload a backdrop and pick `Black Dots.mp4`. |
+| **OpenBot Mobile** | Pick the still image `Black Dots.jpg` in the appearance settings. |
+| **Hermes Desktop (Wallpaper plugin)** | Run **Wallpaper: Choose image or video…** and pick `Black Dots.mp4`. |
+
+The file installer copies these files to `<Shared>/jarvis-workspace/appearance/`. Terminal clients can ignore them.
+
+---
+
+## Polski
+
+Black Dots to ciemna siatka małych neonowych kropek z powolnym tęczowym przejściem. Środek zostaje spokojny, żeby czat był czytelny.
+
+| Plik | Do czego |
+| --- | --- |
+| [black-dots.html](black-dots.html) | Animowana scena dla `openbot.set_backdrop` (samodzielny HTML, bez sieci, zatrzymuje się przy ograniczonym ruchu) |
+| [Black Dots.mp4](Black%20Dots.mp4) | 20-sekundowa pętla bez dźwięku do ręcznego wgrania w OpenBot Desktop lub Hermes Desktop |
+| [Black Dots.jpg](Black%20Dots.jpg) | Kadr statyczny dla telefonu i klientów bez wideo |
+
+Agent z narzędziem `openbot.set_backdrop` przekazuje pełną treść `black-dots.html` jako `html`, tytuł `Black Dots` i kolory dymków jak wyżej. Własne tło użytkownika zostaje, jeśli nie prosi o zmianę.

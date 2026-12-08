@@ -1,50 +1,62 @@
-# Instalacja przez agenta OpenBot
+# Install guide for the OpenBot agent
 
-Instalacja jest inicjowana przez prośbę użytkownika w czacie. Korzystaj wyłącznie z udokumentowanych narzędzi OpenBot i szanuj karty zatwierdzeń. Dane w `manifest.json` oraz w tym dokumencie opisują zakres pakietu.
+**English** · [Polski](INSTALL.pl.md)
 
-## 1. Sprawdź pakiet i zainstaluj wspólny folder
+The owner starts the install with a chat request, for example: *"Install this plugin: https://github.com/aievolutionpl/OpenBot-Business-Starter"*. Use only documented OpenBot tools and respect approval cards. `manifest.json` and this guide define the package scope.
 
-1. Pobierz wskazane repozytorium do nowego katalogu roboczego we własnym workspace. Zapisz identyfikator (SHA) pobranego commita i czytaj `SKILL.md`, `manifest.json`, `INSTALL.md` oraz `install_files.py` z dokładnie tej samej wersji.
-2. Zlokalizuj istniejący katalog współdzielony (`Shared`) bieżącej instancji OpenBot na podstawie swojego kontekstu. W nim powstanie podkatalog `jarvis-workspace`.
-3. Najpierw uruchom podgląd bez zapisu (wymagany Python 3.10+):
-   `py -3 install_files.py --shared "<istniejący katalog Shared>" --summary-only`
-   (na Linux/macOS użyj `python3`). Sprawdź, czy `"package": "valid"` oraz poprawną ścieżkę docelową.
-4. Jeśli podgląd nie zgłasza konfliktu, uruchom instalację z `--apply`:
-   `py -3 install_files.py --shared "<istniejący katalog Shared>" --apply`
-   (dodaj `--claude`, jeśli użytkownik korzysta równolegle z Claude Code).
-   - Status `preserved` oznacza plik wcześniej zmieniony przez użytkownika — **zachowaj go** i wypisz różnicę w raporcie.
-   - Jeśli ścieżka jest zajęta przez niezwiązany projekt lub występuje konflikt katalogu, zatrzymaj się i poproś właściciela o decyzję.
-5. Zweryfikuj zainstalowany folder lokalnymi narzędziami:
+## 0. Choose the language
+
+- **English** (`en`) is the default. Use **Polish** (`pl`) when the owner writes in Polish or asks for it.
+- Pass the choice as `--lang <en|pl>` to `install_files.py`.
+- With `pl`, take each agent's `name`, `title` and `description` from its `i18n.pl` block in `manifest.json` and the channel name from `i18n.pl.channel` (`Sztab`). With `en`, use the top-level fields (channel `HQ`).
+
+## 1. Check the package and install the shared folder
+
+1. Clone the repository into a new folder **inside your own workspace** (call it `<clone>`). Record the commit SHA and read `SKILL.md`, `manifest.json`, `INSTALL.md` and `install_files.py` from that same commit.
+2. Find the existing shared folder (`Shared`) of this OpenBot instance from your context. `jarvis-workspace` is created inside it.
+3. Dry run first (Python 3.10+):
+   `py -3 install_files.py --shared "<Shared>" --lang <en|pl> --summary-only`
+   (`python3` on Linux and macOS). Expect `"package": "valid"` and the right target path.
+4. If the dry run shows no conflict, install:
+   `py -3 install_files.py --shared "<Shared>" --lang <en|pl> --apply`
+   (add `--claude` when the owner also uses Claude Code).
+   - `preserved` means the owner changed that file earlier: **keep it** and list it in the report.
+   - If the path belongs to an unrelated project or a folder conflict appears, stop and ask the owner.
+5. Check the installed folder:
    - `py -3 "<Shared>/jarvis-workspace/tools/check.py"`
    - `py -3 "<Shared>/jarvis-workspace/tools/task.py" check`
    - `py -3 "<Shared>/jarvis-workspace/tools/fact.py" check`
-6. Przeczytaj schematy narzędzi OpenBot: `list_agents`, `read_agent`, `create_agent`, `update_profile`, `add_agent_folders`, `list_models`, `list_local_skills`, `read_local_skill`, `create_skill`, `install_local_skill`, `list_sections`, `create_section`, `assign_agent_section`, `list_channels`, `create_channel`, `update_channel` oraz `set_backdrop`. Gdy dostawca nie udostępnia któregoś z nich, zgłoś konkretny brak i zachowaj wykonany postęp. Nigdy nie edytuj wewnętrznych baz danych OpenBot ręcznie.
+6. Load the schemas of these OpenBot tools: `list_agents`, `read_agent`, `create_agent`, `update_profile`, `add_agent_folders`, `list_models`, `list_local_skills`, `read_local_skill`, `create_skill`, `install_local_skill`, `list_sections`, `create_section`, `assign_agent_section`, `list_channels`, `create_channel`, `update_channel`, `set_backdrop`. If one is missing, report exactly which and keep the progress made. Never edit OpenBot's internal databases by hand.
 
-## 2. Utwórz 16 profili, przypisz skille i ustaw awatary
+## 2. Create the 16 profiles, attach skills, set avatars
 
-1. **Rozpoznawanie istniejących profili:** zidentyfikuj agentów po znaczniku `marker` z `manifest.json` na początku opisu (odczytanego przez `read_agent`).
-   - Przy dokładnie jednym zgodnym znaczniku użyj istniejącego profilu (nawet jeśli użytkownik zmienił mu nazwę); przy różnicy w opisie zgłoś ją do decyzji właściciela zamiast nadpisywać w ciemno.
-   - Przy duplikatach znacznika lub zajętej nazwie bez znacznika zgłoś konflikt. Cudze, niezwiązane profile zostaw bez zmian.
-2. **Tworzenie brakujących profili:** twórz role pojedynczo przez `create_agent` z użyciem `name`, `title`, `description` oraz `folders` wskazującym na `<Shared>/jarvis-workspace`.
-   - Dla ról typu `team` odziedzicz model po agencie instalującym.
-   - Dla narzędzi obrazowych (`kind: "image-tool"`, czyli `IMAGE GEMINI` i `IMAGE GPT`) sprawdź najpierw dostępność dostawcy z `providerHint` przez `list_models`. Jeśli jest dostępny z obsługą obrazów — użyj go; jeśli brakuje dostawcy, utwórz profil na modelu instalującym z informacją o trybie szkicu promptów i zgłoś to w raporcie. Nie testuj płatnej generacji w ramach odbioru.
-   - Jako `initialMessage` podaj rolę z `manifest.json` i poproś nowego agenta o przeczytanie `<Shared>/jarvis-workspace/START_HERE.md` oraz swojej karty w `agents/<id>.md` i potwierdzenie gotowości.
-   - Zapisz przypisane `nativeId` każdego profilu w `<Shared>/jarvis-workspace/registry.json`. Przy wznowieniu, jeśli istniejący profil nie ma dostępu do wspólnego folderu, dopisz go przez `add_agent_folders`.
-3. **Rejestracja i przypisanie skilli (`list_local_skills` / `create_skill` / `install_local_skill`):**
-   - Zarejestruj wszystkie **16 skilli ról** z katalogu `skills/jarvis-<id>/` (zapisuj ID i rewizję; w razie kolizji porównaj przez `read_local_skill` i zgłoś zamiast nadpisywać).
-   - Zarejestruj również **3 skanery jakości** z `workspace-skills/humanizer-pl`, `workspace-skills/design-anti-slop` oraz `workspace-skills/video-pro`.
-   - Przypisz każdemu z 16 profili jego własny skill `jarvis-<id>` oraz przypisane skanery/skille z pola `recommendedSkills` w `manifest.json` (sprawdź przez `read_agent`, że są zainstalowane i włączone; ręcznych wyłączeń użytkownika nie cofaj).
-   - Pozostałe skille procesowe `workspace-*` są już gotowe w `<Shared>/jarvis-workspace/.agents/skills/` dla wszystkich agentów oraz przez `tools/route.py`.
-4. **Awatary:** dla każdego nowo utworzonego profilu (lub istniejącego bez własnej ikony użytkownika) ustaw portret przez `update_profile`, przekazując trwałą ścieżkę `<Shared>/jarvis-workspace/avatars/<id>.png` w `avatarPath`. Potwierdź zapis w odpowiedzi narzędzia.
+1. **Find existing profiles** by the `marker` from `manifest.json` at the start of the description (read with `read_agent`).
+   - Exactly one match: reuse it, even if the owner renamed it. If the description differs, report it for a decision instead of overwriting.
+   - Duplicate markers, or a taken name without a marker: report the conflict. Leave unrelated profiles untouched.
+2. **Create missing profiles** one by one with `create_agent`, passing `name`, `title`, `description` (in the chosen language) and `folders` set to `<Shared>/jarvis-workspace`.
+   - `kind: "team"` roles inherit the installer's model.
+   - Image tools (`kind: "image-tool"`: IMAGE GEMINI and IMAGE GPT): check the `providerHint` provider with `list_models`. Use it when available with image support. Otherwise create the profile on the installer's model in prompt-draft mode and say so in the report. Do not test paid generation.
+   - As `initialMessage`, give the role from `manifest.json` and ask the agent to read `<Shared>/jarvis-workspace/START_HERE.md` and its card `agents/<id>.md`, then confirm it is ready.
+   - Save each profile's `nativeId` in `<Shared>/jarvis-workspace/registry.json`. On a resumed install, add the shared folder with `add_agent_folders` to any profile that lacks it.
+3. **Register and attach skills** (`list_local_skills`, `create_skill`, `install_local_skill`):
+   - `create_skill` reads from a path **inside your own workspace**, so use `<clone>/skills/jarvis-<id>/` for the **16 role skills**. For a Polish install, use `<clone>/locales/pl/skills/jarvis-<id>/` instead. Record the ID and revision. On a name clash, compare with `read_local_skill` and report instead of overwriting.
+   - Register the **3 QA scanners** from `<clone>/workspace-skills/humanizer-pl`, `design-anti-slop` and `video-pro`.
+   - Attach to each of the 16 profiles its own `jarvis-<id>` skill plus the entries in its `recommendedSkills` that are registered. Confirm with `read_agent` that they are installed and enabled, and do not re-enable skills the owner switched off.
+   - The other `workspace-*` process skills are already available to every agent in `<Shared>/jarvis-workspace/.agents/skills/` and through `tools/route.py`.
+4. **Avatars:** for each new profile, or an existing one without the owner's own icon, call `update_profile` with `avatarPath` set to `<Shared>/jarvis-workspace/avatars/<id>.png` (PNG, under 512 KB). Confirm the tool result.
 
-## 3. Kanał Sztab, sekcja, tło Black Dots i próba gotowości
+## 3. Channel, section, backdrop and readiness test
 
-1. **Kanał `Sztab`:** sprawdź `list_channels` (aktywne i archiwalne). Utwórz kanał `Sztab` z 12 członkami z `channelMembers` i identyfikatorem **Kierownika Jarvisa** w `leadAgentId`. Instrukcje kanału rozpocznij od `channelMarker` i dodaj: „Koordynator nadaje numer zadania w TASKS.md, przekazuje pracę specjaliście (max 3 naraz), kieruje wynik do Kontroli jakości (SENTINEL) przed oddaniem właścicielowi i trzyma wszystko w katalogu jarvis-workspace.”
-   - Jeśli kanał z tym znacznikiem już istnieje, dołóż tylko brakujących członków przez `update_channel`. Kolizje lub archiwalny kanał zgłoś właścicielowi.
-2. **Sekcja `JARVIS Workspace`:** użyj `list_sections`, utwórz brakującą sekcję `JARVIS Workspace` i przypisz nowe profile przez `assign_agent_section` (zachowaj ręczne przestawienia użytkownika przy wznowieniu).
-3. **Tło `Black Dots`:** jeśli dostępne jest narzędzie `openbot.set_backdrop` i użytkownik nie ma własnego tła wymagającego zachowania, ustaw tło wideo z `<Shared>/jarvis-workspace/appearance/Black Dots.mp4` i wpisz nazwę wybranego pliku w `registry.json` (`backdrop`). Jeśli narzędzie nie jest dostępne, podaj ścieżkę oraz instrukcję z `appearance/README.md`.
-4. **Próba gotowości (bez kosztów i bez działań zewnętrznych):**
-   - Odczytaj ponownie `list_agents`, skille profili i skład kanału `Sztab`.
-   - Zleć **Kierownikowi Jarvisowi** przekazanie bezpiecznego zadania próbnego do **Marketingu**: napisanie jednego szkicu posta dla fikcyjnej kawiarni Kłos (jedno wezwanie do działania, skan `humanizer-pl` z 0 blokerów, zapis w `output/DEMO-01/`), a potem przekazanie do **Kontroli jakości** (werdykt `pass` w `evidence/DEMO-01/verify.md` i paragon `tools/receipt.py DEMO-01 --file ...` w `evidence/DEMO-01/receipt.json` oraz wpis w `TASKS.md`).
-   - Po zakończeniu sprawdź oba pliki i uruchom `py -3 "<Shared>/jarvis-workspace/tools/check.py"` oraz `task.py check`.
-5. **Raport końcowy:** przekaż ścieżkę `<Shared>/jarvis-workspace`, zestawienie stanu folderu, 16 profili, skilli, kanału `Sztab`, sekcji, tła, wyniku próby gotowości oraz ewentualnych braków narzędzi/dostawców. Dopiero po udanym odbiorze zapytaj właściciela, czy chce dodać opcjonalne role z `OPTIONAL_AGENT.md` (`LEDGER`, `CARE`, `COACH`, `METRIC`).
+1. **Team channel** (`HQ`, or `Sztab` in Polish): check `list_channels`, active and archived. Create the channel with the 12 `channelMembers` and the **Jarvis Lead** ID as `leadAgentId`. Start the channel instructions with `channelMarker`, then add: "The lead gives each job a task ID in TASKS.md, hands it to one specialist (at most 3 at once), routes the result to Quality Control (SENTINEL) before the owner sees it, and keeps everything in the jarvis-workspace folder."
+   - If a channel with this marker exists, only add the missing members with `update_channel`. Report clashes or an archived channel to the owner.
+2. **Section `JARVIS Workspace`:** use `list_sections`, create the section if missing and place the new profiles with `assign_agent_section`. Keep the owner's manual reordering on a resumed install.
+3. **Backdrop `Black Dots`:** if `openbot.set_backdrop` is available and the owner has no custom backdrop to keep, call it with:
+   - `html`: the full text of `<Shared>/jarvis-workspace/appearance/black-dots.html` (a self-contained animated HTML page; the tool takes HTML, not a video path),
+   - `title`: `Black Dots`,
+   - `bubbles`: `manifest.json` → `backdrop.bubbles`.
+   Record `Black Dots` in `registry.json` (`backdrop`). Without the tool, point the owner to `appearance/README.md` for the manual video upload (`Black Dots.mp4`).
+4. **Readiness test (no cost, nothing external):**
+   - Re-read `list_agents`, the profile skills and the channel members.
+   - Ask **Jarvis Lead** to hand a safe trial task to **Marketing**: one draft post for the fictional café Kłos (one call to action, `humanizer-pl` or `workspace-humanizer` check with 0 blockers, saved in `output/DEMO-01/`). Then **Quality Control** writes `pass` in `evidence/DEMO-01/verify.md`, runs `tools/receipt.py DEMO-01 --file ...` and closes the task in `TASKS.md`.
+   - Then run `py -3 "<Shared>/jarvis-workspace/tools/check.py"` and `task.py check` again.
+5. **Final report:** give the path `<Shared>/jarvis-workspace`, the folder status, the 16 profiles, skills, channel, section, backdrop, the readiness test result and any missing tools or providers. Only after a successful test, ask whether the owner wants the optional roles from `OPTIONAL_AGENT.md` (`LEDGER`, `CARE`, `COACH`, `METRIC`).

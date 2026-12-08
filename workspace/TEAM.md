@@ -1,45 +1,45 @@
-# Zespół JARVIS — kto co robi
+# The JARVIS team: who does what
 
-Pakiet zawiera **16 gotowych profili**: 12 ról podstawowego zespołu w kanale **Sztab**, 2 wyspecjalizowanych twórców (**Projektant 3D**, **Content Planner**) oraz 2 dedykowane narzędzia obrazowe (**IMAGE GEMINI**, **IMAGE GPT**).
+The package holds **16 ready profiles**: 12 core roles in the **HQ** channel, 2 specialist makers (**3D Designer**, **Content Planner**) and 2 dedicated image tools (**IMAGE GEMINI**, **IMAGE GPT**).
 
-> Nie wiesz, do kogo skierować sprawę? Napisz do **Kierownika Jarvisa** albo do kanału **Sztab**.
+> Not sure who should take it? Message **Jarvis Lead** or the **HQ** channel.
 
-## Rdzeń zespołu w kanale Sztab (01–12)
+## Core team in the HQ channel (01–12)
 
-| Nr | Nazwa w OpenBot | Kod | Specjalizacja | Karta roli | Główny skill |
+| No. | Name in OpenBot | Code | Focus | Role card | Main skill |
 | --- | --- | --- | --- | --- | --- |
-| 01 | **Kierownik Jarvis** | `JARVIS` | Szef zmiany. Plan pracy, przydział zadań i odbiór wyników | [jarvis.md](agents/jarvis.md) | `jarvis-jarvis` |
-| 02 | **Programista** | `ATLAS` | Aplikacje, strony WWW, skrypty i integracje | [atlas.md](agents/atlas.md) | `jarvis-atlas` |
-| 03 | **Marketing** | `NOVA` | Przekaz marki, copywriting, posty i kampanie | [nova.md](agents/nova.md) | `jarvis-nova` |
-| 04 | **Grafik** | `PIXEL` | Kreacje reklamowe, miniatury, banery i styl marki | [pixel.md](agents/pixel.md) | `jarvis-pixel` |
-| 05 | **Sprzedaż** | `VEGA` | Potencjalni klienci, oferty i dalszy kontakt | [vega.md](agents/vega.md) | `jarvis-vega` |
-| 06 | **Research i SEO** | `ORION` | Źródła z datą, konkurencja i analiza rynku | [orion.md](agents/orion.md) | `jarvis-orion` |
-| 07 | **Wiedza firmy** | `ATHENA` | Fakty, decyzje, procedury SOP i FAQ | [athena.md](agents/athena.md) | `jarvis-athena` |
-| 08 | **Organizator** | `ECHO` | Poczta, kalendarz, priorytety dnia i szkice | [echo.md](agents/echo.md) | `jarvis-echo` |
-| 09 | **Kontrola jakości** | `SENTINEL` | Niezależne testy, skanery QA i odbiór pracy | [sentinel.md](agents/sentinel.md) | `jarvis-sentinel` |
-| 10 | **Automatyzacje** | `HERMES` | Procesy cykliczne, harmonogramy i próby na sucho | [hermes.md](agents/hermes.md) | `jarvis-hermes` |
-| 11 | **Wideo** | `MOTION` | Rolki, Shorts, scenopisy, napisy SRT i montaż | [motion.md](agents/motion.md) | `jarvis-motion` |
-| 12 | **Social media** | `PULSE` | Kalendarz treści i adaptacja postów pod kanały | [pulse.md](agents/pulse.md) | `jarvis-pulse` |
+| 01 | **Jarvis Lead** | `JARVIS` | Runs the shift. Plans work, assigns tasks, accepts results | [jarvis.md](agents/jarvis.md) | `jarvis-jarvis` |
+| 02 | **Developer** | `ATLAS` | Apps, websites, scripts and integrations | [atlas.md](agents/atlas.md) | `jarvis-atlas` |
+| 03 | **Marketing** | `NOVA` | Brand message, copywriting, posts and campaigns | [nova.md](agents/nova.md) | `jarvis-nova` |
+| 04 | **Designer** | `PIXEL` | Ad creatives, thumbnails, banners and brand style | [pixel.md](agents/pixel.md) | `jarvis-pixel` |
+| 05 | **Sales** | `VEGA` | Leads, offers and follow-ups | [vega.md](agents/vega.md) | `jarvis-vega` |
+| 06 | **Research & SEO** | `ORION` | Dated sources, competitors and market analysis | [orion.md](agents/orion.md) | `jarvis-orion` |
+| 07 | **Company Knowledge** | `ATHENA` | Facts, decisions, SOPs and FAQs | [athena.md](agents/athena.md) | `jarvis-athena` |
+| 08 | **Organizer** | `ECHO` | Mail, calendar, daily priorities and drafts | [echo.md](agents/echo.md) | `jarvis-echo` |
+| 09 | **Quality Control** | `SENTINEL` | Independent tests, QA scanners and sign-off | [sentinel.md](agents/sentinel.md) | `jarvis-sentinel` |
+| 10 | **Automation** | `HERMES` | Recurring processes, schedules and dry runs | [hermes.md](agents/hermes.md) | `jarvis-hermes` |
+| 11 | **Video** | `MOTION` | Reels, Shorts, scripts, SRT captions and editing | [motion.md](agents/motion.md) | `jarvis-motion` |
+| 12 | **Social Media** | `PULSE` | Content calendar and per-channel post adaptation | [pulse.md](agents/pulse.md) | `jarvis-pulse` |
 
-## Dodatkowi specjaliści i narzędzia obrazowe (13–16)
+## Extra specialists and image tools (13–16)
 
-| Nr | Nazwa w OpenBot | Kod | Specjalizacja | Karta roli | Główny skill |
+| No. | Name in OpenBot | Code | Focus | Role card | Main skill |
 | --- | --- | --- | --- | --- | --- |
-| 13 | **Projektant 3D** | `DESIGN-3D` | Modele, ikony, postacie i sceny 3D (Blender, GLB, STL) | [design-3d.md](agents/design-3d.md) | `jarvis-design-3d` |
-| 14 | **Content Planner** | `CONTENT-PLANNER` | Briefy redakcyjne pod Google i odpowiedzi AI (SEO/GEO) | [content-planner.md](agents/content-planner.md) | `jarvis-content-planner` |
-| 15 | **IMAGE GEMINI** | `IMAGE-GEMINI` | Narzędzie obrazowe · generowanie lub prompt dla Gemini | [image-gemini.md](agents/image-gemini.md) | `jarvis-image-gemini` |
-| 16 | **IMAGE GPT** | `IMAGE-GPT` | Narzędzie obrazowe · generowanie lub prompt dla GPT Image | [image-gpt.md](agents/image-gpt.md) | `jarvis-image-gpt` |
+| 13 | **3D Designer** | `DESIGN-3D` | 3D models, icons, characters and scenes (Blender, GLB, STL) | [design-3d.md](agents/design-3d.md) | `jarvis-design-3d` |
+| 14 | **Content Planner** | `CONTENT-PLANNER` | Editorial briefs for Google and AI answers (SEO/GEO) | [content-planner.md](agents/content-planner.md) | `jarvis-content-planner` |
+| 15 | **IMAGE GEMINI** | `IMAGE-GEMINI` | Image tool · generates images or writes Gemini prompts | [image-gemini.md](agents/image-gemini.md) | `jarvis-image-gemini` |
+| 16 | **IMAGE GPT** | `IMAGE-GPT` | Image tool · generates images or writes GPT Image prompts | [image-gpt.md](agents/image-gpt.md) | `jarvis-image-gpt` |
 
-## Jak płynie praca
+## How work flows
 
 ```mermaid
 flowchart LR
-  W[Właściciel] --> J[Kierownik Jarvis]
-  J --> S[Specjaliści<br/>max 3 naraz]
-  S --> Q[3 Skanery jakości]
-  Q --> K[Kontrola jakości<br/>verify.md + receipt.json]
+  W[Owner] --> J[Jarvis Lead]
+  J --> S[Specialists<br/>max 3 at once]
+  S --> Q[3 quality scanners]
+  Q --> K[Quality Control<br/>verify.md + receipt.json]
   K --> J
-  J --> W2[Właściciel: decyzja lub zgoda zewnętrzna]
+  J --> W2[Owner: decision or external approval]
 ```
 
-Szczegóły przekazywania zadań i bramek odbioru: [TASK_PROTOCOL.md](TASK_PROTOCOL.md) oraz [WORKFLOWS.md](WORKFLOWS.md).
+Hand-off rules and sign-off gates: [TASK_PROTOCOL.md](TASK_PROTOCOL.md) and [WORKFLOWS.md](WORKFLOWS.md).

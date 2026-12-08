@@ -1,16 +1,16 @@
-# Gotowe przepływy pracy zespołu
+# Ready team workflows
 
-Wszystkie przepływy działają we wspólnym katalogu `jarvis-workspace` (`projects/`, `output/<ID>/`, `evidence/<ID>/`, `approvals/`). Przepływy cykliczne pozostają wyłączone do czasu wyraźnej zgody właściciela.
+All workflows run in the shared `jarvis-workspace` folder (`projects/`, `output/<ID>/`, `evidence/<ID>/`, `approvals/`). Recurring workflows stay off until the owner explicitly approves them.
 
-| Zdarzenie / potrzeba | Kolejność ról | Wynik |
+| Trigger / need | Role order | Result |
 | --- | --- | --- |
-| Poranek w dni robocze | `ECHO` + `ORION` → `JARVIS` | Przegląd poczty, kalendarza, radar zmian i 3 priorytety |
-| Nowy brief klienta | `VEGA` → `ATHENA` → `NOVA` → `SENTINEL` | Baza faktów klienta i szkic pierwszej kampanii |
-| Nowa strona lub aplikacja | `ATLAS` + `ORION` → `PIXEL` → `SENTINEL` | Przetestowany kod, audyt SEO i zrzuty podglądu |
-| Pakiet treści tygodniowych | `CONTENT-PLANNER` + `NOVA` → `PIXEL` + `MOTION` → `PULSE` → `SENTINEL` | Briefy, grafiki, rolki, kalendarz i kontrola QA |
-| Modelowanie i sceny 3D | `DESIGN-3D` → `PIXEL` → `SENTINEL` | Eksport 3D (BLEND/GLB/STL), podgląd i weryfikacja |
-| Awaria testów lub CI | `HERMES` → `ATLAS` → `SENTINEL` | Odtworzenie błędu, poprawka i dowód regresji |
-| Follow-up sprzedażowy | `VEGA` → `JARVIS` | Szkic wiadomości gotowy do decyzji (zero auto-wysyłki) |
-| Raport miesięczny | `ORION` + `NOVA` → `SENTINEL` → `JARVIS` | Raport KPI z definicjami i datami źródeł |
+| Weekday morning | `ECHO` + `ORION` → `JARVIS` | Mail and calendar review, change radar and 3 priorities |
+| New client brief | `VEGA` → `ATHENA` → `NOVA` → `SENTINEL` | Client fact base and a first campaign draft |
+| New website or app | `ATLAS` + `ORION` → `PIXEL` → `SENTINEL` | Tested code, SEO audit and preview screenshots |
+| Weekly content pack | `CONTENT-PLANNER` + `NOVA` → `PIXEL` + `MOTION` → `PULSE` → `SENTINEL` | Briefs, graphics, reels, calendar and QA |
+| 3D modelling and scenes | `DESIGN-3D` → `PIXEL` → `SENTINEL` | 3D export (BLEND/GLB/STL), preview and verification |
+| Failing tests or CI | `HERMES` → `ATLAS` → `SENTINEL` | Reproduced failure, fix and regression evidence |
+| Sales follow-up | `VEGA` → `JARVIS` | Message draft ready for a decision (never auto-sent) |
+| Monthly report | `ORION` + `NOVA` → `SENTINEL` → `JARVIS` | KPI report with definitions and source dates |
 
-Wszystkie pliki publiczne przed oddaniem do `SENTINEL` przechodzą przez właściwy skaner w `.agents/skills/` (`humanizer-pl`, `design-anti-slop` lub `video-pro`).
+Before going to `SENTINEL`, every public file passes the matching scanner in `.agents/skills/` (`humanizer-pl`, `design-anti-slop` or `video-pro`).

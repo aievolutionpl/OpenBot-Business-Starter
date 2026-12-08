@@ -1,4 +1,7 @@
-"""Validate OpenBot Business Starter and install jarvis-workspace files idempotently."""
+"""Validate OpenBot Business Starter and install jarvis-workspace files idempotently.
+
+English is the base language. `--lang pl` overlays the Polish files from locales/pl/.
+"""
 import argparse
 import errno
 import json
@@ -31,6 +34,7 @@ REQUIRED_WORKSPACE_FILES = {
 }
 SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache", "node_modules", "local"}
 SKIP_SUFFIXES = {".pyc", ".pyo"}
+LANGUAGES = ("en", "pl")
 FRONTMATTER_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n", re.S)
 
 
@@ -45,12 +49,12 @@ def is_link_or_junction(path):
 def checked_path(base, path):
     """Reject symlinks and Windows junctions along any segment of path."""
     if is_link_or_junction(base):
-        raise ValueError(f"Dowiązanie: {base}")
+        raise ValueError(f"Link or junction not allowed: {base}")
     current = base
     for name in Path(path).parts:
         current = current / name
         if is_link_or_junction(current):
-            raise ValueError(f"Dowiązanie: {current}")
+            raise ValueError(f"Link or junction not allowed: {current}")
     return current
 
 
@@ -58,22 +62,22 @@ def parse_frontmatter(text, expected_name):
     """Verify Agent Skills YAML frontmatter contains expected name and non-empty description."""
     match = FRONTMATTER_RE.match(text)
     if not match:
-        raise ValueError(f"Brak nagłówka YAML w skillu: {expected_name}")
+        raise ValueError(f"Missing YAML frontmatter in skill: {expected_name}")
     block = match.group(1)
     name_m = re.search(r"(?m)^name:\s*(.+?)\s*$", block)
     desc_m = re.search(r"(?m)^description:\s*(.+?)\s*$", block)
     if not name_m or not desc_m:
-        raise ValueError(f"Brak pola name lub description w skillu: {expected_name}")
+        raise ValueError(f"Missing name or description in skill: {expected_name}")
     actual_name = name_m.group(1).strip().strip("\"'")
     actual_desc = desc_m.group(1).strip().strip("\"'")
     if actual_name != expected_name or not actual_desc:
-        raise ValueError(f"Niezgodna nazwa lub opis w skillu: {expected_name}")
+        raise ValueError(f"Name or description mismatch in skill: {expected_name}")
 
 
 def iter_tree_files(source_root):
     """Yield (relative_posix_path, absolute_path) skipping caches and links."""
     if not source_root.is_dir() or is_link_or_junction(source_root):
-        raise ValueError(f"Brak wymaganego katalogu w pakiecie: {source_root}")
+        raise ValueError(f"Required package folder missing: {source_root}")
     for root, dirs, names in os.walk(source_root):
         root_path = Path(root)
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not is_link_or_junction(root_path / d))
@@ -82,17 +86,19 @@ def iter_tree_files(source_root):
             if file_path.suffix.lower() in SKIP_SUFFIXES:
                 continue
             if is_link_or_junction(file_path):
-                raise ValueError(f"Dowiązanie w pakiecie: {file_path}")
+                raise ValueError(f"Link or junction inside the package: {file_path}")
             yield file_path.relative_to(source_root).as_posix(), file_path
 
 
-def validate(include_claude=False):
+def validate(include_claude=False, lang="en"):
+    if lang not in LANGUAGES:
+        raise ValueError(f"Unsupported language: {lang} (use one of {', '.join(LANGUAGES)})")
     manifest_path = checked_path(PACKAGE, "manifest.json")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if (manifest["schema"], manifest["package"], manifest["directory"]) != (
         2, "jarvis-workspace", "jarvis-workspace"
     ):
-        raise ValueError("Niezgodny manifest")
+        raise ValueError("Manifest mismatch")
 
     root_skill = checked_path(PACKAGE, "SKILL.md").read_text(encoding="utf-8")
     parse_frontmatter(root_skill, "openbot-business-starter")
@@ -103,24 +109,24 @@ def validate(include_claude=False):
         if p.is_dir() and not is_link_or_junction(p) and p.name not in SKIP_DIRS
     )
     if not QUALITY_SCANNERS.issubset(workspace_skill_names):
-        raise ValueError("Brak wymaganych skanerów jakości w workspace-skills")
+        raise ValueError("Required quality scanners missing from workspace-skills")
     if set(manifest["qualityScanners"]) != QUALITY_SCANNERS:
-        raise ValueError("Niezgodna lista qualityScanners w manifeście")
+        raise ValueError("qualityScanners list in the manifest does not match")
     for ws_name in workspace_skill_names:
         skill_md = checked_path(ws_skills_root, f"{ws_name}/SKILL.md")
         if not skill_md.is_file():
-            raise ValueError(f"Brak SKILL.md w {ws_name}")
+            raise ValueError(f"SKILL.md missing in {ws_name}")
         parse_frontmatter(skill_md.read_text(encoding="utf-8"), ws_name)
 
     roles = manifest["agents"]
     expected_ids = ROLES | IMAGE_TOOLS.keys()
     if len(roles) != len(expected_ids) or {role["id"] for role in roles} != expected_ids:
-        raise ValueError("Niekompletny lub powielony skład zespołu")
+        raise ValueError("Team roster incomplete or duplicated")
     if len({role["name"] for role in roles}) != len(expected_ids) or manifest["lead"] != "jarvis":
-        raise ValueError("Niejednoznaczne nazwy lub koordynator")
+        raise ValueError("Ambiguous agent names or lead")
     members = manifest["channelMembers"]
     if len(members) != len(CHANNEL_ROLES) or set(members) != CHANNEL_ROLES:
-        raise ValueError("Niezgodny skład kanału Sztab")
+        raise ValueError("Team channel members do not match")
 
     images = set()
     file_map = {}
@@ -128,46 +134,68 @@ def validate(include_claude=False):
         skill = f"jarvis-{role['id']}"
         marker = f"[jarvis-workspace:{role['id']}]"
         if role["skill"] != skill or role["marker"] != marker:
-            raise ValueError(f"Niezgodny identyfikator roli: {role['id']}")
+            raise ValueError(f"Role identifier mismatch: {role['id']}")
         if bool(role.get("inChannel")) != (role["id"] in CHANNEL_ROLES):
-            raise ValueError(f"Niezgodne pole inChannel: {role['id']}")
+            raise ValueError(f"inChannel field mismatch: {role['id']}")
         if not role["description"].startswith(marker) or len(role["description"]) > 2000:
-            raise ValueError(f"Niezgodny opis: {role['id']}")
+            raise ValueError(f"Description mismatch: {role['id']}")
+        for code in LANGUAGES[1:]:
+            local = role.get("i18n", {}).get(code, {})
+            if not all(local.get(k) for k in ("name", "title", "description")):
+                raise ValueError(f"Missing {code} translation for agent: {role['id']}")
+            if not local["description"].startswith(marker) or len(local["description"]) > 2000:
+                raise ValueError(f"{code} description mismatch: {role['id']}")
         for rec in role.get("recommendedSkills", []):
             if rec not in workspace_skill_names:
-                raise ValueError(f"Nieznany recommendedSkill '{rec}' w roli {role['id']}")
+                raise ValueError(f"Unknown recommendedSkill '{rec}' in role {role['id']}")
         skill_file = checked_path(PACKAGE, f"skills/{skill}/SKILL.md")
         parse_frontmatter(skill_file.read_text(encoding="utf-8"), skill)
         provider = IMAGE_TOOLS.get(role["id"])
         if role["kind"] != ("image-tool" if provider else "team") or role.get("providerHint") != provider:
-            raise ValueError(f"Niezgodny rodzaj roli: {role['id']}")
+            raise ValueError(f"Role kind mismatch: {role['id']}")
         avatar_rel = f"assets/avatars/{role['id']}.png"
         if role["avatar"] != avatar_rel:
-            raise ValueError(f"Niezgodna ścieżka awatara: {role['id']}")
+            raise ValueError(f"Avatar path mismatch: {role['id']}")
         avatar_bytes = checked_path(PACKAGE, avatar_rel).read_bytes()
         if not avatar_bytes.startswith(b"\x89PNG\r\n\x1a\n") or len(avatar_bytes) > 512 * 1024 or avatar_bytes in images:
-            raise ValueError(f"Awatar jest nieprawidłowy lub powtórzony: {role['id']}")
+            raise ValueError(f"Avatar invalid, too large or duplicated: {role['id']}")
         images.add(avatar_bytes)
         file_map[f"avatars/{role['id']}.png"] = avatar_bytes
 
     backdrop = manifest["backdrop"]
-    for key in ("video", "image", "guide"):
+    for key in ("html", "video", "image", "guide"):
         b_path = checked_path(PACKAGE, backdrop[key])
         if not b_path.is_file():
-            raise ValueError(f"Brak pliku tła: {backdrop[key]}")
+            raise ValueError(f"Backdrop file missing: {backdrop[key]}")
         file_map[f"appearance/{b_path.name}"] = b_path.read_bytes()
 
     ws_root = checked_path(PACKAGE, "workspace")
     ws_files = dict(iter_tree_files(ws_root))
     missing_ws = REQUIRED_WORKSPACE_FILES - set(ws_files)
     if missing_ws:
-        raise ValueError(f"Brak wymaganych plików workspace/: {sorted(missing_ws)}")
+        raise ValueError(f"Required workspace/ files missing: {sorted(missing_ws)}")
     for rel, src_path in ws_files.items():
         file_map[rel] = src_path.read_bytes()
 
     role_skills_root = checked_path(PACKAGE, manifest["roleSkillsDir"])
-    for rel, src_path in iter_tree_files(role_skills_root):
+    role_files = dict(iter_tree_files(role_skills_root))
+    for rel, src_path in role_files.items():
         file_map[f"skills/{rel}"] = src_path.read_bytes()
+
+    # Language overlays: every translated file must replace an existing English file.
+    overlays = {}
+    for code in LANGUAGES[1:]:
+        locale_root = checked_path(PACKAGE, f"{manifest.get('localesDir', 'locales')}/{code}")
+        pairs = {"workspace": ("", ws_files), "skills": ("skills/", role_files)}
+        count = 0
+        for folder, (prefix, base) in pairs.items():
+            for rel, src_path in iter_tree_files(checked_path(locale_root, folder)):
+                if rel not in base:
+                    raise ValueError(f"{code} overlay file has no English original: {folder}/{rel}")
+                count += 1
+                if code == lang:
+                    file_map[prefix + rel] = src_path.read_bytes()
+        overlays[code] = count
 
     for rel, src_path in iter_tree_files(ws_skills_root):
         data = src_path.read_bytes()
@@ -176,6 +204,8 @@ def validate(include_claude=False):
             file_map[f".claude/skills/{rel}"] = data
 
     meta = {
+        "language": lang,
+        "translatedFiles": overlays.get(lang, 0),
         "roles": len(ROLES),
         "imageTools": len(IMAGE_TOOLS),
         "roleSkills": len(roles),
@@ -221,7 +251,7 @@ def place_file(target, content):
 def install(shared, files, apply):
     root = checked_path(shared, "jarvis-workspace")
     if root.resolve() == PACKAGE or PACKAGE in root.resolve().parents or root.resolve() in PACKAGE.parents:
-        raise ValueError("Katalog instalacji pokrywa się z katalogiem pakietu")
+        raise ValueError("Install folder overlaps the package folder")
 
     targets = {}
     for name in files:
@@ -229,12 +259,12 @@ def install(shared, files, apply):
         parent = target.parent
         while parent != shared:
             if parent.exists() and not parent.is_dir():
-                raise ValueError(f"Konflikt folderu: {parent}")
+                raise ValueError(f"Folder conflict: {parent}")
             if parent == parent.parent:
                 break
             parent = parent.parent
         if target.exists() and not target.is_file():
-            raise ValueError(f"Konflikt pliku: {target}")
+            raise ValueError(f"File conflict: {target}")
         targets[name] = target
 
     results = {}
@@ -258,20 +288,21 @@ def install(shared, files, apply):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--shared", type=Path, help="Istniejący katalog współdzielony OpenBot")
-    parser.add_argument("--apply", action="store_true", help="Utwórz brakujące pliki")
-    parser.add_argument("--claude", action="store_true", help="Skopiuj 39 skilli roboczych również do .claude/skills/")
-    parser.add_argument("--summary-only", action="store_true", help="Nie wypisuj pełnej listy plików")
+    parser.add_argument("--shared", type=Path, help="Existing OpenBot shared folder")
+    parser.add_argument("--apply", action="store_true", help="Create missing files")
+    parser.add_argument("--claude", action="store_true", help="Also copy the workspace skills to .claude/skills/")
+    parser.add_argument("--summary-only", action="store_true", help="Do not print the full file list")
+    parser.add_argument("--lang", choices=LANGUAGES, default="en", help="Workspace language (default: en)")
     args = parser.parse_args()
     if args.apply and args.shared is None:
-        parser.error("--apply wymaga --shared")
+        parser.error("--apply requires --shared")
     try:
-        files, meta = validate(include_claude=args.claude)
+        files, meta = validate(include_claude=args.claude, lang=args.lang)
         summary = {"package": "valid", **meta}
         if args.shared is not None:
             shared = Path(os.path.abspath(args.shared))
             if not shared.is_dir():
-                raise ValueError(f"Brak istniejącego katalogu: {shared}")
+                raise ValueError(f"Folder does not exist: {shared}")
             checked_path(Path(shared.anchor), shared.relative_to(shared.anchor))
             installed = install(shared, files, args.apply)
             if args.summary_only:

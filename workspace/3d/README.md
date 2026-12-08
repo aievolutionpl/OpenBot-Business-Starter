@@ -1,3 +1,3 @@
-# Zasoby i projekty 3D
+# 3D assets and projects
 
-Miejsce robocze **Projektanta 3D** na sceny `.blend`, eksporty `.glb` i `.stl`, rendery podglądu oraz lokalne zasoby 3D. Gotowe rezultaty przypisane do konkretnych zadań z tablicy odkładaj dodatkowo w `output/<ID-zadania>/` i potwierdzaj w `evidence/<ID-zadania>/`.
+Working space of the **3D Designer** for `.blend` scenes, `.glb` and `.stl` exports, preview renders and local 3D assets. Results tied to a task on the board also go to `output/<task-ID>/` and are confirmed in `evidence/<task-ID>/`.

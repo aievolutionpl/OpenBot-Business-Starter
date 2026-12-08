@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>Dashboard zespołu agentów AI</title>
+  <title>AI agent team dashboard</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Przejdź do głównej treści</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <div class="app-shell" id="app-shell">
     <!-- Wąska nawigacja po lewej (desktop) / dolna (telefon) -->
-    <aside class="rail glass-surface" aria-label="Nawigacja główna">
+    <aside class="rail glass-surface" aria-label="Main navigation">
       <div class="rail-brand">
         <div class="brand-mark" aria-hidden="true">
           <span class="brand-mark-inner"></span>
         </div>
         <div class="brand-copy">
-          <span class="brand-kicker">Panel zespołu</span>
-          <strong class="brand-name" id="rail-team-name">Zespół</strong>
+          <span class="brand-kicker">Team panel</span>
+          <strong class="brand-name" id="rail-team-name">Team</strong>
         </div>
       </div>
 
-      <nav class="rail-nav" aria-label="Widoki dashboardu">
+      <nav class="rail-nav" aria-label="Dashboard views">
         <button type="button" class="nav-btn is-active" data-view="overview" aria-current="page">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="2" />
@@ -31,7 +31,7 @@
             <rect x="3" y="14" width="7" height="7" rx="2" />
             <rect x="14" y="14" width="7" height="7" rx="2" />
           </svg>
-          <span>Przegląd</span>
+          <span>Overview</span>
         </button>
 
         <button type="button" class="nav-btn" data-view="team">
@@ -41,7 +41,7 @@
             <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
             <path d="M16 3.13a4 4 0 0 1 0 7.75" />
           </svg>
-          <span>Zespół</span>
+          <span>Team</span>
           <span class="nav-count" id="nav-team-count">0</span>
         </button>
 
@@ -49,22 +49,22 @@
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
           </svg>
-          <span>Aktywność</span>
+          <span>Activity</span>
           <span class="nav-count" id="nav-activity-count">0</span>
         </button>
       </nav>
 
       <div class="rail-footer">
         <div class="rail-meta">
-          <span class="rail-meta-label">Ostatni odczyt</span>
+          <span class="rail-meta-label">Last read</span>
           <span class="rail-meta-value" id="last-sync-time">—</span>
         </div>
-        <button type="button" class="refresh-btn" id="refresh-btn" title="Odczytaj ponownie pliki projektu">
+        <button type="button" class="refresh-btn" id="refresh-btn" title="Read the project files again">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
             <path d="M21 12a9 9 0 1 1-2.64-6.36" />
             <polyline points="21 3 21 9 15 9" />
           </svg>
-          <span>Odśwież z plików</span>
+          <span>Refresh from files</span>
         </button>
       </div>
     </aside>
@@ -75,19 +75,19 @@
       <header class="topbar glass-surface">
         <div class="topbar-row">
           <div class="topbar-identity">
-            <h1 class="team-title" id="team-title">Zespół agentów AI</h1>
-            <p class="team-subtitle" id="team-subtitle">Wczytywanie danych zespołu z plików projektu…</p>
+            <h1 class="team-title" id="team-title">AI agent team</h1>
+            <p class="team-subtitle" id="team-subtitle">Loading team data from the project files…</p>
           </div>
 
           <div class="topbar-controls">
-            <div class="period-picker" role="group" aria-label="Wybór okresu statystyk">
-              <button type="button" class="period-btn" data-period="today">Dziś</button>
-              <button type="button" class="period-btn" data-period="yesterday">Wczoraj</button>
-              <button type="button" class="period-btn is-active" data-period="7d">7 dni</button>
-              <button type="button" class="period-btn" data-period="30d">30 dni</button>
-              <button type="button" class="period-btn" data-period="all">Cały okres</button>
+            <div class="period-picker" role="group" aria-label="Statistics period">
+              <button type="button" class="period-btn" data-period="today">Today</button>
+              <button type="button" class="period-btn" data-period="yesterday">Yesterday</button>
+              <button type="button" class="period-btn is-active" data-period="7d">7 days</button>
+              <button type="button" class="period-btn" data-period="30d">30 days</button>
+              <button type="button" class="period-btn" data-period="all">All time</button>
             </div>
-            <button type="button" class="icon-refresh-btn" id="mobile-refresh-btn" aria-label="Odśwież dane z plików">
+            <button type="button" class="icon-refresh-btn" id="mobile-refresh-btn" aria-label="Refresh data from files">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                 <path d="M21 12a9 9 0 1 1-2.64-6.36" />
                 <polyline points="21 3 21 9 15 9" />
@@ -97,7 +97,7 @@
         </div>
 
         <!-- Zwarty pas statystyk powiązany kliknięciem z listą źródłową -->
-        <section class="stats-strip" id="stats-strip" aria-label="Kluczowe statystyki zespołu">
+        <section class="stats-strip" id="stats-strip" aria-label="Team statistics">
           <!-- Renderowane dynamicznie -->
         </section>
       </header>
@@ -107,13 +107,13 @@
         <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
 
         <!-- Widok: Przegląd -->
-        <section id="view-overview" class="view-section" aria-label="Przegląd zespołu">
+        <section id="view-overview" class="view-section" aria-label="Team overview">
           <div class="overview-grid">
             <div class="overview-primary">
               <div class="section-head">
                 <div>
-                  <h2 class="section-title">Galeria zespołu</h2>
-                  <p class="section-caption" id="overview-gallery-caption">Kliknij portret, aby zobaczyć zadania, współpracę i ostatni rezultat.</p>
+                  <h2 class="section-title">Team gallery</h2>
+                  <p class="section-caption" id="overview-gallery-caption">Click a portrait to see tasks, handoffs and the latest result.</p>
                 </div>
                 <div class="search-wrap">
                   <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -124,32 +124,32 @@
                     type="search"
                     id="overview-search"
                     class="search-input"
-                    placeholder="Szukaj: imię, rola lub np. montaż…"
+                    placeholder="Search: name, role or e.g. video…"
                     autocomplete="off"
-                    aria-label="Szukaj agenta po imieniu, roli lub umiejętności"
+                    aria-label="Search agents by name, role or skill"
                   />
-                  <button type="button" class="search-clear" id="overview-search-clear" aria-label="Wyczyść wyszukiwanie" hidden>×</button>
+                  <button type="button" class="search-clear" id="overview-search-clear" aria-label="Clear search" hidden>×</button>
                 </div>
               </div>
 
-              <div class="quick-tags" id="overview-quick-tags" aria-label="Szybkie podpowiedzi wyszukiwania"></div>
+              <div class="quick-tags" id="overview-quick-tags" aria-label="Quick search hints"></div>
 
               <div class="gallery-grid" id="overview-gallery" aria-live="polite"></div>
             </div>
 
-            <aside class="overview-secondary" aria-label="Aktywność i zestawienie pracy">
+            <aside class="overview-secondary" aria-label="Activity and work summary">
               <div class="matte-card chart-card" id="overview-chart-card">
                 <div class="card-head">
-                  <h2 class="card-title" id="overview-chart-title">Aktywność w okresie</h2>
-                  <span class="card-badge" id="overview-chart-badge">7 dni</span>
+                  <h2 class="card-title" id="overview-chart-title">Activity in period</h2>
+                  <span class="card-badge" id="overview-chart-badge">7 days</span>
                 </div>
                 <div id="overview-chart-body"></div>
               </div>
 
               <div class="matte-card feed-card">
                 <div class="card-head">
-                  <h2 class="card-title" id="overview-feed-title">Ostatnie zdarzenia</h2>
-                  <button type="button" class="link-btn" id="goto-all-activity">Pełna lista →</button>
+                  <h2 class="card-title" id="overview-feed-title">Latest events</h2>
+                  <button type="button" class="link-btn" id="goto-all-activity">Full list →</button>
                 </div>
                 <div id="overview-feed-body"></div>
               </div>
@@ -158,11 +158,11 @@
         </section>
 
         <!-- Widok: Zespół -->
-        <section id="view-team" class="view-section" aria-label="Pełna lista zespołu" hidden>
+        <section id="view-team" class="view-section" aria-label="Full team list" hidden>
           <div class="section-head section-head-wrap">
             <div>
-              <h2 class="section-title">Zespół i specjalizacje</h2>
-              <p class="section-caption" id="team-view-caption">Pełna lista agentów wykrytych w plikach projektu.</p>
+              <h2 class="section-title">Team and specialties</h2>
+              <p class="section-caption" id="team-view-caption">All agents found in the project files.</p>
             </div>
             <div class="toolbar-row">
               <div class="search-wrap">
@@ -174,16 +174,16 @@
                   type="search"
                   id="team-search"
                   class="search-input"
-                  placeholder="Szukaj po imieniu, roli lub umiejętności…"
+                  placeholder="Search by name, role or skill…"
                   autocomplete="off"
-                  aria-label="Szukaj w widoku Zespół"
+                  aria-label="Search the Team view"
                 />
-                <button type="button" class="search-clear" id="team-search-clear" aria-label="Wyczyść wyszukiwanie" hidden>×</button>
+                <button type="button" class="search-clear" id="team-search-clear" aria-label="Clear search" hidden>×</button>
               </div>
-              <div class="filter-pills" id="team-filter-pills" role="group" aria-label="Filtruj agentów">
-                <button type="button" class="pill-btn is-active" data-team-filter="all">Wszyscy</button>
-                <button type="button" class="pill-btn" data-team-filter="active">Aktywni w okresie</button>
-                <button type="button" class="pill-btn" data-team-filter="attention">Z uwagą</button>
+              <div class="filter-pills" id="team-filter-pills" role="group" aria-label="Filter agents">
+                <button type="button" class="pill-btn is-active" data-team-filter="all">All</button>
+                <button type="button" class="pill-btn" data-team-filter="active">Active in period</button>
+                <button type="button" class="pill-btn" data-team-filter="attention">Needs attention</button>
               </div>
             </div>
           </div>
@@ -192,22 +192,22 @@
         </section>
 
         <!-- Widok: Aktywność -->
-        <section id="view-activity" class="view-section" aria-label="Historia zadań i aktywności" hidden>
+        <section id="view-activity" class="view-section" aria-label="Task and activity history" hidden>
           <div class="section-head section-head-wrap">
             <div>
-              <h2 class="section-title">Aktywność i wyniki</h2>
-              <p class="section-caption" id="activity-view-caption">Zestawienie udokumentowanych zadań i plików wynikowych.</p>
+              <h2 class="section-title">Activity and results</h2>
+              <p class="section-caption" id="activity-view-caption">Documented tasks and result files.</p>
             </div>
             <div class="toolbar-row">
-              <div class="filter-pills" id="activity-filter-pills" role="group" aria-label="Filtruj status aktywności">
-                <button type="button" class="pill-btn is-active" data-activity-filter="all">Wszystkie</button>
-                <button type="button" class="pill-btn" data-activity-filter="done">Ukończone</button>
-                <button type="button" class="pill-btn" data-activity-filter="verified">Z dowodem</button>
+              <div class="filter-pills" id="activity-filter-pills" role="group" aria-label="Filter activity status">
+                <button type="button" class="pill-btn is-active" data-activity-filter="all">All</button>
+                <button type="button" class="pill-btn" data-activity-filter="done">Done</button>
+                <button type="button" class="pill-btn" data-activity-filter="verified">With evidence</button>
               </div>
               <label class="select-wrap">
-                <span class="sr-only">Filtruj po agencie</span>
+                <span class="sr-only">Filter by agent</span>
                 <select id="activity-agent-select" class="select-input">
-                  <option value="all">Wszyscy agenci</option>
+                  <option value="all">All agents</option>
                 </select>
               </label>
             </div>
@@ -215,8 +215,8 @@
 
           <div class="matte-card activity-chart-panel" id="activity-chart-panel">
             <div class="card-head">
-              <h3 class="card-title">Rozkład ukończonych zadań</h3>
-              <span class="card-badge" id="activity-chart-badge">7 dni</span>
+              <h3 class="card-title">Completed tasks over time</h3>
+              <span class="card-badge" id="activity-chart-badge">7 days</span>
             </div>
             <div id="activity-chart-body"></div>
           </div>
@@ -242,12 +242,12 @@
   >
     <div class="drawer-edge-refraction" aria-hidden="true"></div>
     <div class="drawer-topbar">
-      <button type="button" class="drawer-back-btn" id="drawer-close-btn" aria-label="Zamknij profil i wróć do galerii">
+      <button type="button" class="drawer-back-btn" id="drawer-close-btn" aria-label="Close profile and return to the gallery">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="19" y1="12" x2="5" y2="12" />
           <polyline points="12 19 5 12 12 5" />
         </svg>
-        <span>Wróć do zespołu</span>
+        <span>Back to team</span>
       </button>
       <span class="drawer-code-tag" id="drawer-code-tag"></span>
     </div>
@@ -270,12 +270,12 @@
   >
     <div class="modal-head">
       <div class="modal-title-group">
-        <h3 class="modal-title" id="artifact-modal-title">Podgląd rezultatu</h3>
+        <h3 class="modal-title" id="artifact-modal-title">Result preview</h3>
         <span class="modal-path" id="artifact-modal-path"></span>
       </div>
       <div class="modal-actions">
-        <a class="btn-secondary" id="artifact-raw-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Otwórz w nowej karcie</a>
-        <button type="button" class="btn-ghost" id="artifact-modal-close" aria-label="Zamknij podgląd">Zamknij</button>
+        <a class="btn-secondary" id="artifact-raw-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in new tab</a>
+        <button type="button" class="btn-ghost" id="artifact-modal-close" aria-label="Close preview">Close</button>
       </div>
     </div>
     <div class="modal-content" id="artifact-modal-content"></div>

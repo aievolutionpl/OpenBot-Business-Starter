@@ -1,16 +1,16 @@
-# Mapa integracji (opcjonalne, domyślnie niepodłączone)
+# Integration map (optional, off by default)
 
-Pakiet startowy nie zakłada, że zewnętrzne usługi są podłączone. Przed użyciem każdej integracji przetestuj dostęp w trybie odczytu i zapisz wynik, a brak dostępu oznacz jako blokadę lub pracuj w trybie szkicu.
+The starter does not assume any external service is connected. Before using an integration, test read access and record the result. If access is missing, mark it as a blocker or work in draft mode.
 
-| System / usługa | Właściciel roli | Wymaganie wstępne | Domyślny tryb |
+| System / service | Role owner | Prerequisite | Default mode |
 | --- | --- | --- | --- |
-| Dostawcy modeli (Claude, Codex, Gemini) | `JARVIS` | Zalogowany dostawca w tej instancji OpenBot | Wykrycie dostępności |
-| Generatory obrazów | `IMAGE-GEMINI`, `IMAGE-GPT` | Aktywny dostawca obrazów i zgoda na ewentualny koszt | Obraz albo szkic promptu |
-| Blender / narzędzia 3D | `DESIGN-3D` | Lokalny Blender / Blender MCP lub środowisko Three.js | Lokalny eksport / specyfikacja |
-| GitHub / Supabase / Vercel | `ATLAS` | Autoryzowany łącznik lub CLI z ograniczonym zakresem | Tylko odczyt / gałąź robocza |
-| Poczta / Kalendarz / Dysk | `ECHO`, `ATHENA` | Logowanie użytkownika w przeglądarce lub łącznik OAuth | Szkic / tylko odczyt |
-| Search Console / Meta Ads | `CONTENT-PLANNER`, `ORION`, `VEGA` | Podpięte konto reklamowe lub GSC (najpierw odczyt) | Szkic / tylko odczyt |
-| Postiz / YouTube / Discord | `PULSE` | Podłączone kanały społecznościowe i zgoda na wpis | Tylko szkic i kalendarz |
-| Generatory wideo (np. Higgsfield) | `MOTION` | Zatwierdzony łącznik, wycena i zgoda na koszt w czacie | Lokalny ffmpeg / scenariusz |
-| CRM | `VEGA` | Zatwierdzony CRM i odizolowane rekordy klientów | Szkic / tylko odczyt |
-| Hermes Agent | `HERMES` | Lokalny Hermes + `hermes skills trust` w workspace | Harmonogramy wyłączone |
+| Model providers (Claude, Codex, Gemini) | `JARVIS` | A signed-in provider in this OpenBot instance | Detect availability |
+| Image generators | `IMAGE-GEMINI`, `IMAGE-GPT` | An active image provider and approval for any cost | Image or prompt draft |
+| Blender / 3D tools | `DESIGN-3D` | Local Blender / Blender MCP or a Three.js setup | Local export / spec |
+| GitHub / Supabase / Vercel | `ATLAS` | An authorized connector or a scoped CLI | Read-only / working branch |
+| Mail / Calendar / Drive | `ECHO`, `ATHENA` | Browser sign-in or an OAuth connector | Draft / read-only |
+| Search Console / Meta Ads | `CONTENT-PLANNER`, `ORION`, `VEGA` | A connected ad account or GSC (read first) | Draft / read-only |
+| Postiz / YouTube / Discord | `PULSE` | Connected social channels and approval to post | Draft and calendar only |
+| Video generators (e.g. Higgsfield) | `MOTION` | An approved connector, a quote and cost approval in chat | Local ffmpeg / script |
+| CRM | `VEGA` | An approved CRM and isolated client records | Draft / read-only |
+| Hermes Agent | `HERMES` | Local Hermes + `hermes skills trust` in the workspace | Schedules off |

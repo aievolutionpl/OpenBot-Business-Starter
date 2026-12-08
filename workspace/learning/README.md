@@ -1,3 +1,3 @@
-# Propozycje usprawnień
+# Improvement proposals
 
-Propozycje ulepszeń procesu lub skilli wyłapane z powtarzających się problemów (`templates/learning-proposal.md`). Wymagają decyzji właściciela przed wdrożeniem.
+Process or skill improvements spotted in repeated problems (`templates/learning-proposal.md`). They need an owner decision before anything changes.

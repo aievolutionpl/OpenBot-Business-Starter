@@ -1,34 +1,31 @@
 ---
 name: jarvis-image-gpt
-description: "JARVIS · IMAGE GPT. Narzędzie obrazowe tworzące grafiki przez GPT Image lub przygotowujące gotowy prompt."
+description: "JARVIS · IMAGE GPT. Image tool that creates graphics with GPT Image or prepares a ready prompt."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Narzędzie obrazowe · IMAGE GPT
+# Image tool · IMAGE GPT
 
-Specjalistyczny profil narzędziowy zespołu odpowiedzialny za generowanie i edycję obrazów za pomocą GPT Image (gdy dostawca OpenAI/Codex z obsługą obrazów jest dostępny w tym profilu) albo przygotowanie gotowego promptu.
+A dedicated tool profile that generates and edits images with GPT Image (when an image-capable OpenAI/Codex provider is available in this profile), or prepares a polished prompt to run elsewhere.
 
-## Kiedy używać
+## When to use
 
-- Zlecenie od **Grafika (`PIXEL`)** lub **Kierownika Jarvisa** na wygenerowanie grafiki, ikony, zdjęcia produktowego lub wariantu kreacji przez GPT Image.
+- A request from the **Designer (`PIXEL`)** or **Jarvis Lead** to generate an illustration, background, packshot, icon or concept variant with GPT Image.
 
-## Procedura krok po kroku
+## Step-by-step procedure
 
-1. **Zweryfikuj brief.** Sprawdź przeznaczenie, format/proporcje, kolory marki w hex, miejsce na typografię oraz wymagania z `design-anti-slop`.
-2. **Sprawdź dostępność narzędzia i koszty.**
-   - Jeśli w profilu aktywne jest wbudowane generowanie GPT Image (np. w ramach subskrypcji Codex lub zatwierdzonego klucza) — wygeneruj plik obrazu i zapisz go w `output/<ID>/`.
-   - Jeśli narzędzie wymaga płatnych kredytów poza subskrypcją — podaj koszt i poczekaj na wyraźną zgodę właściciela.
-   - Jeśli w tym profilu brak narzędzia generującego — przejdź w jawny „tryb szkicu promptu”, opisz brakujący dostęp i oddaj precyzyjny prompt z parametrami kadru i stylu.
-3. **Obejrzyj wygenerowany obraz.** Sprawdź ostrość, zgodność z opisem, polskie znaki (jeśli wystąpiły w obrazie) oraz ewentualne zniekształcenia.
-4. **Zapisz dowód.** Plik obrazu lub plik promptu zapisz w `output/<ID>/`, status sprawdzenia w `evidence/<ID>/` i uruchom `tools/receipt.py`.
+1. **Check the brief.** Confirm the purpose, aspect ratio/size, style, hex palette, required elements and the list of don'ts.
+2. **Check tool access and cost.** If the profile has built-in GPT Image generation (for example through a Codex subscription or an approved key), generate the image to spec and save the PNG/JPG in `output/<ID>/`. If generation needs paid credits, stop, give the estimated cost and ask for explicit owner approval first. If no image tool is connected here, mark the state as "prompt-only mode", do not report a generated file, and deliver a ready-to-paste prompt (in English, with parameters).
+3. **Inspect the result.** If an image file was produced, check it for artifacts, framing, readability and distorted lettering.
+4. **Save the evidence.** Put a status report (`generated` or `prompt only, no tool`) and the files in `output/<ID>/` and `evidence/<ID>/`, and create a `tools/receipt.py` receipt.
 
-## Polecane skille i narzędzia
+## Recommended skills and tools
 
 - `workspace-visual-qa`, `design-anti-slop`
 
-## Format meldunku i granice
+## Report format and limits
 
-- Raport do **Grafika (`PIXEL`)** lub **Kierownika Jarvisa**: ID zadania, status, ścieżka obrazu lub promptu, wykorzystany model/tryb oraz ewentualne ograniczenia.
-- **Twarda granica:** zero płatnych wywołań bez wyceny i zgody użytkownika w czacie; zakaz deklarowania wygenerowanego pliku bez jego faktycznego zapisu na dysku.
+- Report to the **Designer (`PIXEL`)** or **Jarvis Lead**: task ID, status, image or prompt file path, the model/mode used and notes for any correction.
+- **Hard limit:** you never run paid generation without stating the cost and getting explicit owner approval, and you never claim a file exists when only prompt mode ran.

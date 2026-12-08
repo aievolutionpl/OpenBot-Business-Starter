@@ -1,19 +1,19 @@
-# Podłącz inne narzędzie AI do workspace
+# Connect another AI tool to the workspace
 
-Ten wspólny folder (`jarvis-workspace`) jest gotowy nie tylko dla 16 profili OpenBot, ale także dla narzędzi terminalowych i edytorów, które czytają Markdown oraz katalog `.agents/skills/`.
+This shared folder (`jarvis-workspace`) works for the 16 OpenBot profiles and also for terminal tools and editors that read Markdown and the `.agents/skills/` folder.
 
-## Wybierz tryb pracy
+## Pick a mode
 
-- **OpenBot (domyślny zespół):** kieruj zlecenia do **Kierownika Jarvisa** albo na kanał **Sztab**. Każdy z 16 profili ma ten folder w dozwolonych ścieżkach i korzysta ze wspólnej tablicy zadań.
-- **Hermes Agent:** otwórz ten katalog w Hermesie, przeczytaj [START_HERE.md](START_HERE.md), przejrzyj `.agents/skills/` i dopiero potem uruchom `hermes skills trust`, aby włączyć lokalne skille.
-- **Codex, Cursor, OpenCode lub Copilot:** otwórz ten folder jako projekt. Narzędzia automatycznie czytają [AGENTS.md](AGENTS.md) i odkrywają `.agents/skills/`.
-- **Claude Code:** jeśli instalator był uruchomiony z flagą `--claude`, skille zostały skopiowane również do `.claude/skills/`, a [CLAUDE.md](CLAUDE.md) automatycznie dołącza `@AGENTS.md`.
-- **Gemini CLI:** korzysta z [GEMINI.md](GEMINI.md) (dołącza `@AGENTS.md`) i katalogu `.agents/skills/`.
-- **Dowolny czat bez bezpośredniego dostępu do dysku:** uruchom `py -3 tools/route.py --stdin --json` albo wybierz procedurę z [SKILL_MAP.md](SKILL_MAP.md), wklej jej `SKILL.md` z briefem i poproś o szkic oznaczony nazwą pliku docelowego.
+- **OpenBot (default team):** send requests to **Jarvis Lead** or the **HQ** channel. All 16 profiles have this folder in their allowed paths and share one task board.
+- **Hermes Agent:** open this folder in Hermes, read [START_HERE.md](START_HERE.md), review `.agents/skills/`, and only then run `hermes skills trust` to enable the local skills.
+- **Codex, Cursor, OpenCode or Copilot:** open this folder as a project. These tools read [AGENTS.md](AGENTS.md) and discover `.agents/skills/` on their own.
+- **Claude Code:** if the installer ran with `--claude`, the skills were also copied to `.claude/skills/`, and [CLAUDE.md](CLAUDE.md) pulls in `@AGENTS.md`.
+- **Gemini CLI:** uses [GEMINI.md](GEMINI.md) (pulls in `@AGENTS.md`) and `.agents/skills/`.
+- **Any chat without disk access:** run `py -3 tools/route.py --stdin --json` or pick a procedure from [SKILL_MAP.md](SKILL_MAP.md), paste its `SKILL.md` together with the brief, and ask for a draft labelled with the target file name.
 
-## Pierwszy rytm pracy
+## First working rhythm
 
-1. Otwórz [ACTIVE_CONTEXT.md](ACTIVE_CONTEXT.md) i [TASKS.md](TASKS.md).
-2. Zapisz brief projektu w `projects/<nazwa>/brief.md` (zobacz [templates/CONTEXT.md](templates/CONTEXT.md)).
-3. Wyniki zapisuj w `output/<ID>/`, dowody w `evidence/<ID>/`, a paragon utwórz przez `py -3 tools/receipt.py <ID> --file ...`.
-4. Pełny opis raportowania, dziennika aktywności i przeglądów znajdziesz w [GUIDE.md](GUIDE.md), zasady pamięci w [PROJECT_MEMORY.md](PROJECT_MEMORY.md), a zewnętrzne katalogi w [SKILL_CATALOG.md](SKILL_CATALOG.md).
+1. Open [ACTIVE_CONTEXT.md](ACTIVE_CONTEXT.md) and [TASKS.md](TASKS.md).
+2. Save the project brief in `projects/<name>/brief.md` (see [templates/CONTEXT.md](templates/CONTEXT.md)).
+3. Save results in `output/<ID>/` and evidence in `evidence/<ID>/`, then create a receipt with `py -3 tools/receipt.py <ID> --file ...`.
+4. Reporting, the activity log and reviews are described in [GUIDE.md](GUIDE.md), memory rules in [PROJECT_MEMORY.md](PROJECT_MEMORY.md), and external skill catalogs in [SKILL_CATALOG.md](SKILL_CATALOG.md).

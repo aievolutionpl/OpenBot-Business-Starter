@@ -1,19 +1,19 @@
 const PERIOD_LABELS = {
-  today: 'Dziś',
-  yesterday: 'Wczoraj',
-  '7d': 'Ostatnie 7 dni',
-  '30d': 'Ostatnie 30 dni',
-  all: 'Cały okres'
+  today: 'Today',
+  yesterday: 'Yesterday',
+  '7d': 'Last 7 days',
+  '30d': 'Last 30 days',
+  all: 'All time'
 };
 
 const QUICK_SEARCH_HINTS = [
-  { label: 'Strony i kod', query: 'kod' },
-  { label: 'Montaż i wideo', query: 'montaż' },
-  { label: 'Grafika', query: 'grafika' },
-  { label: 'Teksty i kampanie', query: 'marketing' },
-  { label: 'Kontrola jakości', query: 'kontrola' },
-  { label: 'Research i SEO', query: 'seo' },
-  { label: 'Automatyzacje', query: 'automatyzacje' }
+  { label: 'Websites and code', query: 'code' },
+  { label: 'Video and editing', query: 'video' },
+  { label: 'Design', query: 'design' },
+  { label: 'Copy and campaigns', query: 'marketing' },
+  { label: 'Quality control', query: 'quality' },
+  { label: 'Research and SEO', query: 'seo' },
+  { label: 'Automation', query: 'automation' }
 ];
 
 const state = {
@@ -116,7 +116,7 @@ function formatDateTime(iso) {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
-  return new Intl.DateTimeFormat('pl-PL', {
+  return new Intl.DateTimeFormat('en-GB', {
     day: 'numeric',
     month: 'short',
     hour: '2-digit',
@@ -128,7 +128,7 @@ function formatTimeOnly(iso) {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
-  return new Intl.DateTimeFormat('pl-PL', {
+  return new Intl.DateTimeFormat('en-GB', {
     hour: '2-digit',
     minute: '2-digit'
   }).format(d);
@@ -199,7 +199,7 @@ function renderPortraitHtml(agent, { large = false } = {}) {
         class="portrait-img"
         src="${escapeHtml(src)}"
         data-fallback="${escapeHtml(fallbackSrc)}"
-        alt="Portret: ${escapeHtml(agent.name)}"
+        alt="Portrait: ${escapeHtml(agent.name)}"
         loading="${large ? 'eager' : 'lazy'}"
         decoding="async"
       />
@@ -218,21 +218,21 @@ function renderAgentCard(agent, periodTasks) {
 
   let badgeHtml = '';
   if (agent.isWorkingNow) {
-    badgeHtml = `<span class="status-pill is-working"><span class="status-dot" aria-hidden="true"></span>Pracuje teraz</span>`;
+    badgeHtml = `<span class="status-pill is-working"><span class="status-dot" aria-hidden="true"></span>Working now</span>`;
   } else if (agent.status?.state === 'attention') {
-    badgeHtml = `<span class="status-pill is-attention" title="${escapeHtml(agent.status.note)}"><span class="status-dot" aria-hidden="true"></span>Uwaga</span>`;
+    badgeHtml = `<span class="status-pill is-attention" title="${escapeHtml(agent.status.note)}"><span class="status-dot" aria-hidden="true"></span>Attention</span>`;
   }
 
   const footerAction = latest
-    ? `<span class="agent-last-action"><strong>Ostatnio:</strong> ${escapeHtml(latest.title)}</span><span class="agent-last-time">${escapeHtml(formatDateTime(latest.timestamp))}</span>`
-    : `<span class="agent-last-action">${state.data.hasTaskHistory ? 'Brak odnotowanej czynności' : 'Brak historii zadań'}</span><span class="agent-last-time">—</span>`;
+    ? `<span class="agent-last-action"><strong>Latest:</strong> ${escapeHtml(latest.title)}</span><span class="agent-last-time">${escapeHtml(formatDateTime(latest.timestamp))}</span>`
+    : `<span class="agent-last-action">${state.data.hasTaskHistory ? 'No recorded activity' : 'No task history'}</span><span class="agent-last-time">—</span>`;
 
   return `
     <button
       type="button"
       class="agent-card"
       data-agent-id="${escapeHtml(agent.id)}"
-      aria-label="Otwórz profil: ${escapeHtml(agent.name)}, ${escapeHtml(agent.role)}"
+      aria-label="Open profile: ${escapeHtml(agent.name)}, ${escapeHtml(agent.role)}"
     >
       <div class="agent-card-top">
         <div class="portrait-frame">
@@ -281,13 +281,13 @@ function buildActivityBuckets(tasks) {
       const buckets = [...byQuarter.entries()]
         .sort((a, b) => a[0].localeCompare(b[0]))
         .map(([label, count]) => ({ label, count }));
-      const dayLabel = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+      const dayLabel = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(
         new Date(tasks[0].timestamp)
       );
-      return { mode: 'intraday', note: `Rozkład w przedziałach 15 min (${dayLabel})`, buckets };
+      return { mode: 'intraday', note: `Completed tasks in 15 min slots (${dayLabel})`, buckets };
     }
     const buckets = hours.map((label) => ({ label, count: byHour.get(label) }));
-    return { mode: 'hourly', note: 'Rozkład godzinowy ukończonych zadań', buckets };
+    return { mode: 'hourly', note: 'Completed tasks by hour', buckets };
   }
 
   // Wiele dni — rozkład dzienny
@@ -301,10 +301,10 @@ function buildActivityBuckets(tasks) {
     .slice(-10)
     .map(([isoDay, count]) => {
       const d = new Date(`${isoDay}T12:00:00`);
-      const label = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'short' }).format(d);
+      const label = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(d);
       return { label, count };
     });
-  return { mode: 'daily', note: 'Liczba ukończonych zadań według dni', buckets };
+  return { mode: 'daily', note: 'Completed tasks by day', buckets };
 }
 
 function renderActivityChartSvg(tasks, { idPrefix = 'ov', wide = false } = {}) {
@@ -312,9 +312,9 @@ function renderActivityChartSvg(tasks, { idPrefix = 'ov', wide = false } = {}) {
   if (buckets.length === 0) {
     return `
       <div class="empty-state">
-        <h3>0 ukończonych zadań</h3>
-        <p>W okresie „${escapeHtml(PERIOD_LABELS[state.period])}” nie odnotowano ukończonych zadań.</p>
-        <button type="button" class="btn-secondary" data-set-period="all">Pokaż cały okres</button>
+        <h3>0 tasks done</h3>
+        <p>No tasks done in “${escapeHtml(PERIOD_LABELS[state.period])}”.</p>
+        <button type="button" class="btn-secondary" data-set-period="all">Show all time</button>
       </div>
     `;
   }
@@ -352,7 +352,7 @@ function renderActivityChartSvg(tasks, { idPrefix = 'ov', wide = false } = {}) {
 
   return `
     <div class="chart-wrap">
-      <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Wykres aktywności zespołu">
+      <svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Team activity chart">
         <defs>
           <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.92" />
@@ -399,7 +399,7 @@ function renderCompositionPanel(agents) {
         )
         .join('')}
     </div>
-    <p class="chart-note">Brak historii zadań — podsumowanie oparte na składzie zespołu i rolach.</p>
+    <p class="chart-note">No task history yet. Summary based on team roles.</p>
   `;
 }
 
@@ -415,62 +415,62 @@ function renderStatsStrip(periodTasks, activeIds) {
   const tiles = [
     {
       action: 'team-all',
-      label: 'Agenci w zespole',
+      label: 'Agents on the team',
       value: String(team.totalAgents),
       isText: false,
-      sub: `${uniqueRoles} specjalizacji w ekipie`,
-      aria: `Agenci w zespole: ${team.totalAgents}. Kliknij, aby zobaczyć wszystkich agentów.`
+      sub: `${uniqueRoles} specialties on the team`,
+      aria: `Agents on the team: ${team.totalAgents}. Click to see all agents.`
     },
     hasTaskHistory
       ? {
           action: 'activity-done',
-          label: `Ukończone zadania (${periodLabel})`,
+          label: `Tasks done (${periodLabel})`,
           value: String(doneInPeriod.length),
           isText: false,
-          sub: doneInPeriod.length === 0 ? '0 ukończonych zadań w tym okresie' : 'Kliknij, aby zobaczyć źródłowe zadania',
-          aria: `Ukończone zadania: ${doneInPeriod.length}. Kliknij, aby przejść do listy zadań.`
+          sub: doneInPeriod.length === 0 ? '0 tasks done in this period' : 'Click to see the source tasks',
+          aria: `Tasks done: ${doneInPeriod.length}. Click to open the task list.`
         }
       : {
           action: 'activity-all',
-          label: 'Historia zadań',
-          value: 'Brak historii zadań',
+          label: 'Task history',
+          value: 'No task history',
           isText: true,
-          sub: 'Brak zapisanych plików zadań w projekcie',
-          aria: 'Brak historii zadań w tym projekcie.'
+          sub: 'No task files saved in the project',
+          aria: 'No task history in this project.'
         },
     hasTaskHistory
       ? {
           action: 'team-active',
-          label: `Aktywni agenci (${periodLabel})`,
+          label: `Active agents (${periodLabel})`,
           value: `${activeIds.size} / ${team.totalAgents}`,
           isText: false,
-          sub: activeIds.size === 0 ? 'Brak aktywności w tym okresie' : 'Agenci z udokumentowaną pracą',
-          aria: `Aktywni agenci: ${activeIds.size} z ${team.totalAgents}. Kliknij, aby przefiltrować zespół.`
+          sub: activeIds.size === 0 ? 'No activity in this period' : 'Agents with documented work',
+          aria: `Active agents: ${activeIds.size} of ${team.totalAgents}. Click to filter the team.`
         }
       : {
           action: 'team-all',
-          label: 'Role w zespole',
+          label: 'Roles on the team',
           value: String(uniqueRoles),
           isText: false,
-          sub: 'Na podstawie kart profilowych',
-          aria: `Role w zespole: ${uniqueRoles}. Kliknij, aby przejrzeć zespół.`
+          sub: 'From the role cards',
+          aria: `Roles on the team: ${uniqueRoles}. Click to browse the team.`
         },
     hasTaskHistory
       ? {
           action: 'activity-verified',
-          label: `Wyniki z dowodem (${periodLabel})`,
+          label: `Results with evidence (${periodLabel})`,
           value: String(verifiedInPeriod.length),
           isText: false,
-          sub: verifiedInPeriod.length === 0 ? 'Brak zweryfikowanych wyników' : 'Z raportem lub kontrolą jakości',
-          aria: `Wyniki z dowodem: ${verifiedInPeriod.length}. Kliknij, aby przejść do listy.`
+          sub: verifiedInPeriod.length === 0 ? 'No verified results' : 'With a report or QA sign-off',
+          aria: `Results with evidence: ${verifiedInPeriod.length}. Click to open the list.`
         }
       : {
           action: 'team-all',
-          label: 'Zdefiniowane umiejętności',
+          label: 'Defined skills',
           value: String(uniqueSkills),
           isText: false,
-          sub: 'Dostępne w wyszukiwarce zespołu',
-          aria: `Zdefiniowane umiejętności: ${uniqueSkills}.`
+          sub: 'Searchable in the team view',
+          aria: `Defined skills: ${uniqueSkills}.`
         }
   ];
 
@@ -506,17 +506,17 @@ function renderOverview(periodTasks, activeIds) {
   const filtered = filterAgents(state.data.agents, { query: state.searchQuery });
 
   if (state.searchQuery.trim()) {
-    els.overviewGalleryCaption.textContent = `Znaleziono ${filtered.length} z ${state.data.agents.length} agentów dla zapytania „${state.searchQuery.trim()}”.`;
+    els.overviewGalleryCaption.textContent = `Found ${filtered.length} of ${state.data.agents.length} agents for “${state.searchQuery.trim()}”.`;
   } else {
-    els.overviewGalleryCaption.textContent = 'Kliknij portret, aby sprawdzić specjalizację, ostatni rezultat i współpracę.';
+    els.overviewGalleryCaption.textContent = 'Click a portrait to see the specialty, latest result and handoffs.';
   }
 
   if (filtered.length === 0) {
     els.overviewGallery.innerHTML = `
       <div class="empty-state" style="grid-column: 1 / -1;">
-        <h3>Brak pasujących agentów</h3>
-        <p>Nie znaleziono osoby dla frazy „${escapeHtml(state.searchQuery)}”. Spróbuj wpisać np. „montaż”, „kod”, „grafika” lub wyczyść filtr.</p>
-        <button type="button" class="btn-secondary" data-clear-search>Wyczyść wyszukiwanie</button>
+        <h3>No matching agents</h3>
+        <p>Nobody matches “${escapeHtml(state.searchQuery)}”. Try “video”, “code”, “design” or clear the search.</p>
+        <button type="button" class="btn-secondary" data-clear-search>Clear search</button>
       </div>
     `;
   } else {
@@ -525,11 +525,11 @@ function renderOverview(periodTasks, activeIds) {
 
   // Prawa kolumna: wykres + lista zdarzeń (lub skład i umiejętności, gdy brak historii)
   if (!state.data.hasTaskHistory) {
-    els.overviewChartTitle.textContent = 'Skład i role zespołu';
-    els.overviewChartBadge.textContent = `${state.data.agents.length} osób`;
+    els.overviewChartTitle.textContent = 'Team roles';
+    els.overviewChartBadge.textContent = `${state.data.agents.length} agents`;
     els.overviewChartBody.innerHTML = renderCompositionPanel(state.data.agents);
 
-    els.overviewFeedTitle.textContent = 'Kluczowe umiejętności';
+    els.overviewFeedTitle.textContent = 'Key skills';
     els.gotoAllActivity.hidden = true;
     const allSkills = [...new Set(state.data.agents.flatMap((a) => a.skills))].slice(0, 14);
     els.overviewFeedBody.innerHTML = `
@@ -541,23 +541,23 @@ function renderOverview(periodTasks, activeIds) {
           )
           .join('')}
       </div>
-      <p class="chart-note">Kliknij umiejętność, aby przefiltrować galerię zespołu.</p>
+      <p class="chart-note">Click a skill to filter the team gallery.</p>
     `;
   } else {
     const doneTasks = periodTasks.filter((t) => t.status === 'done');
-    els.overviewChartTitle.textContent = 'Aktywność w okresie';
+    els.overviewChartTitle.textContent = 'Activity in period';
     els.overviewChartBadge.textContent = PERIOD_LABELS[state.period];
     els.overviewChartBody.innerHTML = renderActivityChartSvg(doneTasks, { idPrefix: 'ov', wide: false });
 
-    els.overviewFeedTitle.textContent = 'Ostatnie zdarzenia';
+    els.overviewFeedTitle.textContent = 'Latest events';
     els.gotoAllActivity.hidden = false;
 
     if (periodTasks.length === 0) {
       els.overviewFeedBody.innerHTML = `
         <div class="empty-state">
-          <h3>0 ukończonych zadań</h3>
-          <p>W okresie „${escapeHtml(PERIOD_LABELS[state.period])}” brak zdarzeń. Przełącz okres, aby zobaczyć wcześniejszą pracę.</p>
-          <button type="button" class="btn-secondary" data-set-period="all">Pokaż cały okres</button>
+          <h3>0 tasks done</h3>
+          <p>No tasks done in “${escapeHtml(PERIOD_LABELS[state.period])}”. Switch the period to see earlier work.</p>
+          <button type="button" class="btn-secondary" data-set-period="all">Show all time</button>
         </div>
       `;
     } else {
@@ -599,18 +599,18 @@ function renderTeamView(periodTasks, activeIds) {
 
   const filterLabel =
     state.teamFilter === 'active'
-      ? `aktywni w okresie (${PERIOD_LABELS[state.period]})`
+      ? `active in period (${PERIOD_LABELS[state.period]})`
       : state.teamFilter === 'attention'
-        ? 'wymagający uwagi technicznej'
-        : 'wszyscy';
-  els.teamViewCaption.textContent = `Wyświetlono ${filtered.length} z ${state.data.agents.length} agentów (${filterLabel}).`;
+        ? 'needing technical attention'
+        : 'all';
+  els.teamViewCaption.textContent = `Showing ${filtered.length} of ${state.data.agents.length} agents (${filterLabel}).`;
 
   if (filtered.length === 0) {
     els.teamGallery.innerHTML = `
       <div class="empty-state" style="grid-column: 1 / -1;">
-        <h3>Brak agentów dla wybranego filtra</h3>
-        <p>Zmień filtr lub frazę wyszukiwania, aby zobaczyć cały zespół.</p>
-        <button type="button" class="btn-secondary" data-reset-team-filters>Pokaż wszystkich agentów</button>
+        <h3>No agents for this filter</h3>
+        <p>Change the filter or search to see the whole team.</p>
+        <button type="button" class="btn-secondary" data-reset-team-filters>Show all agents</button>
       </div>
     `;
   } else {
@@ -622,7 +622,7 @@ function renderActivityView(periodTasks) {
   // Wypełnij dropdown agentów zachowując aktualny wybór
   const currentVal = state.activityAgent;
   els.activityAgentSelect.innerHTML =
-    '<option value="all">Wszyscy agenci</option>' +
+    '<option value="all">All agents</option>' +
     state.data.agents
       .map((a) => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.name)}</option>`)
       .join('');
@@ -634,12 +634,12 @@ function renderActivityView(periodTasks) {
 
   if (!state.data.hasTaskHistory) {
     els.activityChartPanel.hidden = true;
-    els.activityViewCaption.textContent = 'Brak historii zadań w plikach projektu.';
+    els.activityViewCaption.textContent = 'No task history in the project files.';
     els.activityListBody.innerHTML = `
       <div class="empty-state">
-        <h3>Brak historii zadań</h3>
-        <p>W tym workspace znaleziono wyłącznie profile agentów. Gdy pojawią się wpisy w <code>TASKS.md</code> lub pliki w <code>output/</code>, pojawią się tutaj po odświeżeniu.</p>
-        <button type="button" class="btn-secondary" data-switch-view="team">Przejdź do galerii zespołu</button>
+        <h3>No task history</h3>
+        <p>This workspace only has agent profiles so far. Entries in <code>TASKS.md</code> or files in <code>output/</code> will show up here after a refresh.</p>
+        <button type="button" class="btn-secondary" data-switch-view="team">Go to the team gallery</button>
       </div>
     `;
     return;
@@ -654,14 +654,14 @@ function renderActivityView(periodTasks) {
   els.activityChartBadge.textContent = `${PERIOD_LABELS[state.period]} · ${list.length}`;
   els.activityChartBody.innerHTML = renderActivityChartSvg(list, { idPrefix: 'act', wide: true });
 
-  els.activityViewCaption.textContent = `Pokazano ${list.length} zdarzeń dla okresu „${PERIOD_LABELS[state.period]}”.`;
+  els.activityViewCaption.textContent = `Showing ${list.length} events for “${PERIOD_LABELS[state.period]}”.`;
 
   if (list.length === 0) {
     els.activityListBody.innerHTML = `
       <div class="empty-state">
-        <h3>0 ukończonych zadań</h3>
-        <p>Brak udokumentowanych zadań pasujących do wybranego okresu i filtrów.</p>
-        <button type="button" class="btn-secondary" data-set-period="all">Pokaż cały okres</button>
+        <h3>0 tasks done</h3>
+        <p>No documented tasks match this period and these filters.</p>
+        <button type="button" class="btn-secondary" data-set-period="all">Show all time</button>
       </div>
     `;
     return;
@@ -677,23 +677,23 @@ function renderActivityView(periodTasks) {
             <div class="activity-row-top">
               <span class="task-id-chip">${escapeHtml(t.taskGroup)}</span>
               ${t.score !== null ? `<span class="score-pill">${t.score}/100</span>` : ''}
-              ${t.verified ? `<span class="verified-pill">Zweryfikowane</span>` : ''}
+              ${t.verified ? `<span class="verified-pill">Verified</span>` : ''}
             </div>
             <h4 class="activity-row-title">${escapeHtml(t.title)}</h4>
             <p class="activity-row-summary">${escapeHtml(t.summary)}</p>
             <div class="activity-row-meta">
-              <span>Wykonawca: <strong>${escapeHtml(t.agentName)}</strong></span>
+              <span>Done by: <strong>${escapeHtml(t.agentName)}</strong></span>
               <span class="task-time">${escapeHtml(formatDateTime(t.timestamp))}</span>
-              <span>Źródło: <code>${escapeHtml(t.source)}</code></span>
+              <span>Source: <code>${escapeHtml(t.source)}</code></span>
             </div>
           </div>
           <div class="activity-row-actions">
             ${
               t.artifact
-                ? `<button type="button" class="btn-primary" data-open-artifact="${escapeHtml(t.artifact.relPath)}">Otwórz rezultat</button>`
+                ? `<button type="button" class="btn-primary" data-open-artifact="${escapeHtml(t.artifact.relPath)}">Open result</button>`
                 : ''
             }
-            <button type="button" class="btn-ghost" data-agent-id="${escapeHtml(t.agentId)}">Profil</button>
+            <button type="button" class="btn-ghost" data-agent-id="${escapeHtml(t.agentId)}">Profile</button>
           </div>
         </article>
       `
@@ -726,7 +726,7 @@ function renderAll() {
   const periodTasks = getTasksInPeriod();
   const activeIds = getActiveAgentIdsInPeriod(periodTasks);
 
-  document.title = `${team.name} — Dashboard zespołu`;
+  document.title = `${team.name} · Team dashboard`;
   els.railTeamName.textContent = team.name;
   els.teamTitle.textContent = team.name;
   els.teamSubtitle.textContent = team.subtitle;
@@ -834,7 +834,7 @@ function renderProfileDrawer(agent) {
 
   let statusPill = `<span class="status-pill is-ready"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(agent.status.label)}</span>`;
   if (agent.isWorkingNow) {
-    statusPill = `<span class="status-pill is-working"><span class="status-dot" aria-hidden="true"></span>Pracuje teraz</span>`;
+    statusPill = `<span class="status-pill is-working"><span class="status-dot" aria-hidden="true"></span>Working now</span>`;
   } else if (agent.status.state === 'attention') {
     statusPill = `<span class="status-pill is-attention"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(agent.status.label)}</span>`;
   }
@@ -843,11 +843,11 @@ function renderProfileDrawer(agent) {
     ? `
       <div class="latest-result-card">
         <div class="latest-result-info">
-          <span class="latest-result-kicker">Ostatni dostępny rezultat</span>
+          <span class="latest-result-kicker">Latest result</span>
           <span class="latest-result-name">${escapeHtml(latestWithArtifact.artifact.name)}</span>
         </div>
         <button type="button" class="btn-primary" data-open-artifact="${escapeHtml(latestWithArtifact.artifact.relPath)}">
-          Otwórz rezultat
+          Open result
         </button>
       </div>
     `
@@ -855,9 +855,9 @@ function renderProfileDrawer(agent) {
 
   let tasksContentHtml = '';
   if (!state.data.hasTaskHistory) {
-    tasksContentHtml = `<p class="profile-task-desc">Brak historii zadań w plikach projektu.</p>`;
+    tasksContentHtml = `<p class="profile-task-desc">No task history in the project files.</p>`;
   } else if (agentTasks.length === 0) {
-    tasksContentHtml = `<p class="profile-task-desc">Brak udokumentowanych zadań dla tej osoby.</p>`;
+    tasksContentHtml = `<p class="profile-task-desc">No documented tasks for this agent.</p>`;
   } else {
     tasksContentHtml = `
       <div class="profile-task-list">
@@ -875,7 +875,7 @@ function renderProfileDrawer(agent) {
               ${t.score !== null ? `<span class="score-pill">${t.score}/100</span>` : ''}
               ${
                 t.artifact
-                  ? `<button type="button" class="btn-secondary" data-open-artifact="${escapeHtml(t.artifact.relPath)}">Podgląd: ${escapeHtml(t.artifact.name)}</button>`
+                  ? `<button type="button" class="btn-secondary" data-open-artifact="${escapeHtml(t.artifact.relPath)}">Preview: ${escapeHtml(t.artifact.name)}</button>`
                   : ''
               }
             </div>
@@ -890,12 +890,12 @@ function renderProfileDrawer(agent) {
   const hasHandoffs = agent.handoffsOut.length > 0 || agent.handoffsIn.length > 0;
   const handoffsHtml = hasHandoffs
     ? `
-      <section class="profile-section" aria-label="Współpraca w zespole">
-        <h3 class="profile-section-title">Współpraca i przekazywanie pracy</h3>
+      <section class="profile-section" aria-label="Team handoffs">
+        <h3 class="profile-section-title">Handoffs</h3>
         ${
           agent.handoffsOut.length > 0
             ? `
-          <span class="help-box-label" style="margin-bottom:8px;">Komu przekazuje pracę</span>
+          <span class="help-box-label" style="margin-bottom:8px;">Hands work to</span>
           <div class="handoff-list">
             ${agent.handoffsOut
               .slice(0, 6)
@@ -918,7 +918,7 @@ function renderProfileDrawer(agent) {
         ${
           agent.handoffsIn.length > 0
             ? `
-          <span class="help-box-label" style="margin:14px 0 8px;">Od kogo otrzymuje zadania</span>
+          <span class="help-box-label" style="margin:14px 0 8px;">Gets work from</span>
           <div class="skills-wrap">
             ${[...new Map(agent.handoffsIn.map((h) => [h.agentId, h])).values()]
               .slice(0, 6)
@@ -943,7 +943,7 @@ function renderProfileDrawer(agent) {
       <div class="profile-hero-meta">
         <h2 class="profile-name" id="profile-name">${escapeHtml(agent.name)}</h2>
         <p class="profile-role">${escapeHtml(agent.fullTitle || agent.role)}</p>
-        ${agent.formerName ? `<p class="profile-former">Dawniej: ${escapeHtml(agent.formerName)}</p>` : ''}
+        ${agent.formerName ? `<p class="profile-former">Formerly: ${escapeHtml(agent.formerName)}</p>` : ''}
         <div class="profile-status-line">
           ${statusPill}
         </div>
@@ -951,41 +951,41 @@ function renderProfileDrawer(agent) {
       </div>
     </div>
 
-    <section class="profile-section" aria-label="Z czym się do mnie zwrócić">
-      <h3 class="profile-section-title">Z czym się do mnie zwrócić?</h3>
+    <section class="profile-section" aria-label="What can I help with">
+      <h3 class="profile-section-title">What can I help with?</h3>
       <p class="profile-lead">${escapeHtml(agent.mission)}</p>
       <div class="profile-help-grid">
         ${
           agent.comeWith
-            ? `<div class="help-box"><span class="help-box-label">Przykładowe prośby</span><p class="help-box-text">${escapeHtml(agent.comeWith)}</p></div>`
+            ? `<div class="help-box"><span class="help-box-label">Example requests</span><p class="help-box-text">${escapeHtml(agent.comeWith)}</p></div>`
             : ''
         }
         ${
           agent.deliverables
-            ? `<div class="help-box"><span class="help-box-label">Co dostajesz</span><p class="help-box-text">${escapeHtml(agent.deliverables)}</p></div>`
+            ? `<div class="help-box"><span class="help-box-label">What you get</span><p class="help-box-text">${escapeHtml(agent.deliverables)}</p></div>`
             : ''
         }
         ${
           agent.wontDo
-            ? `<div class="help-box"><span class="help-box-label">Granice i bezpieczeństwo</span><p class="help-box-text">${escapeHtml(agent.wontDo)}</p></div>`
+            ? `<div class="help-box"><span class="help-box-label">Limits and safety</span><p class="help-box-text">${escapeHtml(agent.wontDo)}</p></div>`
             : ''
         }
       </div>
     </section>
 
-    <section class="profile-section" aria-label="Umiejętności">
-      <h3 class="profile-section-title">Umiejętności</h3>
+    <section class="profile-section" aria-label="Skills">
+      <h3 class="profile-section-title">Skills</h3>
       <div class="skills-wrap">
         ${
           agent.skills.length > 0
             ? agent.skills.map((s) => `<span class="skill-chip">${escapeHtml(s)}</span>`).join('')
-            : '<span class="profile-task-desc">Brak przypisanych tagów umiejętności.</span>'
+            : '<span class="profile-task-desc">No skill tags assigned.</span>'
         }
       </div>
     </section>
 
-    <section class="profile-section" aria-label="Ostatnie zadania i rezultaty">
-      <h3 class="profile-section-title">Ostatnie zadania</h3>
+    <section class="profile-section" aria-label="Latest tasks and results">
+      <h3 class="profile-section-title">Latest tasks</h3>
       ${latestResultHtml}
       ${tasksContentHtml}
     </section>
@@ -993,17 +993,17 @@ function renderProfileDrawer(agent) {
     ${handoffsHtml}
 
     <details class="tech-details">
-      <summary>Szczegóły techniczne (model, narzędzia i konfiguracja)</summary>
+      <summary>Technical details (model, tools and setup)</summary>
       <div class="tech-details-body">
         <div class="tech-kv"><span class="tech-k">Model</span><span class="tech-v">${escapeHtml(agent.tech.model)}</span></div>
-        <div class="tech-kv"><span class="tech-k">Dostawca</span><span class="tech-v">${escapeHtml(agent.tech.provider)}</span></div>
-        <div class="tech-kv"><span class="tech-k">Playbook roli</span><span class="tech-v"><code>${escapeHtml(agent.tech.playbook)}</code></span></div>
+        <div class="tech-kv"><span class="tech-k">Provider</span><span class="tech-v">${escapeHtml(agent.tech.provider)}</span></div>
+        <div class="tech-kv"><span class="tech-k">Role playbook</span><span class="tech-v"><code>${escapeHtml(agent.tech.playbook)}</code></span></div>
         ${
           agent.tech.workspaceSkills.length > 0
-            ? `<div class="tech-kv"><span class="tech-k">Narzędzia / skille</span><span class="tech-v">${escapeHtml(agent.tech.workspaceSkills.join(', '))}</span></div>`
+            ? `<div class="tech-kv"><span class="tech-k">Tools / skills</span><span class="tech-v">${escapeHtml(agent.tech.workspaceSkills.join(', '))}</span></div>`
             : ''
         }
-        <div class="tech-kv"><span class="tech-k">Plik definicji</span><span class="tech-v"><code>${escapeHtml(agent.tech.cardPath)}</code></span></div>
+        <div class="tech-kv"><span class="tech-k">Definition file</span><span class="tech-v"><code>${escapeHtml(agent.tech.cardPath)}</code></span></div>
       </div>
     </details>
   `;
@@ -1067,10 +1067,10 @@ async function openArtifactPreview(relPath, triggerEl = null) {
   state.artifactReturnFocusEl = triggerEl || document.activeElement;
   state.artifactModalOpen = true;
 
-  els.artifactModalTitle.textContent = 'Wczytywanie rezultatu…';
+  els.artifactModalTitle.textContent = 'Loading result…';
   els.artifactModalPath.textContent = relPath;
   els.artifactRawLink.hidden = true;
-  els.artifactModalContent.innerHTML = '<p style="color:var(--text-secondary);">Pobieranie pliku…</p>';
+  els.artifactModalContent.innerHTML = '<p style="color:var(--text-secondary);">Fetching file…</p>';
 
   els.artifactModalBackdrop.hidden = false;
   els.artifactModal.hidden = false;
@@ -1080,7 +1080,7 @@ async function openArtifactPreview(relPath, triggerEl = null) {
   try {
     const res = await fetch(`/api/artifact?path=${encodeURIComponent(relPath)}`);
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Nie udało się wczytać pliku.');
+    if (!res.ok) throw new Error(data.error || 'Could not load the file.');
 
     els.artifactModalTitle.textContent = data.name;
     els.artifactModalPath.textContent = `${data.relPath} · ${formatBytes(data.size)} · ${formatDateTime(data.updatedAt)}`;
@@ -1097,13 +1097,13 @@ async function openArtifactPreview(relPath, triggerEl = null) {
       els.artifactRawLink.href = `/api/artifact?path=${encodeURIComponent(relPath)}&raw=1`;
       els.artifactRawLink.hidden = false;
       const notice = data.truncated
-        ? '<p style="color:#fde68a;font-size:12.5px;margin-top:0;">Wyświetlono początek długiego pliku.</p>'
+        ? '<p style="color:#fde68a;font-size:12.5px;margin-top:0;">Showing the start of a long file.</p>'
         : '';
       els.artifactModalContent.innerHTML = `${notice}<pre class="artifact-pre">${escapeHtml(data.content)}</pre>`;
     } else {
       els.artifactRawLink.href = data.rawUrl;
       els.artifactRawLink.hidden = false;
-      els.artifactModalContent.innerHTML = `<p style="color:var(--text-secondary);">Ten plik nie ma podglądu tekstowego. Możesz otworzyć go w nowej karcie.</p>`;
+      els.artifactModalContent.innerHTML = `<p style="color:var(--text-secondary);">This file has no text preview. You can open it in a new tab.</p>`;
     }
   } catch (err) {
     els.artifactModalContent.innerHTML = `<p style="color:#fca5a5;">${escapeHtml(err.message)}</p>`;
@@ -1177,7 +1177,7 @@ async function loadWorkspace({ silent = false } = {}) {
       els.statusBanner.hidden = true;
     }
     const res = await fetch('/api/workspace', { cache: 'no-store' });
-    if (!res.ok) throw new Error('Nie udało się odczytać danych workspace’u.');
+    if (!res.ok) throw new Error('Could not read the workspace data.');
     state.data = await res.json();
     renderAll();
     if (state.openProfileId) {
@@ -1186,7 +1186,7 @@ async function loadWorkspace({ silent = false } = {}) {
       else closeProfile();
     }
   } catch (err) {
-    els.statusBanner.textContent = err.message || 'Błąd połączenia z lokalnym serwerem dashboardu.';
+    els.statusBanner.textContent = err.message || 'Could not connect to the local dashboard server.';
     els.statusBanner.hidden = false;
   }
 }

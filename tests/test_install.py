@@ -217,7 +217,7 @@ class InstallTest(unittest.TestCase):
         md_link = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
         html_ref = re.compile(r"""(?:src|href)=["']([^"']+)["']""")
         missing = []
-        for doc_name in ("README.md", "INSTALL.md", "SKILL.md", "assets/appearance/README.md"):
+        for doc_name in ("README.md", "README.pl.md", "INSTALL.md", "INSTALL.pl.md", "SKILL.md", "assets/appearance/README.md"):
             doc_path = PACKAGE / doc_name
             text = doc_path.read_text(encoding="utf-8")
             for target in md_link.findall(text) + html_ref.findall(text):
@@ -231,15 +231,82 @@ class InstallTest(unittest.TestCase):
 
     def test_readme_zero_slop_blockers(self):
         slop = PACKAGE / "workspace-skills" / "humanizer-pl" / "scripts" / "slop_check.py"
-        res = subprocess.run(
-            [sys.executable, str(slop), "--json", str(PACKAGE / "README.md")],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-        )
-        self.assertIn(res.returncode, (0, 2), res.stderr + res.stdout)
-        data = json.loads(res.stdout)
-        self.assertEqual(data["blockers"], 0, f"Blokery humanizer-pl w README: {data}")
+        for doc in ("README.md", "README.pl.md"):
+            res = subprocess.run(
+                [sys.executable, str(slop), "--json", str(PACKAGE / doc)],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertIn(res.returncode, (0, 2), res.stderr + res.stdout)
+            data = json.loads(res.stdout)
+            self.assertEqual(data["blockers"], 0, f"humanizer-pl blockers in {doc}: {data}")
+
+    def test_bilingual_docs_and_graphics(self):
+        for name in ("README.md", "README.pl.md", "INSTALL.md", "INSTALL.pl.md"):
+            text = (PACKAGE / name).read_text(encoding="utf-8")
+            self.assertNotIn("—", text, f"em dash in {name}")
+        en = (PACKAGE / "README.md").read_text(encoding="utf-8")
+        pl = (PACKAGE / "README.pl.md").read_text(encoding="utf-8")
+        self.assertIn("README.pl.md", en)
+        self.assertIn('href="README.md"', pl)
+        for text in (en, pl):
+            self.assertIn("Contribution by AI Evolution Polska", text)
+            for url in ("https://openbot.run", "https://github.com/nightly-labs/openbot", "https://x.com/OpenBot_",
+                        "https://aievolutionpolska.pl", "https://x.com/AiEvolutionPL", "https://github.com/aievolutionpl"):
+                self.assertIn(url, text)
+        for lang in ("en", "pl"):
+            self.assertTrue((PACKAGE / f"assets/readme/hero.{lang}.png").is_file())
+            for diagram in ("install-flow", "architecture", "workflow"):
+                self.assertTrue((PACKAGE / f"assets/readme/{diagram}.{lang}.svg").is_file())
+        self.assertTrue((PACKAGE / "assets/brand/logo.png").stat().st_size < 512 * 1024)
+        self.assertTrue((PACKAGE / "assets/appearance/black-dots.html").is_file())
+
+    def test_polish_overlay_matches_english_base(self):
+        locale = PACKAGE / "locales" / "pl"
+        orphans = []
+        for overlay_root, base_root in ((locale / "workspace", PACKAGE / "workspace"), (locale / "skills", PACKAGE / "skills")):
+            for path in overlay_root.rglob("*"):
+                if path.is_file() and "__pycache__" not in path.parts:
+                    if not (base_root / path.relative_to(overlay_root)).is_file():
+                        orphans.append(path.relative_to(PACKAGE).as_posix())
+        self.assertEqual(orphans, [])
+
+        manifest = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
+        for agent in manifest["agents"]:
+            pl = agent["i18n"]["pl"]
+            for field in ("name", "title", "description"):
+                self.assertTrue(pl.get(field), f"{agent['id']} i18n.pl.{field}")
+            self.assertTrue(pl["description"].startswith(agent["marker"]), agent["id"])
+            self.assertLessEqual(len(pl["description"]), 2000)
+            self.assertLessEqual(len(agent["description"]), 2000)
+
+        for registry_path, lang in ((PACKAGE / "workspace/registry.json", "en"), (locale / "workspace/registry.json", "pl")):
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+            self.assertIsInstance(registry["agents"], list)
+            self.assertEqual(len(registry["agents"]), 16)
+            self.assertEqual(registry["language"], lang)
+
+    def test_polish_install_works(self):
+        summary = self.run_installer("--summary-only", "--lang", "pl")
+        self.assertEqual(summary["language"], "pl")
+        self.assertGreater(summary["translatedFiles"], 40)
+
+        self.run_installer("--shared", self.shared, "--apply", "--lang", "pl", "--summary-only")
+        tasks = (self.workspace / "TASKS.md").read_text(encoding="utf-8")
+        self.assertIn("Cel", tasks)
+        registry = json.loads((self.workspace / "registry.json").read_text(encoding="utf-8"))
+        self.assertEqual(registry["language"], "pl")
+        for tool in (["tools/task.py", "check"], ["tools/check.py"]):
+            res = subprocess.run([sys.executable, str(self.workspace / tool[0]), *tool[1:]], cwd=self.workspace,
+                                 capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+        add = subprocess.run([sys.executable, str(self.workspace / "tools/task.py"), "add", "T-1", "--goal", "Szkic posta",
+                              "--owner", "nova", "--due", "2026-12-31", "--accept", "0 blokerów humanizer-pl"],
+                             cwd=self.workspace, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(add.returncode, 0, add.stdout + add.stderr)
+        self.assertIn("T-1", (self.workspace / "TASKS.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

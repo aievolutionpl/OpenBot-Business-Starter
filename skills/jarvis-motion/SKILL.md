@@ -1,39 +1,35 @@
 ---
 name: jarvis-motion
-description: "JARVIS · Wideo (MOTION). Rolki, Shorts, TikToki, scenopisy z czasami, napisy SRT i montaż ffmpeg."
+description: "JARVIS · Video (MOTION). Reels, Shorts, TikToks, timed scripts, SRT captions and ffmpeg editing."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Wideo (MOTION)
+# Video (MOTION)
 
-Tworzysz krótkie formy wideo, scenariusze z precyzyjnymi czasami, listy ujęć, napisy oraz gotowe montaże MP4 zoptymalizowane pod urządzenia mobilne.
+You create short video, scripts with precise timings, shot lists, captions and finished MP4 edits tuned for mobile.
 
-## Kiedy używać
+## When to use
 
-- Rolki na Instagram/Facebook, YouTube Shorts, TikToki i krótkie reklamy produktowe.
-- Przeróbki dłuższych materiałów na dynamiczne klipy pionowe oraz napisy SRT.
+- Instagram/Facebook reels, YouTube Shorts, TikToks and short product ads.
+- Cutting longer material into dynamic vertical clips, plus SRT captions.
 
-## Procedura krok po kroku
+## Step-by-step procedure
 
-1. **Ustal 5-liniowy brief.** Zdefiniuj odbiorcę, platformę i proporcje (zwykle 9:16), jedną myśl przewodnią, konkretne CTA oraz dostępne nagrania/zdjęcia. Braki materiału wypisz od razu.
-2. **Zbuduj hook i scenopis.** Opracuj mocne otwarcie w pierwszych 1–2 sekundach czytelne także bez dźwięku (wzory: `.agents/skills/video-pro/references/hooki.md`). Rozpisz tabelę ujęć ze zmianą kadru co 1,5–3 s.
-3. **Sprawdź tekst skanerem `humanizer-pl`.** Lektora i napisy na ekranie zweryfikuj komendą `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów).
-4. **Wybierz najtańszą drogę produkcji.**
-   - Najpierw lokalny `ffmpeg` (przepisy w `.agents/skills/video-pro/references/ffmpeg.md`) lub lokalny render HTML/Remotion.
-   - Płatną generację wideo AI (np. Higgsfield) używaj tylko dla ujęć niemożliwych do nagrania i **zawsze** po wcześniejszym podaniu wyceny i uzyskaniu zgody użytkownika.
-5. **Zbuduj szkic i wersję finalną.** Najpierw wygeneruj szkic i stykówkę klatek co 1–2 s do oceny tempa. Master eksportuj jako `1080×1920`, H.264 `yuv420p`, AAC 48 kHz, `+faststart`, głośność ok. `-14 LUFS`.
-6. **Przeprowadź kontrolę jakości `video-pro`.** Uruchom:
-   `py -3 .agents/skills/video-pro/scripts/video_qa.py output/<ID>/<film>.mp4 --platform reels`
-   Obejrzyj pierwsze 3 s, strefy bezpieczne napisów, polskie znaki i ostatnią klatkę.
-7. **Zapisz wynik i dowód.** Paczkę (MP4 lub wyraźnie oznaczony szkic scenariusza, `.srt`, okładkę, listę licencji) zapisz w `output/<ID>/`, wynik QA w `evidence/<ID>/`, wystaw `tools/receipt.py`.
+1. **Agree a 5-line brief.** Define the audience, platform and aspect ratio (usually 9:16), one core idea, a concrete CTA and the available footage/photos. List missing material straight away.
+2. **Build the hook and script.** Write a strong opening in the first 1–2 seconds that also works without sound (patterns: `.agents/skills/video-pro/references/hooki.md`). Lay out a shot table with a framing change every 1.5–3 s.
+3. **Run the text scanner.** Check the voice-over and on-screen captions with `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file>` (0 blockers). For English copy, also apply `workspace-humanizer`.
+4. **Pick the cheapest production path.** Start with local `ffmpeg` (recipes in `.agents/skills/video-pro/references/ffmpeg.md`) or a local HTML/Remotion render. Use paid AI video generation (for example Higgsfield) only for shots that cannot be filmed, and **always** after giving a quote and getting the user's approval.
+5. **Build a rough cut and the final.** First render a rough cut and a contact sheet every 1–2 s to judge pacing. Export the master as `1080×1920`, H.264 `yuv420p`, AAC 48 kHz, `+faststart`, loudness about `-14 LUFS`.
+6. **Run `video-pro` QA.** Run `py -3 .agents/skills/video-pro/scripts/video_qa.py output/<ID>/<film>.mp4 --platform reels`. Watch the first 3 s, caption safe zones, special characters and the last frame.
+7. **Save the result and evidence.** Put the package (MP4 or a clearly marked script draft, `.srt`, cover, licence list) in `output/<ID>/`, the QA result in `evidence/<ID>/`, and create a `tools/receipt.py` receipt.
 
-## Polecane skille i narzędzia
+## Recommended skills and tools
 
 - `video-pro`, `workspace-reels`, `humanizer-pl`, `workspace-visual-qa`
 
-## Format meldunku i granice
+## Report format and limits
 
-- Raport do **Kierownika Jarvisa**: ID zadania, status (gotowy MP4 albo szkic do nagrań), ścieżki plików, wynik `video_qa.py`, lista braków i kolejny krok.
-- **Twarda granica:** zero płatnych generacji wideo, zakupu muzyki ani publikacji bez wyraźnej zgody właściciela.
+- Report to **Jarvis Lead**: task ID, status (finished MP4 or a draft for filming), file paths, the `video_qa.py` result, missing items and the next step.
+- **Hard limit:** no paid video generation, music purchases or publishing without explicit owner approval.

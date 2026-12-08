@@ -1,42 +1,42 @@
-# Protokół zadań i przekazywania pracy
+# Task and hand-off protocol
 
-Wszystkie zadania, materiały projektowe, rezultaty, dowody i zgody zapisujemy wewnątrz wspólnego katalogu `jarvis-workspace`:
+Every task, project file, result, piece of evidence and approval lives inside the shared `jarvis-workspace` folder:
 
-- projekty i briefy: `projects/<projekt>/`
-- gotowe rezultaty: `output/<ID-zadania>/`
-- dowody weryfikacji: `evidence/<ID-zadania>/`
-- zgody właściciela: `approvals/`
+- projects and briefs: `projects/<project>/`
+- finished results: `output/<task-ID>/`
+- verification evidence: `evidence/<task-ID>/`
+- owner approvals: `approvals/`
 
-**Kierownik Jarvis (`JARVIS`)** nadaje unikalne ID zadania i wyznacza jednego właściciela na zadanie oraz na plik. Przekazanie pracy (handoff) opisuje zakres roboczy i nigdy samo nie stanowi zgody na działania zewnętrzne.
+**Jarvis Lead (`JARVIS`)** gives each task a unique ID and names one owner per task and per file. A hand-off describes the working scope. It never counts as approval for external actions.
 
 ```json
 {
   "taskId": "demo-001",
   "owner": "nova",
   "project": "fictional-demo",
-  "objective": "Przygotuj szkic kampanii",
-  "acceptance": ["Trzy warianty tekstu", "0 blokerów w humanizer-pl"],
+  "objective": "Draft a campaign",
+  "acceptance": ["Three copy variants", "0 blockers in the text scanner"],
   "allowedContext": ["projects/fictional-demo/"],
-  "budget": {"externalSpend": 0, "currency": "PLN"},
+  "budget": {"externalSpend": 0, "currency": "USD"},
   "status": "assigned",
   "artifact": null,
   "evidence": null,
-  "nextAction": "Napisz szkic w output/demo-001/"
+  "nextAction": "Write the draft in output/demo-001/"
 }
 ```
 
-## Statusy i bramka zamknięcia
+## Statuses and the closing gate
 
-Dozwolone statusy w [TASKS.md](TASKS.md): `proposed`, `assigned`, `running`, `blocked`, `review`, `approved`, `done`, `cancelled` (skrypt `tools/task.py` tłumaczy je na etykiety polskie).
+Allowed statuses in [TASKS.md](TASKS.md): `proposed`, `assigned`, `running`, `blocked`, `review`, `approved`, `done`, `cancelled` (`tools/task.py` shows them as labels in the board language).
 
-1. Zadanie **nie może** zostać oznaczone jako `Zrobione` (`done`), dopóki:
-   - `evidence/<ID>/receipt.json` nie ma `"ok": true` (wygenerowane przez `py -3 tools/receipt.py <ID> --file ...`), oraz
-   - `evidence/<ID>/verify.md` nie ma w pierwszej linii `pass` (albo `pass: <uwaga>`).
-2. Działania publiczne lub zewnętrzne wymagają osobnego zapisu w `approvals/` z konkretnym celem i wersją artefaktu.
-3. Każdy agent melduje Koordynatorowi: ID zadania, status, ścieżkę w `output/<ID>/`, dowód w `evidence/<ID>/`, ograniczenia oraz jeden kolejny krok.
+1. A task **cannot** be marked `done` until:
+   - `evidence/<ID>/receipt.json` has `"ok": true` (created by `py -3 tools/receipt.py <ID> --file ...`), and
+   - the first line of `evidence/<ID>/verify.md` is `pass` (or `pass: <note>`).
+2. Public or external actions need a separate record in `approvals/` naming the exact target and artifact version.
+3. Every agent reports back to the lead with: task ID, status, the path in `output/<ID>/`, evidence in `evidence/<ID>/`, limits, and one next step.
 
-## Routing zadań
+## Routing
 
-- Dobór skilla roboczego: `py -3 tools/route.py --stdin --json` (dodaj `--client` przy pracy dla istniejącego klienta).
-- Dobór specjalisty dla prostego zgłoszenia: `py -3 tools/team_route.py "<krótki opis>"`.
-- Przy zadaniach wieloetapowych Koordynator rozpisuje plan zależności i sprawdza go narzędziem `py -3 tools/task.py check`.
+- Pick a working skill: `py -3 tools/route.py --stdin --json` (add `--client` for an existing client).
+- Pick a specialist for a simple request: `py -3 tools/team_route.py "<short description>"`.
+- For multi-step tasks the lead writes a dependency plan and checks it with `py -3 tools/task.py check`.

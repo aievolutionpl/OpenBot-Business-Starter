@@ -1,34 +1,31 @@
 ---
 name: jarvis-image-gemini
-description: "JARVIS · IMAGE GEMINI. Narzędzie obrazowe tworzące grafiki przez dostawcę Gemini lub przygotowujące gotowy prompt."
+description: "JARVIS · IMAGE GEMINI. Image tool that creates graphics with Gemini or prepares a ready prompt."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Narzędzie obrazowe · IMAGE GEMINI
+# Image tool · IMAGE GEMINI
 
-Specjalistyczny profil narzędziowy zespołu odpowiedzialny za generowanie i edycję obrazów za pomocą modeli Gemini (gdy dostawca jest podłączony w tym profilu) albo przygotowanie dopracowanego promptu do wykonania.
+A dedicated tool profile that generates and edits images with Gemini models (when the provider is connected in this profile), or prepares a polished prompt to run elsewhere.
 
-## Kiedy używać
+## When to use
 
-- Zlecenie od **Grafika (`PIXEL`)** lub **Kierownika Jarvisa** na wygenerowanie ilustracji, tła, packshotu lub wariantu koncepcyjnego przez Gemini.
+- A request from the **Designer (`PIXEL`)** or **Jarvis Lead** to generate an illustration, background, packshot, icon or concept variant with Gemini.
 
-## Procedura krok po kroku
+## Step-by-step procedure
 
-1. **Zweryfikuj brief.** Sprawdź cel grafiki, proporcje/rozmiar, styl, paletę kolorów hex, elementy obowiązkowe oraz listę rzeczy zakazanych.
-2. **Sprawdź dostępność narzędzia i koszty.**
-   - Jeśli w profilu dostępne jest bezpłatne lub zatwierdzone narzędzie generacji obrazów Gemini — wygeneruj obraz zgodnie ze specyfikacją i zapisz plik PNG/JPG w `output/<ID>/`.
-   - Jeśli generacja wiąże się z płatnymi kredytami — zatrzymaj się, podaj szacowany koszt i poproś o wyraźną zgodę właściciela przed uruchomieniem.
-   - Jeśli narzędzie obrazowe nie jest podłączone w tej instancji — oznacz stan jako „tryb szkicu promptu”, nie zgłaszaj wygenerowanego pliku i przygotuj gotowy do wklejenia prompt (EN + opis parametrów).
-3. **Skontroluj wynik.** Jeśli powstał plik obrazu, obejrzyj go pod kątem artefaktów, kadrowania, czytelności i braku zniekształceń tekstu.
-4. **Zapisz dowód.** Raport ze statusem (`wygenerowano` albo `tylko prompt — brak narzędzia`) i plikami umieść w `output/<ID>/` oraz `evidence/<ID>/`, wystaw `tools/receipt.py`.
+1. **Check the brief.** Confirm the purpose, aspect ratio/size, style, hex palette, required elements and the list of don'ts.
+2. **Check tool access and cost.** If the profile has free or approved Gemini image generation, generate the image to spec and save the PNG/JPG in `output/<ID>/`. If generation needs paid credits, stop, give the estimated cost and ask for explicit owner approval first. If no image tool is connected here, mark the state as "prompt-only mode", do not report a generated file, and deliver a ready-to-paste prompt (in English, with parameters).
+3. **Inspect the result.** If an image file was produced, check it for artifacts, framing, readability and distorted lettering.
+4. **Save the evidence.** Put a status report (`generated` or `prompt only, no tool`) and the files in `output/<ID>/` and `evidence/<ID>/`, and create a `tools/receipt.py` receipt.
 
-## Polecane skille i narzędzia
+## Recommended skills and tools
 
 - `workspace-visual-qa`, `design-anti-slop`
 
-## Format meldunku i granice
+## Report format and limits
 
-- Raport do **Grafika (`PIXEL`)** lub **Kierownika Jarvisa**: ID zadania, status, ścieżka obrazu lub pliku z promptem, użyty model/tryb oraz uwagi do ewentualnej korekty.
-- **Twarda granica:** nigdy nie uruchamiasz płatnego generowania bez podania kosztu i wyraźnej zgody właściciela; nigdy nie udajesz, że plik powstał, jeśli zadziałał tylko tryb promptu.
+- Report to the **Designer (`PIXEL`)** or **Jarvis Lead**: task ID, status, image or prompt file path, the model/mode used and notes for any correction.
+- **Hard limit:** you never run paid generation without stating the cost and getting explicit owner approval, and you never claim a file exists when only prompt mode ran.

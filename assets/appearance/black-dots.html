@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Black Dots</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #030406; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Black Dots: a dark grid of small neon dots with a slow rainbow drift. The centre stays calm for the chat.
+(function () {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gap = 26, w = 0, h = 0, dpr = 1;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(t) {
+    ctx.fillStyle = '#030406';
+    ctx.fillRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2, maxD = Math.hypot(cx, cy);
+    var time = t / 1000;
+    for (var y = gap / 2; y < h; y += gap) {
+      for (var x = gap / 2; x < w; x += gap) {
+        var d = Math.hypot(x - cx, y - cy) / maxD;          // 0 in the centre, 1 in the corners
+        var edge = Math.max(0, Math.min(1, (d - 0.28) / 0.55)); // calm middle, brighter edges
+        var wave = 0.5 + 0.5 * Math.sin(time * 0.9 + x * 0.012 + y * 0.017);
+        var a = 0.05 + edge * (0.25 + 0.55 * wave);
+        var hue = (x * 0.18 + y * 0.12 + time * 18) % 360;
+        var r = 1.1 + edge * 1.2 * wave;
+        ctx.fillStyle = 'hsla(' + hue.toFixed(0) + ',95%,62%,' + a.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+      }
+    }
+  }
+
+  function loop(t) { draw(t); window.requestAnimationFrame(loop); }
+
+  window.addEventListener('resize', function () { resize(); if (reduce) draw(0); });
+  resize();
+  if (reduce) { draw(0); } else { window.requestAnimationFrame(loop); }
+})();
+</script>
+</body>
+</html>
