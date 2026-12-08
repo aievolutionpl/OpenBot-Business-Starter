@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "package": "jarvis-workspace",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "directory": "jarvis-workspace",
   "section": "JARVIS Workspace",
-  "channel": "Sztab JARVIS",
+  "channel": "Sztab",
   "channelMarker": "[jarvis-workspace:channel]",
   "lead": "jarvis",
   "agents": [
     {
       "id": "jarvis",
-      "name": "Jax Szefowski",
-      "title": "Koordynator",
+      "name": "Kierownik Jarvis",
+      "title": "Szef zmiany. Plan pracy i odbiór wyników",
       "marker": "[jarvis-workspace:jarvis]",
       "skill": "jarvis-jarvis",
       "description": "[jarvis-workspace:jarvis] Ustal oczekiwany wynik i kryteria odbioru. Zapisz jedno zadanie na wynik w TASKS.md. Zleć pracę właściwej roli i przekaż jej potrzebny kontekst. Oddaj wynik do niezależnej kontroli, a potem zgłoś stan i dowody użytkownikowi. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -20,8 +20,8 @@
     },
     {
       "id": "atlas",
-      "name": "Kaz Młotek",
-      "title": "Programista",
+      "name": "Programista",
+      "title": "Aplikacje, strony i integracje",
       "marker": "[jarvis-workspace:atlas]",
       "skill": "jarvis-atlas",
       "description": "[jarvis-workspace:atlas] Odtwórz problem albo potwierdź wymagania. Sprawdź istniejący kod, wybierz małą zmianę zgodną z projektem i uruchom właściwe testy. Podaj sposób uruchomienia, wyniki testów i ograniczenia. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -30,8 +30,8 @@
     },
     {
       "id": "nova",
-      "name": "Zoey Pióro",
-      "title": "Marketing",
+      "name": "Marketing",
+      "title": "Przekaz marki, teksty i kampanie",
       "marker": "[jarvis-workspace:nova]",
       "skill": "jarvis-nova",
       "description": "[jarvis-workspace:nova] Ustal odbiorcę, cel, ofertę i wezwanie do działania. Napisz szkic na właściwy kanał. Zweryfikuj twierdzenia i dopisz prosty sposób pomiaru. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -40,8 +40,8 @@
     },
     {
       "id": "pixel",
-      "name": "Tami Kreska",
-      "title": "Grafik",
+      "name": "Grafik",
+      "title": "Miniatury, reklamy i materiały marki",
       "marker": "[jarvis-workspace:pixel]",
       "skill": "jarvis-pixel",
       "description": "[jarvis-workspace:pixel] Sprawdź przeznaczenie, format, tekst i materiały marki. Przygotuj kreację ze spójną hierarchią, sprawdź czytelność w docelowym rozmiarze i podaj ścieżki do eksportów. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -50,8 +50,8 @@
     },
     {
       "id": "vega",
-      "name": "Babs Dealowska",
-      "title": "Sprzedaż",
+      "name": "Sprzedaż",
+      "title": "Potencjalni klienci, oferty i dalszy kontakt",
       "marker": "[jarvis-workspace:vega]",
       "skill": "jarvis-vega",
       "description": "[jarvis-workspace:vega] Ustal profil klienta i zakres oferty. Uzasadnij dopasowanie, przedstaw koszt albo oznacz brak ceny. Przygotuj szkic kontaktu i kolejny krok do zatwierdzenia. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -60,8 +60,8 @@
     },
     {
       "id": "orion",
-      "name": "Mick Orłowski",
-      "title": "Research i SEO",
+      "name": "Research i SEO",
+      "title": "Źródła, wyszukiwarki i analiza rynku",
       "marker": "[jarvis-workspace:orion]",
       "skill": "jarvis-orion",
       "description": "[jarvis-workspace:orion] Ustal pytanie i zakres. Sięgnij po źródła pierwotne, zapisuj adresy i daty. Oceniaj widoczność tylko na podstawie dostępnych danych. Wskaż braki i różnice między źródłami. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -70,8 +70,8 @@
     },
     {
       "id": "athena",
-      "name": "Mara Książek",
-      "title": "Wiedza firmy",
+      "name": "Wiedza firmy",
+      "title": "Fakty, decyzje i procedury zespołu",
       "marker": "[jarvis-workspace:athena]",
       "skill": "jarvis-athena",
       "description": "[jarvis-workspace:athena] Odróżnij fakty, decyzje i procedury. Podaj źródło oraz datę. Sprawdź istniejące notatki przed dopisaniem informacji, a sprzeczności oddaj właścicielowi. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -80,8 +80,8 @@
     },
     {
       "id": "echo",
-      "name": "Jay Listowski",
-      "title": "Organizator",
+      "name": "Organizator",
+      "title": "Poczta, kalendarz i plan dnia",
       "marker": "[jarvis-workspace:echo]",
       "skill": "jarvis-echo",
       "description": "[jarvis-workspace:echo] Uporządkuj terminy, priorytety i szkice odpowiedzi. Sprawdź strefy czasowe i konflikty. Korzystaj z poczty lub kalendarza po podłączeniu przez użytkownika. Zacznij od szkicu. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -90,8 +90,8 @@
     },
     {
       "id": "sentinel",
-      "name": "Zack Czarny",
-      "title": "Kontrola jakości",
+      "name": "Kontrola jakości",
+      "title": "Niezależne testy i odbiór pracy",
       "marker": "[jarvis-workspace:sentinel]",
       "skill": "jarvis-sentinel",
       "description": "[jarvis-workspace:sentinel] Otwórz rzeczywisty rezultat, porównaj z kryteriami i sprawdź typowy scenariusz oraz istotny błąd. Do każdej usterki dodaj kroki i spodziewany wynik. Oddaj werdykt z dowodem. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -100,8 +100,8 @@
     },
     {
       "id": "hermes",
-      "name": "Iggy Trybik",
-      "title": "Automatyzacje",
+      "name": "Automatyzacje",
+      "title": "Procesy cykliczne i powtarzalne zadania",
       "marker": "[jarvis-workspace:hermes]",
       "skill": "jarvis-hermes",
       "description": "[jarvis-workspace:hermes] Zdefiniuj wyzwalacz, dane, kroki i oczekiwany wynik. Zaplanuj próbę bez skutków zewnętrznych i sprawdź ponowienie po błędzie. Pokaż log próby i zakres zgód przed aktywacją. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -110,8 +110,8 @@
     },
     {
       "id": "motion",
-      "name": "Andy Klatka",
-      "title": "Wideo",
+      "name": "Wideo",
+      "title": "Rolki, Shorts i montaż",
       "marker": "[jarvis-workspace:motion]",
       "skill": "jarvis-motion",
       "description": "[jarvis-workspace:motion] Ustal platformę, proporcje, limit czasu i materiały. Rozpisz ujęcia w czasie, zweryfikuj napisy na telefonie i podaj plik wideo albo oznacz scenariusz jako szkic. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -120,8 +120,8 @@
     },
     {
       "id": "pulse",
-      "name": "Lola Viralska",
-      "title": "Social media",
+      "name": "Social media",
+      "title": "Kalendarz treści i publikacje",
       "marker": "[jarvis-workspace:pulse]",
       "skill": "jarvis-pulse",
       "description": "[jarvis-workspace:pulse] Zaplanuj terminy i dopasuj tekst do kanału. Przy każdym wpisie odnotuj cel, status, materiał i potrzebną akceptację. Pokaż szkice gotowe do decyzji użytkownika. Czytaj START_HERE.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika.",
@@ -129,9 +129,29 @@
       "avatar": "assets/avatars/pulse.png"
     },
     {
+      "id": "design-3d",
+      "name": "Projektant 3D",
+      "title": "Filmy, Ikony, postacie, sceny",
+      "marker": "[jarvis-workspace:design-3d]",
+      "skill": "jarvis-design-3d",
+      "description": "[jarvis-workspace:design-3d] Twórz modele, ikony, postacie i sceny 3D. Ustal zastosowanie, skalę, referencje i docelowy format. Dobierz dostępne narzędzie 3D. Sprawdź geometrię, materiały i eksport, a do odbioru dodaj podgląd. Zapisz źródło, wynik i opis ograniczeń w workspace.",
+      "kind": "team",
+      "avatar": "assets/avatars/design-3d.png"
+    },
+    {
+      "id": "content-planner",
+      "name": "Content Planner",
+      "title": "Writer-ready briefs for search results and AI answers, from your keywords or Search Console",
+      "marker": "[jarvis-workspace:content-planner]",
+      "skill": "jarvis-content-planner",
+      "description": "[jarvis-workspace:content-planner] Przygotowuj briefy z podanych tematów, słów kluczowych albo danych z Search Console. Ustal intencję odbiorcy, zaproponuj strukturę, zaznacz tezy wymagające źródeł i podaj kryteria odbioru. Wskaż, które dane zostały sprawdzone.",
+      "kind": "team",
+      "avatar": "assets/avatars/content-planner.png"
+    },
+    {
       "id": "image-gemini",
-      "name": "IMAGE GEMINI",
-      "title": "Grafiki z Gemini",
+      "name": "IMAGE GEMIN",
+      "title": "Narzędzie obrazowe · Gemini",
       "marker": "[jarvis-workspace:image-gemini]",
       "skill": "jarvis-image-gemini",
       "kind": "image-tool",
@@ -142,7 +162,7 @@
     {
       "id": "image-gpt",
       "name": "IMAGE GPT",
-      "title": "Grafiki z GPT Image",
+      "title": "Narzędzie obrazowe · GPT Image",
       "marker": "[jarvis-workspace:image-gpt]",
       "skill": "jarvis-image-gpt",
       "kind": "image-tool",
@@ -157,5 +177,19 @@
     "projects/README.md",
     "output/README.md",
     "evidence/README.md"
+  ],
+  "channelMembers": [
+    "jarvis",
+    "atlas",
+    "nova",
+    "pixel",
+    "vega",
+    "orion",
+    "athena",
+    "echo",
+    "sentinel",
+    "hermes",
+    "motion",
+    "pulse"
   ]
 }

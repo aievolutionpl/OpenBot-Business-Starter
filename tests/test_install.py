@@ -31,8 +31,8 @@ class InstallTest(unittest.TestCase):
 
     def test_package(self):
         result = self.run_installer()
-        self.assertEqual((result["roles"], result["imageTools"]), (12, 2))
-        self.assertEqual((result["skills"], result["avatars"]), (14, 14))
+        self.assertEqual((result["roles"], result["imageTools"]), (14, 2))
+        self.assertEqual((result["skills"], result["avatars"]), (16, 16))
 
     def test_preview_install_and_repeat(self):
         preview = self.run_installer("--shared", self.shared)

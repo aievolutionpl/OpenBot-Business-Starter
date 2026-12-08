@@ -9,8 +9,9 @@ from tempfile import NamedTemporaryFile
 PACKAGE = Path(__file__).resolve().parent
 ROLES = {
     "jarvis", "atlas", "nova", "pixel", "vega", "orion", "athena",
-    "echo", "sentinel", "hermes", "motion", "pulse",
+    "echo", "sentinel", "hermes", "motion", "pulse", "design-3d", "content-planner",
 }
+CHANNEL_ROLES = ROLES - {"design-3d", "content-planner"}
 IMAGE_TOOLS = {"image-gemini": "antigravity", "image-gpt": "codex"}
 FILES = {
     "START_HERE.md", "TASKS.md", "projects/README.md",
@@ -43,6 +44,9 @@ def validate():
         raise ValueError("Niekompletny lub powielony skład zespołu")
     if len({role["name"] for role in roles}) != len(expected_ids) or manifest["lead"] != "jarvis":
         raise ValueError("Niejednoznaczne nazwy lub koordynator")
+    members = manifest["channelMembers"]
+    if len(members) != len(CHANNEL_ROLES) or set(members) != CHANNEL_ROLES:
+        raise ValueError("Niezgodny skład kanału Sztab")
     images = set()
     for role in roles:
         skill = f"jarvis-{role['id']}"
