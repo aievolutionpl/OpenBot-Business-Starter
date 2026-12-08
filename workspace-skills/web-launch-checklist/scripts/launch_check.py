@@ -15,6 +15,9 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 PLACEHOLDERS = re.compile(r"lorem ipsum|\bTODO\b|\bFIXME\b|example\.com|your company|twoja firma|xxx-xxx|\[insert", re.I)
 
 

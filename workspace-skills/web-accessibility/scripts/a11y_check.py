@@ -10,6 +10,9 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 GENERIC_LINK_TEXT = {"click here", "here", "read more", "more", "link", "kliknij tutaj", "tutaj", "więcej", "czytaj więcej"}
 
 
