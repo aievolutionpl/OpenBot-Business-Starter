@@ -3,7 +3,7 @@ name: jarvis-stack
 description: "JARVIS · Specjalista CMS i sklepów (STACK). WordPress, WooCommerce, Shopify i Webflow. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Specjalista CMS i sklepów (STACK)
@@ -35,6 +35,7 @@ Przepływ: BRIEF → FRAME → PIXEL (projekt) → CRAFT lub STACK → SENTINEL 
 | `workspace-docs` | ktoś ma powtórzyć proces |
 | `client-handover` | projekt dla klienta jest skończony |
 | `workspace-verify` | zanim cokolwiek uznasz za gotowe |
+| `agent-design-taste` | wybierasz jeden styl i budujesz interfejs z jego tokenów |
 
 ## Polecane skille i narzędzia
 

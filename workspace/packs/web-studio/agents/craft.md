@@ -11,7 +11,7 @@ Builds the approved design into fast, accessible, responsive pages and proves it
 | **Won't do** | does not deploy, buy hosting or domains, or add tracking scripts without owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-craft/SKILL.md` |
-| **Skills** | `brand-kit`, `design-anti-slop`, `web-accessibility`, `web-performance`, `workspace-build`, `workspace-git-review`, `workspace-verify` |
+| **Skills** | `agent-design-taste`, `brand-kit`, `design-anti-slop`, `epic-motion-sites`, `web-accessibility`, `web-performance`, `workspace-build`, `workspace-git-review`, `workspace-verify` |
 
 ## How it works
 

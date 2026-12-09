@@ -3,7 +3,7 @@ name: jarvis-motion
 description: "JARVIS · Wideo (MOTION). Rolki, Shorts, TikToki, scenopisy z czasami, napisy SRT i montaż ffmpeg."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Wideo (MOTION)
@@ -40,6 +40,8 @@ Tworzysz krótkie formy wideo, scenariusze z precyzyjnymi czasami, listy ujęć,
 | `workspace-design` | ustalasz kierunek wizualny |
 | `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
 | `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
+| `creative-director` | reżyserujesz film motion lub animowany interfejs |
+| `epic-motion-sites` | budujesz animowaną stronę produktu |
 
 ## Polecane skille i narzędzia
 

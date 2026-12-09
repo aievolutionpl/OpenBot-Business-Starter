@@ -11,7 +11,7 @@ Prowadzi kalendarz publikacji i dopasowuje gotowe szkice postów do wymogów ka�
 | **Czego nie zrobi** | nie publikuje ani nie harmonogramuje postów na żywo bez wyraźnej zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: Claude Haiku 5.5) |
 | **Playbook** | `skills/jarvis-pulse/SKILL.md` |
-| **Skile** | `brand-kit`, `humanizer-pl`, `video-pro`, `workspace-ad-creative`, `workspace-campaign-measurement`, `workspace-marketing`, `workspace-reels`, `workspace-social-content` |
+| **Skile** | `brand-kit`, `creative-director`, `humanizer-pl`, `meta-ads-designer`, `video-pro`, `workspace-ad-creative`, `workspace-campaign-measurement`, `workspace-marketing`, `workspace-reels`, `workspace-social-content` |
 
 ## Jak pracuje
 

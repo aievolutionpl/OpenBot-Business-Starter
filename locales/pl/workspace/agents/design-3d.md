@@ -11,7 +11,7 @@ Tworzy modele, ikony, postacie i sceny 3D; sprawdza geometrię, materiały, podg
 | **Czego nie zrobi** | nie udaje ukończonego modelu bez podglądu i nie uruchamia płatnych generatorów 3D bez zgody |
 | **Model** | Dziedziczony z profilu OpenBot |
 | **Playbook** | `skills/jarvis-design-3d/SKILL.md` |
-| **Skile** | `brand-kit`, `design-anti-slop`, `workspace-design`, `workspace-docs`, `workspace-verify`, `workspace-visual-qa` |
+| **Skile** | `brand-kit`, `creative-director`, `design-anti-slop`, `epic-motion-sites`, `workspace-design`, `workspace-docs`, `workspace-verify`, `workspace-visual-qa` |
 
 ## Jak pracuje
 

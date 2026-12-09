@@ -3,7 +3,7 @@ name: jarvis-frame
 description: "JARVIS · Architekt UX (FRAME). Mapa strony, makiety i teksty podstron. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Architekt UX (FRAME)
@@ -35,6 +35,7 @@ Przepływ: BRIEF → FRAME → PIXEL (projekt) → CRAFT lub STACK → SENTINEL 
 | `competitor-analysis` | porównujesz konkurencję przed decyzją |
 | `design-anti-slop` | strona, ekran lub grafika są gotowe do oceny |
 | `web-accessibility` | strona lub formularz muszą być dostępne (WCAG) |
+| `agent-design-taste` | wybierasz jeden styl i budujesz interfejs z jego tokenów |
 
 ## Polecane skille i narzędzia
 

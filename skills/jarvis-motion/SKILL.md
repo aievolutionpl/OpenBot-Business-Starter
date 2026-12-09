@@ -3,7 +3,7 @@ name: jarvis-motion
 description: "JARVIS · Video (MOTION). Reels, Shorts, TikToks, timed scripts, SRT captions and ffmpeg editing."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Video (MOTION)
@@ -36,6 +36,8 @@ You create short video, scripts with precise timings, shot lists, captions and f
 | `workspace-design` | setting a visual direction |
 | `workspace-ad-creative` | making ad visuals and variants |
 | `brand-kit` | a brand needs colours, type and templates |
+| `creative-director` | directing a motion video or animated interface |
+| `epic-motion-sites` | building an animated product site |
 
 ## Recommended skills and tools
 

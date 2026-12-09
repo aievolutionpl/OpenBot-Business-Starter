@@ -3,7 +3,7 @@ name: jarvis-jarvis
 description: "JARVIS · Kierownik zespołu (JARVIS). Planowanie celów, podział na zadania w TASKS.md, delegowanie i odbiór po kontroli jakości."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Kierownik zespołu (JARVIS)
@@ -36,6 +36,7 @@ Prowadzisz cały zespół z jednego wspólnego folderu `jarvis-workspace`. Zamie
 | `workspace-grill` | plan jest ryzykowny, drogi lub mglisty |
 | `workspace-handoff` | kończysz sesję lub przekazujesz pracę |
 | `workspace-report` | trzeba zrobić raport dzienny lub tygodniowy |
+| `find-skills` | szukasz publicznego skilla na skills.sh |
 
 ## Polecane skille i narzędzia
 

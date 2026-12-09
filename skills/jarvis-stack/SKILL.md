@@ -3,7 +3,7 @@ name: jarvis-stack
 description: "JARVIS · CMS & Shop Builder (STACK). WordPress, WooCommerce, Shopify and Webflow. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # CMS & Shop Builder (STACK)
@@ -35,6 +35,7 @@ Pipeline: BRIEF → FRAME → PIXEL (design) → CRAFT or STACK → SENTINEL (QA
 | `workspace-docs` | someone must repeat a process |
 | `client-handover` | a client project is finished |
 | `workspace-verify` | before anything is called done |
+| `agent-design-taste` | choosing one design style and building UI from its tokens |
 
 ## Recommended skills and tools
 

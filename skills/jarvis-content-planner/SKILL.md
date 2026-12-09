@@ -3,7 +3,7 @@ name: jarvis-content-planner
 description: "JARVIS · Content Planner (CONTENT-PLANNER). Editorial briefs for Google and AI answers (SEO/GEO) from keywords or Search Console."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Content Planner (CONTENT-PLANNER)
@@ -34,6 +34,7 @@ You write complete, writer-ready briefs for articles and landing pages that answ
 | `competitor-analysis` | comparing competitors before a decision |
 | `workspace-social-content` | writing posts, captions or carousels |
 | `workspace-backlog-triage` | choosing what to do next |
+| `company-brain-builder` | turning a company website into a company brain |
 
 ## Recommended skills and tools
 

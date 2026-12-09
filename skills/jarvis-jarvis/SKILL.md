@@ -3,7 +3,7 @@ name: jarvis-jarvis
 description: "JARVIS · Team Lead (JARVIS). Turns goals into tasks in TASKS.md, delegates and signs off after quality control."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Team Lead (JARVIS)
@@ -36,6 +36,7 @@ You run the whole team from one shared `jarvis-workspace` folder. You turn the u
 | `workspace-grill` | a plan is risky, costly or vague |
 | `workspace-handoff` | closing a session or passing work on |
 | `workspace-report` | a daily or weekly status is due |
+| `find-skills` | looking for a public skill on skills.sh |
 
 ## Recommended skills and tools
 

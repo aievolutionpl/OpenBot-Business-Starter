@@ -1,16 +1,16 @@
-<p align="center"><img src="assets/readme/hero.pl.png" alt="OpenBot Business Starter: jeden link, cała firma AI. 16 agentów + 5 opcjonalnych, 74 skille, bramka jakości." width="100%"></p>
+<p align="center"><img src="assets/readme/hero.pl.png" alt="OpenBot Business Starter: jeden link, cała firma AI. 16 agentów + 5 opcjonalnych, 81 skilli, bramka jakości." width="100%"></p>
 
 <p align="center"><a href="README.md"><img alt="English description: read in English" src="assets/readme/buttons/read-english.svg" height="40"></a></p>
 
 <h1 align="center">OpenBot Business Starter</h1>
 
-<p align="center"><b>Pierwszy plugin do <a href="https://openbot.run">OpenBot</a>. Wklejasz jeden link i masz całą firmę gotową do pracy.</b><br>16 agentów z portretami, opcjonalny pakiet 5 agentów Web Studio, 74 skille, 3 automatyczne skanery jakości, wspólna pamięć, 9 narzędzi CLI, lokalny dashboard i tło Black Dots. Domyślnie po angielsku, polski wbudowany.</p>
+<p align="center"><b>Pierwszy plugin do <a href="https://openbot.run">OpenBot</a>. Wklejasz jeden link i masz całą firmę gotową do pracy.</b><br>16 agentów z portretami, opcjonalny pakiet 5 agentów Web Studio, 81 skilli, 3 automatyczne skanery jakości, wspólna pamięć, 9 narzędzi CLI, lokalny dashboard i tło Black Dots. Domyślnie po angielsku, polski wbudowany.</p>
 
 <p align="center">
   <a href="https://openbot.run"><img alt="Dla OpenBot" src="assets/readme/badges/openbot.pl.svg"></a>
-  <a href="CHANGELOG.md"><img alt="Wersja 1.3.0" src="assets/readme/badges/version.pl.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Wersja 1.4.0" src="assets/readme/badges/version.pl.svg"></a>
   <img alt="16 agentów + 5 opcjonalnych" src="assets/readme/badges/agents.pl.svg">
-  <img alt="74 skille" src="assets/readme/badges/skills.pl.svg">
+  <img alt="81 skilli" src="assets/readme/badges/skills.pl.svg">
   <img alt="Języki EN i PL" src="assets/readme/badges/languages.pl.svg">
   <a href="LICENSE"><img alt="Licencja MIT" src="assets/readme/badges/license.pl.svg"></a>
 </p>
@@ -43,7 +43,7 @@ Wklej to do czatu lokalnego agenta OpenBot (potrzebuje dostępu do terminala i n
 ```text
 Zainstaluj plugin OpenBot Business Starter z https://github.com/aievolutionpl/OpenBot-Business-Starter.
 Przeczytaj SKILL.md, INSTALL.pl.md i manifest.json z pobranego commita. Użyj wersji polskiej (--lang pl).
-Przygotuj wspólny folder jarvis-workspace, zainstaluj 74 skille, utwórz 16 agentów z portretami,
+Przygotuj wspólny folder jarvis-workspace, zainstaluj 81 skilli, utwórz 16 agentów z portretami,
 kanał Sztab, sekcję JARVIS Workspace i tło Black Dots, a potem uruchom test gotowości.
 Zachowaj moje istniejące pliki i profile. Żadnych harmonogramów ani płatnych akcji bez mojej zgody.
 ```
@@ -53,7 +53,7 @@ Zachowaj moje istniejące pliki i profile. Żadnych harmonogramów ani płatnych
 ### Co dzieje się po wklejeniu
 
 1. **Bezpieczny podgląd.** Agent klonuje repo do swojego workspace'u i uruchamia `install_files.py --shared "<Shared>" --lang pl` na sucho. Nic jeszcze nie jest zapisywane.
-2. **Wspólny folder.** Z `--apply` (i `--claude`, jeśli używasz też Claude Code) tworzy `jarvis-workspace`: strukturę folderów, pamięć, 9 narzędzi CLI, dashboard i wszystkie **74 skille** (21 playbooków ról + 50 skilli procesowych + 3 skanery QA).
+2. **Wspólny folder.** Z `--apply` (i `--claude`, jeśli używasz też Claude Code) tworzy `jarvis-workspace`: strukturę folderów, pamięć, 9 narzędzi CLI, dashboard i wszystkie **81 skilli** (21 playbooków ról + 57 skilli procesowych + 3 skanery QA).
 3. **16 agentów OpenBot.** Tworzy brakujące profile (istniejące rozpoznaje po `marker`), wgrywa portrety, podpina skille, zakłada kanał **Sztab** (12 ról głównych) i sekcję **JARVIS Workspace** oraz ustawia tło **Black Dots**.
 4. **Test gotowości.** **Kierownik zespołu** zleca **Marketingowi** bezpieczne zadanie próbne (szkic posta dla fikcyjnej kawiarni Kłos). **Kontrola jakości** sprawdza je skanerem tekstu i zamyka paragonem. Dostajesz raport z dowodami.
 
@@ -118,6 +118,21 @@ Dla firmy, która buduje strony i sklepy internetowe. Domyślnie wyłączony; zo
 
 Przepływ: `BRIEF → FRAME → PIXEL → CRAFT lub STACK → SENTINEL → LAUNCH → BRIEF`. Możesz też dodać własne role z [OPTIONAL_AGENT.md](locales/pl/workspace/OPTIONAL_AGENT.md), np. `LEDGER` (finanse), `CARE` (obsługa klienta), `COACH` (kursy) albo `METRIC` (KPI).
 
+### Skille studyjne od AI Evolution (6)
+
+Sześć pełnych skilli z naszych repozytoriów trafia do `.agents/skills/` razem z materiałami i skryptami. Każda rola ma je na swojej karcie i w tabeli „Który skill kiedy”.
+
+| Skill | Co daje | Kto używa |
+| --- | --- | --- |
+| [`meta-ads-designer`](workspace-skills/meta-ads-designer/SKILL.md) | Reżyseria, prompty i kontrola grafik reklamowych | Sprzedaż, Marketing, Grafik, Social media, Image Gemini, Image GPT |
+| [`agent-design-taste`](workspace-skills/agent-design-taste/SKILL.md) | 17 stylów projektowych z tokenami, renderem i oceną | Grafik, Programista, Kontrola jakości, Web Studio |
+| [`company-brain-builder`](workspace-skills/company-brain-builder/SKILL.md) | Silnik, który zamienia stronę firmy w bazę wiedzy o firmie | Wiedza firmy, Research i SEO, Marketing, Sprzedaż, Planer treści, Opiekun klienta |
+| [`epic-motion-sites`](workspace-skills/epic-motion-sites/SKILL.md) | Animowane strony produktów w stylu nagradzanych serwisów, w jednym pliku HTML | Programista, Wideo, Projektant 3D, Frontend developer |
+| [`cyber-defense`](workspace-skills/cyber-defense/SKILL.md) | Defensywne przeglądy bezpieczeństwa z lokalnym CLI do dowodów | Kontrola jakości, Automatyzacje, Programista, Start i wydajność |
+| [`creative-director`](workspace-skills/creative-director/SKILL.md) | Reżyseria i przegląd filmów motion oraz animowanych interfejsów | Wideo, Social media, Projektant 3D |
+
+**Kierownik zespołu** ma też [`find-skills`](workspace-skills/find-skills/SKILL.md) z [vercel-labs/skills](https://github.com/vercel-labs/skills). Gdy żaden dołączony skill nie pasuje, szuka na [skills.sh](https://skills.sh/) i proponuje sprawdzoną listę. Nic nie instaluje się bez Twojej zgody.
+
 ---
 
 ## Architektura
@@ -133,7 +148,7 @@ jarvis-workspace/
 ├── ACTIVE_CONTEXT.md, TASKS.md       # Bieżący stan i tablica zadań z bramką QA
 ├── agents/                           # 16 kart ról (jarvis.md ... image-gpt.md)
 ├── skills/                           # 21 playbooków ról (16 + 5 Web Studio)
-├── .agents/skills/                   # 53 skille (50 procesowych + 3 skanery QA)
+├── .agents/skills/                   # 60 skilli (57 procesowych + 3 skanery QA)
 ├── memory/                           # FACTS.md (indeks), DECISIONS.md, SOP.md, ACTIVITY.json
 ├── templates/                        # Szablony briefu, zadania, przekazania, decyzji i raportu
 ├── projects/, output/, evidence/     # Briefy, wyniki i dowody pod jednym ID zadania
@@ -237,7 +252,7 @@ Po instalacji wypróbuj bezpieczne zadanie, bez kosztów i bez wysyłania czegok
 
 ## Status
 
-- **Testowane automatycznie** (`python -m unittest discover -s tests -v`, w CI na Windows i Linux z Pythonem 3.10 i 3.12): spójność manifestu, format wszystkich 74 skilli, 21 różnych portretów, opcjonalny pakiet Web Studio, skrypty kontroli stron, pliki tła, instalacja angielska i polska, zgodność polskiej nakładki z angielską bazą, powtarzalna i równoległa instalacja, brak sekretów i zaszytych ścieżek użytkownika, narzędzia CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`), skanery `humanizer-pl` i `design-anti-slop` oraz dashboard czytający 16 profili.
+- **Testowane automatycznie** (`python -m unittest discover -s tests -v`, w CI na Windows i Linux z Pythonem 3.10 i 3.12): spójność manifestu, format wszystkich 81 skilli, 21 różnych portretów, opcjonalny pakiet Web Studio, skrypty kontroli stron, pliki tła, instalacja angielska i polska, zgodność polskiej nakładki z angielską bazą, powtarzalna i równoległa instalacja, brak sekretów i zaszytych ścieżek użytkownika, narzędzia CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`), skanery `humanizer-pl` i `design-anti-slop` oraz dashboard czytający 16 profili.
 - **Jeszcze niezweryfikowane:** pełne przejście jednego promptu, które tworzy 16 natywnych agentów i kanał na czystej instancji OpenBot, oraz natywny „import pluginu” w OpenBot. Jeśli instalacja gdzieś stanie, otwórz issue.
 
 ---

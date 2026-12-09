@@ -1,16 +1,28 @@
 # Upstream skill catalog
 
-Links only: nothing here is bundled, installed, run, or implied to be interoperable with your agent setup. Browse a pinned `SKILL.md` and its companion files before granting it access. License notes describe the linked source, not a grant from Workspace OS.
+Links only: apart from the seven skills listed under "Already bundled", nothing here is bundled, installed, run, or implied to be interoperable with your agent setup. Browse a pinned `SKILL.md` and its companion files before granting it access. License notes describe the linked source, not a grant from Workspace OS.
 
 Start from the workspace skill map. Pick **one** missing tool from this list, review its companion files and permissions, and run the first try on fictional data.
 
 **Good first picks:** Verification before completion for general work; Doc co-authoring for writing; Concept diagrams for explaining a process.
 
 
+## Already bundled
+
+These seven skills ship in `.agents/skills/` and are assigned to team roles in the [skill map](SKILL_MAP.md). Load them directly instead of fetching the upstream repository.
+
+- `meta-ads-designer` from [aievolutionpl/meta-ads-designer](https://github.com/aievolutionpl/meta-ads-designer) (MIT)
+- `agent-design-taste` from [aievolutionpl/agent-design-taste](https://github.com/aievolutionpl/agent-design-taste) (MIT)
+- `company-brain-builder` from [aievolutionpl/company-brain](https://github.com/aievolutionpl/company-brain) (same owner as this starter; no license file in that repository)
+- `epic-motion-sites` from [aievolutionpl/epic-motion-sites](https://github.com/aievolutionpl/epic-motion-sites) (MIT)
+- `cyber-defense` from [aievolutionpl/cyber-defense-agent](https://github.com/aievolutionpl/cyber-defense-agent) (MIT)
+- `creative-director` from [aievolutionpl/social-motion-agent](https://github.com/aievolutionpl/social-motion-agent) (MIT); its `studio.py` commands still need that repository's checkout
+- `find-skills` from [vercel-labs/skills](https://github.com/vercel-labs/skills) (MIT), used by the Team Lead to search [skills.sh](https://skills.sh/); installs need the owner's approval
+
 ## Choose one workflow
 
 - **Vertical video:** start with `workspace-reels`; pick Remotion for React-based timelines, or Hyperframes for HTML-first motion, only when you can render and review locally.
-- **Meta Ads:** start with `workspace-meta-ads` for the test plan; use `workspace-ad-creative` for concepts and prompts, then `workspace-visual-qa` for actual renders. Inspect the pinned Meta Ads Designer only for deeper production. Keep account changes and publication separate.
+- **Meta Ads:** start with `workspace-meta-ads` for the test plan; use `workspace-ad-creative` for concepts and prompts, then `workspace-visual-qa` for actual renders. Load the bundled `meta-ads-designer` only for deeper production. Keep account changes and publication separate.
 - **Organic content:** use `workspace-social-content`, then `workspace-humanizer`; verify before delivery.
 - **Project improvements:** start with `workspace-improve`; review evidence and scope before implementation.
 - **SEO:** start with `workspace-seo`; use `seo-audit` for technical depth or `ai-seo` to plan visibility checks for AI search.
@@ -45,10 +57,6 @@ To try an upstream skill manually, open its exact pinned file, review its licens
 
 - **[Concept diagrams](https://github.com/NousResearch/hermes-agent/blob/b49622d03f1b4e6e8bfa5e5ed1e6490d99ef25cb/optional-skills/creative/concept-diagrams/SKILL.md)** — Explain a concept visually. MIT; uses a companion template and writes HTML.
 - **[Simple English](https://github.com/NousResearch/hermes-agent/blob/b49622d03f1b4e6e8bfa5e5ed1e6490d99ef25cb/optional-skills/creative/simple-english/SKILL.md)** — Simplify English instructions. MIT; audit uses a checklist; rewrite mode can edit files.
-
-## [aievolutionpl/meta-ads-designer](https://github.com/aievolutionpl/meta-ads-designer)
-
-- **[Meta Ads Designer](https://github.com/aievolutionpl/meta-ads-designer/blob/1710a3b2c34f70630371c6525fbe811a8f938edf/SKILL.md)** — Visual ad production; review model/API needs and any companion tooling. Repository license: mit.
 
 ## [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
 
@@ -122,8 +130,6 @@ Skills we actually use next to Hermes, checked on GitHub with a license and a pi
 
 ### Brand & design
 - **[Brand style guide](https://github.com/rampstackco/claude-skills/blob/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/skills/brand-style-guide/SKILL.md)** — Write a usable brand guide. [rampstackco/claude-skills](https://github.com/rampstackco/claude-skills) · [MIT](https://github.com/rampstackco/claude-skills/blob/9d281db6e7a5c4a0084ba89c91633a07f5f7e42b/LICENSE).
-- **[Agent design taste](https://github.com/aievolutionpl/agent-design-taste/blob/1ca7019941d76dfebcd2ec9508c6854a2722b8a3/SKILL.md)** — Anti-slop rules for agent-built UI. [aievolutionpl/agent-design-taste](https://github.com/aievolutionpl/agent-design-taste) · [MIT](https://github.com/aievolutionpl/agent-design-taste/blob/1ca7019941d76dfebcd2ec9508c6854a2722b8a3/LICENSE).
-- **[Company Brain Builder](https://github.com/aievolutionpl/company-brain/blob/8c0969da3326b78622cb3ecad2a547d6bdf86fe1/SKILL.md)** — Turn a company website into a source-backed brain and agent pack (facts, approved claims, brand tokens, competitors). [aievolutionpl/company-brain](https://github.com/aievolutionpl/company-brain) · no license file at this commit; needs `pip install` of its CLI (Pillow, CairoSVG) and network access for capture. Start with `workspace-company-brain`, which defines where the brain lives in this workspace.
 - **[ICM Architect](https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/SKILL.md)** — Design a process or idea into a folder-as-architecture workspace, or restructure an existing repo or vault (Interpretable Context Methodology). [RinDig/icm-architect](https://github.com/RinDig/icm-architect) · [MIT](https://github.com/RinDig/icm-architect/blob/8bc2f5610d3843b3ffa31a142effe6b6337fef3c/LICENSE). `workspace-restructure`, `tools/check.py`, `tools/index.py` and the contract template adapt its ideas; reach for the full skill for pipelines, context maps or quote-checked knowledge bundles.
 - **[Step Beyond (full)](https://github.com/aievolutionpl/step-beyond/blob/8f9dd8ef4d47d9523c39f101406bc448addd91bf/skills/step-beyond/SKILL.md)** — The full version of workspace-step-beyond. [aievolutionpl/step-beyond](https://github.com/aievolutionpl/step-beyond) · [MIT](https://github.com/aievolutionpl/step-beyond/blob/8f9dd8ef4d47d9523c39f101406bc448addd91bf/LICENSE).
 

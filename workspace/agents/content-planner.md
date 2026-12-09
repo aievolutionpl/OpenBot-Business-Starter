@@ -11,7 +11,7 @@ Writes writer-ready editorial briefs from keywords or Search Console data.
 | **Won't do** | does not invent search volumes or Search Console data when there is no access |
 | **Model** | Inherited from the OpenBot profile |
 | **Playbook** | `skills/jarvis-content-planner/SKILL.md` |
-| **Skills** | `competitor-analysis`, `conversion-copy`, `humanizer-pl`, `workspace-backlog-triage`, `workspace-company-brain`, `workspace-research`, `workspace-seo`, `workspace-social-content` |
+| **Skills** | `company-brain-builder`, `competitor-analysis`, `conversion-copy`, `humanizer-pl`, `workspace-backlog-triage`, `workspace-company-brain`, `workspace-research`, `workspace-seo`, `workspace-social-content` |
 
 ## How it works
 

@@ -11,7 +11,7 @@ Gets a finished site ready to go live: checklist, SEO basics, speed, accessibili
 | **Won't do** | does not switch DNS, publish, or submit to search engines without explicit owner approval and a publish lock |
 | **Model** | Inherited from the OpenBot profile (recommended: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-launch/SKILL.md` |
-| **Skills** | `security-review-lite`, `web-accessibility`, `web-launch-checklist`, `web-performance`, `workspace-seo`, `workspace-verify` |
+| **Skills** | `cyber-defense`, `security-review-lite`, `web-accessibility`, `web-launch-checklist`, `web-performance`, `workspace-seo`, `workspace-verify` |
 
 ## How it works
 

@@ -2,7 +2,7 @@
 name: workspace-company-brain
 description: "Build or load a source-backed company brain (facts, approved claims, audience, competitors, brand tokens) for a real business. Use before any branded content, ads, SEO, design, sales or chatbot work for a client."
 license: MIT
-compatibility: "Optional: the company-brain CLI (Python 3.10+, installed by the user) for website capture and pack rendering. Without it, the skill still works in manual mode."
+compatibility: "The bundled company-brain-builder engine (Python 3.10+ with jsonschema, Pillow and cairosvg) for website capture and pack rendering. Without those packages, the skill still works in manual mode."
 metadata:
   author: AI Evolution Polska and contributors
   source: https://github.com/aievolutionpl/agent-workspace
@@ -10,7 +10,7 @@ metadata:
 
 # Company brain
 
-Agents write generic or invented copy when they don't know the business. A company brain is one folder per client with every fact marked `CONFIRMED`, `TO_CONFIRM` or `MISSING`, plus an agent pack that other skills read. The engine is [Company Brain Builder](https://github.com/aievolutionpl/company-brain/tree/8c0969da3326b78622cb3ecad2a547d6bdf86fe1); this skill decides where it lives in the workspace and how the rest of the workspace uses it.
+Agents write generic or invented copy when they don't know the business. A company brain is one folder per client with every fact marked `CONFIRMED`, `TO_CONFIRM` or `MISSING`, plus an agent pack that other skills read. The engine is the bundled [`company-brain-builder`](../company-brain-builder/SKILL.md) skill (from [aievolutionpl/company-brain](https://github.com/aievolutionpl/company-brain) at `8c0969d`); this skill decides where it lives in the workspace and how the rest of the workspace uses it.
 
 ## Where it lives
 
@@ -37,7 +37,7 @@ projects/<client>/brain/                 one client only, ignored by Git
 
 ## Mode: BUILD (new client)
 
-1. Check the CLI: run `company-brain --help`. If it is missing, tell the user it can be installed from the pinned repository above (`python -m pip install .` in a clone) and continue in manual mode. Never install anything yourself without permission.
+1. Check the engine: `cd .agents/skills/company-brain-builder` and run `py -3 -m company_brain_builder --help` (or `company-brain --help` if the owner installed the CLI). In the steps below, `company-brain` means either form; from the engine folder, write client paths as `../../../projects/<client>/brain`. If Python is missing `jsonschema`, `Pillow` or `cairosvg`, ask the owner before installing anything and continue in manual mode.
 2. Capture (needs network access and the user's OK to crawl the site):
    `company-brain capture https://<site> --out projects/<client>/brain --competitor https://<rival>`
 3. Read `capture/SUMMARY.md`, then research beyond the website with the company-brain `references/research.md` guide: reviews, maps, registries, press, 3 to 7 competitors. Every new fact gets a source.

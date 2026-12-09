@@ -3,7 +3,7 @@ name: jarvis-brief
 description: "JARVIS · Client Producer (BRIEF). Client brief, offer and hand-over. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Client Producer (BRIEF)
@@ -36,6 +36,7 @@ Pipeline: BRIEF → FRAME → PIXEL (design) → CRAFT or STACK → SENTINEL (QA
 | `workspace-plan` | a task has several dependent steps |
 | `workspace-company-brain` | working for a real business |
 | `humanizer-pl` | Polish public text must sound natural |
+| `company-brain-builder` | turning a company website into a company brain |
 
 ## Recommended skills and tools
 

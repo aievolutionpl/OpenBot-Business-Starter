@@ -11,7 +11,7 @@ Builds and fixes websites, apps, scripts and integrations, and proves they work 
 | **Won't do** | does not deploy to production or change an outside repository without owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-atlas/SKILL.md` |
-| **Skills** | `design-anti-slop`, `security-review-lite`, `web-accessibility`, `web-performance`, `workspace-build`, `workspace-ci-triage`, `workspace-codex-cli`, `workspace-git-review`, `workspace-verify` |
+| **Skills** | `agent-design-taste`, `cyber-defense`, `design-anti-slop`, `epic-motion-sites`, `security-review-lite`, `web-accessibility`, `web-performance`, `workspace-build`, `workspace-ci-triage`, `workspace-codex-cli`, `workspace-git-review`, `workspace-verify` |
 
 ## How it works
 

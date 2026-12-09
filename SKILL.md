@@ -1,9 +1,9 @@
 ---
 name: openbot-business-starter
-description: "Install the complete JARVIS company workspace in OpenBot from one GitHub link: shared folder structure, memory, 9 CLI tools, dashboard, 74 skills (3 QA scanners), 16 agent profiles with avatars plus an optional 5-agent Web Studio pack, the HQ team channel and the Black Dots backdrop. English by default, Polish with --lang pl."
+description: "Install the complete JARVIS company workspace in OpenBot from one GitHub link: shared folder structure, memory, 9 CLI tools, dashboard, 81 skills (3 QA scanners), 16 agent profiles with avatars plus an optional 5-agent Web Studio pack, the HQ team channel and the Black Dots backdrop. English by default, Polish with --lang pl."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # OpenBot Business Starter

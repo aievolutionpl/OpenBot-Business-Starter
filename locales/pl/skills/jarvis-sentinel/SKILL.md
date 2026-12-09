@@ -3,7 +3,7 @@ name: jarvis-sentinel
 description: "JARVIS · Kontrola jakości (SENTINEL). Niezależna weryfikacja faktów, jakości, bezpieczeństwa, skanerów i dowodów."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Kontrola jakości (SENTINEL)
@@ -41,6 +41,8 @@ Niezależnie weryfikujesz pracę innych agentów przed oddaniem jej właściciel
 | `web-performance` | strona ma się szybko ładować lub jest wolna |
 | `security-review-lite` | przed wydaniem lub przekazaniem klientowi |
 | `web-launch-checklist` | strona ma zaraz wystartować |
+| `cyber-defense` | potrzebny jest pełny przegląd bezpieczeństwa z dowodami |
+| `agent-design-taste` | wybierasz jeden styl i budujesz interfejs z jego tokenów |
 
 ## Polecane skille i narzędzia
 

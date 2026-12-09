@@ -70,6 +70,20 @@ Użyj lokalnego routera z [ROUTER.md](ROUTER.md) przed większym zadaniem, a nas
 | Szukanie leadów i pierwszy kontakt | `sales-outreach` | Lista leadów i wyłącznie szkice (z myślą o RODO) |
 | Poczta i kalendarz się piętrzą | `inbox-triage` | Uporządkowana skrzynka i szkice odpowiedzi, nic nie wysłane |
 
+## 7 dołączonych skilli specjalistycznych
+
+Pełne skille z repozytoriów AI Evolution i z vercel-labs/skills, dołączone razem z materiałami i skryptami. Każdy kończy się sekcją „In the OpenBot workspace”, która mówi, kto go używa i jak go uruchomić.
+
+| Sytuacja / wąskie gardło | Skill | Co dostajesz |
+| --- | --- | --- |
+| Grafiki reklamowe wymagają pełnej reżyserii | `meta-ads-designer` | Koncepcje oparte na researchu, gotowe prompty, kontrole `prompt_lint.py` i `qa.py` |
+| Interfejs nie może wyglądać szablonowo | `agent-design-taste` | Jeden wybrany styl, tokeny, wyrenderowana strona i ocena |
+| Nowy klient ma tylko stronę WWW | `company-brain-builder` | `projects/<klient>/brain/` z faktami, zatwierdzonymi tezami i księgą marki |
+| Animowana strona produktu | `epic-motion-sites` | Jednoplikowa strona z ruchem i raport `verify.py` |
+| Przegląd bezpieczeństwa własnego kodu, agentów lub strony | `cyber-defense` | Dowody w ustalonym zakresie, ustalenia z priorytetami i raport HTML |
+| Reżyseria filmu motion lub animowanego interfejsu | `creative-director` | Wybrany styl, plan ujęć i przeglądy jakości |
+| Żaden dołączony skill nie pasuje | `find-skills` | Sprawdzona lista ze skills.sh; nic nie jest instalowane bez zgody |
+
 ## 21 playbooków ról zespołu (`skills/jarvis-*/`)
 
 Każdy z 16 profili ma własny playbook roli przypisany w OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Pięć kolejnych (`jarvis-brief`, `jarvis-frame`, `jarvis-craft`, `jarvis-stack`, `jarvis-launch`) należy do opcjonalnego [pakietu Web Studio](packs/web-studio/README.md). Każdy playbook ma tabelę **Który skill kiedy**. Zewnętrzne katalogi skilli opisuje [SKILL_CATALOG.md](SKILL_CATALOG.md), a połączenie nowych klientów opisuje [BOOTSTRAP.md](BOOTSTRAP.md).

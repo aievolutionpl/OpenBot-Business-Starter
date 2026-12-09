@@ -3,7 +3,7 @@ name: jarvis-design-3d
 description: "JARVIS · Projektant 3D (DESIGN-3D). Modele, ikony, postacie, sceny 3D i eksport plików (BLEND, GLB, STL, rendery)."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Projektant 3D (DESIGN-3D)
@@ -32,6 +32,8 @@ Tworzysz modele, ikony izometryczne, postacie, produkty i sceny 3D — od koncep
 | `workspace-verify` | zanim cokolwiek uznasz za gotowe |
 | `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
 | `workspace-docs` | ktoś ma powtórzyć proces |
+| `epic-motion-sites` | budujesz animowaną stronę produktu |
+| `creative-director` | reżyserujesz film motion lub animowany interfejs |
 
 ## Polecane skille i narzędzia
 

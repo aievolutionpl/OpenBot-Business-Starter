@@ -3,7 +3,7 @@ name: jarvis-launch
 description: "JARVIS · Start i wydajność (LAUNCH). Lista startowa, SEO i szybkość. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Start i wydajność (LAUNCH)
@@ -35,6 +35,7 @@ Przepływ: BRIEF → FRAME → PIXEL (projekt) → CRAFT lub STACK → SENTINEL 
 | `workspace-seo` | liczy się widoczność w wyszukiwarce |
 | `security-review-lite` | przed wydaniem lub przekazaniem klientowi |
 | `workspace-verify` | zanim cokolwiek uznasz za gotowe |
+| `cyber-defense` | potrzebny jest pełny przegląd bezpieczeństwa z dowodami |
 
 ## Polecane skille i narzędzia
 

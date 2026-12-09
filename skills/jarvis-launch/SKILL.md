@@ -3,7 +3,7 @@ name: jarvis-launch
 description: "JARVIS · Launch & Performance (LAUNCH). Go-live checklist, SEO and speed. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Launch & Performance (LAUNCH)
@@ -35,6 +35,7 @@ Pipeline: BRIEF → FRAME → PIXEL (design) → CRAFT or STACK → SENTINEL (QA
 | `workspace-seo` | search visibility or rankings matter |
 | `security-review-lite` | before a release or a client hand-over |
 | `workspace-verify` | before anything is called done |
+| `cyber-defense` | a full defensive security review with evidence |
 
 ## Recommended skills and tools
 

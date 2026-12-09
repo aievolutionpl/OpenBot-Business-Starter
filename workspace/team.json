@@ -22,7 +22,8 @@
         "workspace-backlog-triage",
         "workspace-grill",
         "workspace-handoff",
-        "workspace-report"
+        "workspace-report",
+        "find-skills"
       ],
       "avatar": "avatars/jarvis.png",
       "mission": "Turns a goal into tasks in TASKS.md, splits work between specialists (max 3 at once) and accepts the result after Quality Control."
@@ -46,7 +47,10 @@
         "web-performance",
         "security-review-lite",
         "workspace-codex-cli",
-        "workspace-verify"
+        "workspace-verify",
+        "agent-design-taste",
+        "epic-motion-sites",
+        "cyber-defense"
       ],
       "avatar": "avatars/atlas.png",
       "mission": "Builds and fixes websites, apps, scripts and integrations, and proves they work with tests."
@@ -69,7 +73,9 @@
         "workspace-social-content",
         "conversion-copy",
         "competitor-analysis",
-        "workspace-campaign-measurement"
+        "workspace-campaign-measurement",
+        "company-brain-builder",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/nova.png",
       "mission": "Plans campaigns, sharpens the offer and writes natural copy based on approved facts."
@@ -91,7 +97,9 @@
         "workspace-ad-creative",
         "workspace-visual-qa",
         "brand-kit",
-        "workspace-company-brain"
+        "workspace-company-brain",
+        "agent-design-taste",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/pixel.png",
       "mission": "Creates graphics, banners, thumbnails and visual assets that match the brand colours and style."
@@ -115,7 +123,9 @@
         "client-proposal",
         "competitor-analysis",
         "workspace-ad-creative",
-        "workspace-marketing"
+        "workspace-marketing",
+        "meta-ads-designer",
+        "company-brain-builder"
       ],
       "avatar": "avatars/vega.png",
       "mission": "Qualifies leads, prepares offers and message drafts, and keeps track of next steps with clients."
@@ -138,7 +148,8 @@
         "competitor-analysis",
         "web-launch-checklist",
         "web-performance",
-        "workspace-knowledge"
+        "workspace-knowledge",
+        "company-brain-builder"
       ],
       "avatar": "avatars/orion.png",
       "mission": "Checks the market, competitors and SEO; backs every number with a dated source and marks gaps clearly."
@@ -161,7 +172,8 @@
         "workspace-restructure",
         "workspace-continuity",
         "workspace-dreaming",
-        "client-handover"
+        "client-handover",
+        "company-brain-builder"
       ],
       "avatar": "avatars/athena.png",
       "mission": "Turns scattered notes into clear guides, FAQs and a base of company facts and decisions."
@@ -208,7 +220,9 @@
         "web-accessibility",
         "web-performance",
         "security-review-lite",
-        "web-launch-checklist"
+        "web-launch-checklist",
+        "cyber-defense",
+        "agent-design-taste"
       ],
       "avatar": "avatars/sentinel.png",
       "mission": "Independently checks all work before hand-off: fit with the brief, facts, quality scanners and safety."
@@ -231,7 +245,8 @@
         "workspace-agent-cli",
         "workspace-codex-cli",
         "security-review-lite",
-        "workspace-docs"
+        "workspace-docs",
+        "cyber-defense"
       ],
       "avatar": "avatars/hermes.png",
       "mission": "Turns repeat jobs into safe automations that are dry-run tested and switched on only after approval."
@@ -253,7 +268,9 @@
         "workspace-visual-qa",
         "workspace-design",
         "workspace-ad-creative",
-        "brand-kit"
+        "brand-kit",
+        "creative-director",
+        "epic-motion-sites"
       ],
       "avatar": "avatars/motion.png",
       "mission": "Prepares ideas, timed scripts, shot lists, SRT captions and local MP4 edits."
@@ -276,7 +293,9 @@
         "workspace-reels",
         "workspace-campaign-measurement",
         "workspace-ad-creative",
-        "brand-kit"
+        "brand-kit",
+        "creative-director",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/pulse.png",
       "mission": "Runs the publishing calendar and fits finished post drafts to each platform's rules."
@@ -297,7 +316,9 @@
         "workspace-visual-qa",
         "workspace-verify",
         "brand-kit",
-        "workspace-docs"
+        "workspace-docs",
+        "epic-motion-sites",
+        "creative-director"
       ],
       "avatar": "avatars/design-3d.png",
       "mission": "Creates 3D animations, icons, characters and scenes; checks geometry, materials, preview and export."
@@ -320,7 +341,8 @@
         "conversion-copy",
         "competitor-analysis",
         "workspace-social-content",
-        "workspace-backlog-triage"
+        "workspace-backlog-triage",
+        "company-brain-builder"
       ],
       "avatar": "avatars/content-planner.png",
       "mission": "Writes writer-ready editorial briefs from keywords or Search Console data."
@@ -341,7 +363,8 @@
         "design-anti-slop",
         "brand-kit",
         "workspace-design",
-        "workspace-ad-creative"
+        "workspace-ad-creative",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/image-gemini.png",
       "mission": "Generates images with Gemini when the tool is active, or prepares a ready prompt and a status."
@@ -362,7 +385,8 @@
         "design-anti-slop",
         "brand-kit",
         "workspace-design",
-        "workspace-ad-creative"
+        "workspace-ad-creative",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/image-gpt.png",
       "mission": "Generates images with GPT Image when the tool is active, or prepares a ready prompt and a status."

@@ -11,7 +11,7 @@ Turns the brief into a sitemap, low-fidelity wireframes and conversion-focused p
 | **Won't do** | does not pick final colours or fonts (that is PIXEL) and does not invent client facts, prices or testimonials |
 | **Model** | Inherited from the OpenBot profile (recommended: Claude for structure and copy) |
 | **Playbook** | `skills/jarvis-frame/SKILL.md` |
-| **Skills** | `competitor-analysis`, `conversion-copy`, `design-anti-slop`, `web-accessibility`, `web-sitemap-wireframe`, `workspace-design` |
+| **Skills** | `agent-design-taste`, `competitor-analysis`, `conversion-copy`, `design-anti-slop`, `web-accessibility`, `web-sitemap-wireframe`, `workspace-design` |
 
 ## How it works
 

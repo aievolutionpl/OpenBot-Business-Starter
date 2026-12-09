@@ -3,7 +3,7 @@ name: jarvis-image-gemini
 description: "JARVIS · Image Gemini (IMAGE-GEMINI). Narzędzie obrazowe tworzące grafiki przez dostawcę Gemini lub przygotowujące gotowy prompt."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Image Gemini (IMAGE-GEMINI)
@@ -33,6 +33,7 @@ Specjalistyczny profil narzędziowy zespołu odpowiedzialny za generowanie i edy
 | `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
 | `workspace-design` | ustalasz kierunek wizualny |
 | `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
+| `meta-ads-designer` | potrzebujesz pełnej reżyserii i promptów do grafik reklamowych |
 
 ## Polecane skille i narzędzia
 

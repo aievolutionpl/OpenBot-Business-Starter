@@ -3,7 +3,7 @@ name: jarvis-pulse
 description: "JARVIS · Social media (PULSE). Kalendarz publikacji i dopasowanie treści pod YouTube, IG, FB, LinkedIn i Discord."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Social media (PULSE)
@@ -36,6 +36,8 @@ Prowadzisz kalendarz publikacji zespołu i dopasowujesz gotowe teksty, grafiki o
 | `workspace-campaign-measurement` | oceniasz wyniki kampanii |
 | `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
 | `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
+| `creative-director` | reżyserujesz film motion lub animowany interfejs |
+| `meta-ads-designer` | potrzebujesz pełnej reżyserii i promptów do grafik reklamowych |
 
 ## Polecane skille i narzędzia
 

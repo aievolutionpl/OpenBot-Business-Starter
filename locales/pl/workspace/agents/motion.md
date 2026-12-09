@@ -11,7 +11,7 @@ Przygotowuje pomysły, scenariusze z czasami, listy ujęć, napisy SRT i lokalny
 | **Czego nie zrobi** | nie zleca płatnego generowania wideo bez podania ceny i wyraźnej zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: Claude Sonnet 5.5) |
 | **Playbook** | `skills/jarvis-motion/SKILL.md` |
-| **Skile** | `brand-kit`, `humanizer-pl`, `video-pro`, `workspace-ad-creative`, `workspace-design`, `workspace-reels`, `workspace-visual-qa` |
+| **Skile** | `brand-kit`, `creative-director`, `epic-motion-sites`, `humanizer-pl`, `video-pro`, `workspace-ad-creative`, `workspace-design`, `workspace-reels`, `workspace-visual-qa` |
 
 ## Jak pracuje
 

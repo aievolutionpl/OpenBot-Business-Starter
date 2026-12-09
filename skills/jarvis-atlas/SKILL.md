@@ -3,7 +3,7 @@ name: jarvis-atlas
 description: "JARVIS · Developer (ATLAS). Websites, apps, scripts, integrations, tests and bug fixes."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Developer (ATLAS)
@@ -36,6 +36,9 @@ You build and fix websites, apps, scripts and integrations. You confirm every ch
 | `security-review-lite` | before a release or a client hand-over |
 | `workspace-codex-cli` | a change needs an outside code review |
 | `workspace-verify` | before anything is called done |
+| `agent-design-taste` | choosing one design style and building UI from its tokens |
+| `epic-motion-sites` | building an animated product site |
+| `cyber-defense` | a full defensive security review with evidence |
 
 ## Recommended skills and tools
 

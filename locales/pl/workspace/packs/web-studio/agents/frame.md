@@ -11,7 +11,7 @@ Zamienia brief w mapę strony, makiety niskiej wierności i teksty nastawione na
 | **Czego nie zrobi** | nie wybiera ostatecznych kolorów ani fontów (to PIXEL) i nie wymyśla faktów, cen ani opinii klienta |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: Claude do struktury i tekstów) |
 | **Playbook** | `skills/jarvis-frame/SKILL.md` |
-| **Skile** | `competitor-analysis`, `conversion-copy`, `design-anti-slop`, `web-accessibility`, `web-sitemap-wireframe`, `workspace-design` |
+| **Skile** | `agent-design-taste`, `competitor-analysis`, `conversion-copy`, `design-anti-slop`, `web-accessibility`, `web-sitemap-wireframe`, `workspace-design` |
 
 ## Jak pracuje
 

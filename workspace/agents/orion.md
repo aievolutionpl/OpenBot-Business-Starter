@@ -11,7 +11,7 @@ Checks the market, competitors and SEO; backs every number with a dated source a
 | **Won't do** | does not guess: anything it cannot confirm in sources is marked as a gap |
 | **Model** | Inherited from the OpenBot profile (recommended: GPT-6.1 Sol / Codex) |
 | **Playbook** | `skills/jarvis-orion/SKILL.md` |
-| **Skills** | `competitor-analysis`, `humanizer-pl`, `web-launch-checklist`, `web-performance`, `workspace-knowledge`, `workspace-research`, `workspace-seo`, `workspace-verify` |
+| **Skills** | `company-brain-builder`, `competitor-analysis`, `humanizer-pl`, `web-launch-checklist`, `web-performance`, `workspace-knowledge`, `workspace-research`, `workspace-seo`, `workspace-verify` |
 
 ## How it works
 

@@ -11,7 +11,7 @@ Zamienia zatwierdzony projekt w szybkie, dostępne i responsywne strony, a dzia�
 | **Czego nie zrobi** | nie wdraża, nie kupuje hostingu ani domen i nie dodaje skryptów śledzących bez zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-craft/SKILL.md` |
-| **Skile** | `brand-kit`, `design-anti-slop`, `web-accessibility`, `web-performance`, `workspace-build`, `workspace-git-review`, `workspace-verify` |
+| **Skile** | `agent-design-taste`, `brand-kit`, `design-anti-slop`, `epic-motion-sites`, `web-accessibility`, `web-performance`, `workspace-build`, `workspace-git-review`, `workspace-verify` |
 
 ## Jak pracuje
 
