@@ -341,7 +341,7 @@ function parseRouteKeywords(pyText) {
   let m;
   while ((m = regex.exec(pyText)) !== null) {
     const id = m[1].toLowerCase();
-    const words = [...m[2].matchAll(/"([^"]+)"/g)].map((w) => w[1]);
+    const words = [...m[2].matchAll(/"([^"]+)"/g)].map((w) => w[1].replace(/^=/, ''));
     map.set(id, words);
   }
   return map;

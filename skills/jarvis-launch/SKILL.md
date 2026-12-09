@@ -3,7 +3,7 @@ name: jarvis-launch
 description: "JARVIS · Launch & Performance (LAUNCH). Go-live checklist, SEO and speed. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Launch & Performance (LAUNCH)

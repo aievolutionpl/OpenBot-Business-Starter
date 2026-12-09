@@ -3,7 +3,7 @@ name: jarvis-image-gpt
 description: "JARVIS · IMAGE GPT. Narzędzie obrazowe tworzące grafiki przez GPT Image lub przygotowujące gotowy prompt."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Narzędzie obrazowe · IMAGE GPT

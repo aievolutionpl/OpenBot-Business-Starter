@@ -3,7 +3,7 @@ name: jarvis-vega
 description: "JARVIS · Sales (VEGA). Lead qualification, sales offers, follow-ups and ad experiment plans."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Sales (VEGA)

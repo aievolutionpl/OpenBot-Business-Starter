@@ -1,6 +1,6 @@
 /* ==========================================================================
    Obsidian Glass — Liquid Glass Design System for AI Agent Team Dashboard
-   Grafitowe tło, przydymione szkło ze srebrną krawędzią, matowe powierzchnie
+   Graphite background, smoked glass with a silver edge, matte surfaces
    pod tekstem i wykresami, nasycone portrety z wyeksponowaną twarzą.
    ========================================================================== */
 
@@ -124,7 +124,7 @@ select {
   color: inherit;
 }
 
-/* Równe cyfry dla wszystkich liczb i dat */
+/* Tabular figures for all numbers and dates */
 .num,
 .stat-value,
 .nav-count,
@@ -134,7 +134,7 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
-/* Powierzchnia przydymionego szkła ze srebrną krawędzią */
+/* Smoked glass surface with a silver edge */
 .glass-surface {
   background: var(--glass-bg);
   backdrop-filter: blur(22px) saturate(145%);
@@ -145,7 +145,7 @@ select {
     var(--shadow-glass);
 }
 
-/* Matowa, spokojna powierzchnia pod tekstem i wykresami */
+/* Calm matte surface under text and charts */
 .matte-card {
   background: var(--bg-matte);
   border: 1px solid rgba(226, 232, 240, 0.09);
@@ -155,7 +155,7 @@ select {
 }
 
 /* ==========================================================================
-   Układ główny (Desktop)
+   Main layout (desktop)
    ========================================================================== */
 
 .app-shell {
@@ -164,7 +164,7 @@ select {
   min-height: 100vh;
 }
 
-/* Lewa nawigacja */
+/* Left navigation */
 .rail {
   position: sticky;
   top: 0;
@@ -335,14 +335,14 @@ select {
   border-color: rgba(226, 232, 240, 0.25);
 }
 
-/* Główna kolumna */
+/* Main column */
 .workspace-col {
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
-/* Górny pasek */
+/* Top bar */
 .topbar {
   position: sticky;
   top: 0;
@@ -437,7 +437,7 @@ select {
   cursor: pointer;
 }
 
-/* Zwarty pas statystyk */
+/* Compact stats strip */
 .stats-strip {
   margin-top: 14px;
   display: grid;
@@ -512,7 +512,7 @@ select {
 }
 
 /* ==========================================================================
-   Główna zawartość
+   Main content
    ========================================================================== */
 
 .main-content {
@@ -571,7 +571,7 @@ select {
   color: var(--text-muted);
 }
 
-/* Wyszukiwarka */
+/* Search */
 .search-wrap {
   position: relative;
   min-width: 260px;
@@ -650,7 +650,7 @@ select {
 }
 
 /* ==========================================================================
-   Galeria portretów redakcyjnych
+   Editorial portrait gallery
    ========================================================================== */
 
 .gallery-grid {
@@ -720,7 +720,7 @@ select {
   height: 100%;
   display: block;
   object-fit: cover;
-  /* Wyeksponuj twarz w górnej części ilustracji */
+  /* Keep the face in the upper part of the illustration visible */
   object-position: 50% 18%;
   filter: saturate(1.08) contrast(1.03);
   transition: transform 280ms var(--ease-glass);
@@ -862,7 +862,7 @@ select {
 }
 
 /* ==========================================================================
-   Prawa kolumna: Wykres aktywności i Ostatnie zdarzenia
+   Right column: activity chart and recent events
    ========================================================================== */
 
 .card-head {
@@ -905,7 +905,7 @@ select {
   color: var(--text-primary);
 }
 
-/* Prosty wykres SVG na matowej powierzchni */
+/* Simple SVG chart on a matte surface */
 .chart-wrap {
   width: 100%;
 }
@@ -950,7 +950,7 @@ select {
   color: var(--text-muted);
 }
 
-/* Lista zdarzeń */
+/* Event list */
 .feed-list {
   list-style: none;
   margin: 0;
@@ -1005,7 +1005,7 @@ select {
   line-height: 1.38;
 }
 
-/* Tryb samych profili (brak historii zadań) — zestawienie ról i umiejętności */
+/* Profiles-only mode (no task history): roles and skills overview */
 .composition-list {
   display: flex;
   flex-direction: column;
@@ -1039,7 +1039,7 @@ select {
 }
 
 /* ==========================================================================
-   Filtry i widok Aktywności
+   Filters and the Activity view
    ========================================================================== */
 
 .toolbar-row {
@@ -1225,7 +1225,7 @@ select {
   color: var(--text-primary);
 }
 
-/* Stany puste */
+/* Empty states */
 .empty-state {
   padding: 28px 20px;
   border-radius: 14px;
@@ -1248,7 +1248,7 @@ select {
 }
 
 /* ==========================================================================
-   Wysuwany panel profilu (Obsidian Glass + refrakcja krawędzi portretu)
+   Slide-out profile panel (Obsidian Glass + portrait edge refraction)
    ========================================================================== */
 
 .drawer-backdrop {
@@ -1292,7 +1292,7 @@ select {
   transform: translateX(0);
 }
 
-/* Subtelne załamanie koloru portretu na lewym szklanym brzegu panelu */
+/* Subtle refraction of the portrait colour on the panel's left glass edge */
 .drawer-edge-refraction {
   position: absolute;
   top: 0;
@@ -1363,7 +1363,7 @@ select {
   gap: 18px;
 }
 
-/* Nagłówek profilu */
+/* Profile header */
 .profile-hero {
   display: grid;
   grid-template-columns: 146px minmax(0, 1fr);
@@ -1429,7 +1429,7 @@ select {
   margin-top: 2px;
 }
 
-/* Sekcje w panelu profilu (spokojne, niemal matowe powierzchnie) */
+/* Profile panel sections (calm, almost matte surfaces) */
 .profile-section {
   padding: 18px;
   border-radius: 16px;
@@ -1497,7 +1497,7 @@ select {
   font-weight: 520;
 }
 
-/* Wyróżniony ostatni rezultat */
+/* Highlighted latest result */
 .latest-result-card {
   display: flex;
   align-items: center;
@@ -1531,7 +1531,7 @@ select {
   overflow-wrap: anywhere;
 }
 
-/* Lista zadań w profilu */
+/* Task list in the profile */
 .profile-task-list {
   display: flex;
   flex-direction: column;
@@ -1571,7 +1571,7 @@ select {
   flex-wrap: wrap;
 }
 
-/* Współpraca / przekazywanie pracy */
+/* Collaboration and handoffs */
 .handoff-list {
   display: flex;
   flex-direction: column;
@@ -1617,7 +1617,7 @@ select {
   flex-shrink: 0;
 }
 
-/* Rozwijane szczegóły techniczne */
+/* Expandable technical details */
 .tech-details {
   border-radius: 16px;
   background: rgba(16, 19, 27, 0.92);
@@ -1676,7 +1676,7 @@ select {
 }
 
 /* ==========================================================================
-   Modal podglądu rezultatu
+   Result preview modal
    ========================================================================== */
 
 .modal-backdrop {
@@ -1766,7 +1766,7 @@ select {
 }
 
 /* ==========================================================================
-   Responsywność (Tablet i Telefon)
+   Responsive layout (tablet and phone)
    ========================================================================== */
 
 @media (max-width: 1200px) {
@@ -1825,7 +1825,7 @@ select {
     padding-bottom: 76px;
   }
 
-  /* Na telefonie nawigacja u dołu, pierwszeństwo ma zespół */
+  /* On phones the navigation sits at the bottom and the team view comes first */
   .rail {
     position: fixed;
     top: auto;
@@ -1943,7 +1943,7 @@ select {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Na telefonie profil to osobny ekran */
+  /* On phones the profile is a separate screen */
   .profile-drawer {
     width: 100vw;
     border-left: 0;
@@ -1976,7 +1976,7 @@ select {
 }
 
 /* ==========================================================================
-   Ograniczenie animacji zgodnie z ustawieniami użytkownika
+   Reduced motion, following the user's settings
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {

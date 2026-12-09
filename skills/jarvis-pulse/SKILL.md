@@ -3,7 +3,7 @@ name: jarvis-pulse
 description: "JARVIS · Social Media (PULSE). Publishing calendar and content fitted to YouTube, IG, FB, LinkedIn and Discord."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Social Media (PULSE)

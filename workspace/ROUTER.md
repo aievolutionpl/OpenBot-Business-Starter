@@ -2,13 +2,14 @@
 
 The workspace uses an explicit read-only routing step for meaningful tasks and changed bottlenecks. [AGENTS.md](AGENTS.md) instructs the agent to do this. It is not a background service, native event hook or model-powered classifier.
 
-Run from the generated workspace (from the starter checkout use `starter/tools/route.py` instead):
+Run from the installed `jarvis-workspace` folder (the tool reads the skills in `.agents/skills/`):
 
 ```bash
 python3 tools/route.py "Przygotuj Meta Ads dla klienta" --client
 python3 tools/route.py "Napisz post na Facebooka" --json
 python3 tools/route.py "Humanize this draft"
 python3 tools/route.py --skill workspace-design
+python3 tools/route.py --skill web-performance
 python3 tools/route.py --stdin --json
 ```
 
@@ -19,7 +20,7 @@ The last command reads UTF-8 until EOF. Prefer standard input rather than puttin
 | matched | Check the recommended route against intent |
 | ambiguous | Choose semantically from [SKILL_MAP](SKILL_MAP.md) or use intake |
 | no_match | Answer directly or choose from the map |
-| explicit | User-selected bundled skill; scope and prerequisites still apply |
+| explicit | User-selected skill (any folder in `.agents/skills/`); scope and prerequisites still apply |
 
 JSON includes primary, next_skill, route, candidates, reason and advisory_only. For known real-business tasks add --client: applicable routes prepend Company Brain. Never assume the flag or approved claims from keywords alone.
 

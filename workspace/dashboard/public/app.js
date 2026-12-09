@@ -259,7 +259,7 @@ function buildActivityBuckets(tasks) {
 
   const days = new Set(tasks.map((t) => new Date(t.timestamp).toISOString().slice(0, 10)));
 
-  // Jeśli wszystkie zdarzenia mieszczą się w jednym dniu — pokaż rozkład godzinowy
+  // All events fall on one day: show an hourly breakdown
   if (days.size === 1) {
     const byHour = new Map();
     for (const t of tasks) {
@@ -269,7 +269,7 @@ function buildActivityBuckets(tasks) {
       byHour.set(key, (byHour.get(key) || 0) + 1);
     }
     const hours = [...byHour.keys()].sort();
-    // Jeśli jest tylko jedna godzina, pokaż rozkład w oknach 15-minutowych dla czytelności
+    // Only one hour: use 15-minute buckets so the chart stays readable
     if (hours.length <= 2) {
       const byQuarter = new Map();
       for (const t of tasks) {
@@ -290,7 +290,7 @@ function buildActivityBuckets(tasks) {
     return { mode: 'hourly', note: 'Completed tasks by hour', buckets };
   }
 
-  // Wiele dni — rozkład dzienny
+  // Several days: daily breakdown
   const byDay = new Map();
   for (const t of tasks) {
     const key = new Date(t.timestamp).toISOString().slice(0, 10);
@@ -523,7 +523,7 @@ function renderOverview(periodTasks, activeIds) {
     els.overviewGallery.innerHTML = filtered.map((a) => renderAgentCard(a, periodTasks)).join('');
   }
 
-  // Prawa kolumna: wykres + lista zdarzeń (lub skład i umiejętności, gdy brak historii)
+  // Right column: chart + event list (or roster and skills when there is no history)
   if (!state.data.hasTaskHistory) {
     els.overviewChartTitle.textContent = 'Team roles';
     els.overviewChartBadge.textContent = `${state.data.agents.length} agents`;
@@ -592,7 +592,7 @@ function renderTeamView(periodTasks, activeIds) {
     activeIds
   });
 
-  // Synchronizuj stan pigułek
+  // Sync the filter pill state
   els.teamFilterPills.querySelectorAll('.pill-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.teamFilter === state.teamFilter);
   });
@@ -619,7 +619,7 @@ function renderTeamView(periodTasks, activeIds) {
 }
 
 function renderActivityView(periodTasks) {
-  // Wypełnij dropdown agentów zachowując aktualny wybór
+  // Fill the agent dropdown, keeping the current choice
   const currentVal = state.activityAgent;
   els.activityAgentSelect.innerHTML =
     '<option value="all">All agents</option>' +
@@ -734,7 +734,7 @@ function renderAll() {
   els.navTeamCount.textContent = String(agents.length);
   els.navActivityCount.textContent = state.data.hasTaskHistory ? String(periodTasks.length) : '—';
 
-  // Synchronizuj przyciski nawigacji i okresu
+  // Sync the navigation and period buttons
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     const active = btn.dataset.view === state.view;
     btn.classList.toggle('is-active', active);
@@ -746,13 +746,13 @@ function renderAll() {
     btn.classList.toggle('is-active', btn.dataset.period === state.period);
   });
 
-  // Synchronizuj pola wyszukiwania
+  // Sync the search fields
   if (els.overviewSearch.value !== state.searchQuery) els.overviewSearch.value = state.searchQuery;
   if (els.teamSearch.value !== state.searchQuery) els.teamSearch.value = state.searchQuery;
   els.overviewSearchClear.hidden = !state.searchQuery;
   els.teamSearchClear.hidden = !state.searchQuery;
 
-  // Przełącz widoczność sekcji
+  // Toggle section visibility
   Object.entries(els.views).forEach(([key, section]) => {
     section.hidden = key !== state.view;
   });
@@ -771,7 +771,7 @@ function renderAll() {
   }
 }
 
-// Próbkowanie dominujących kolorów z krawędzi portretu do refrakcji szklanego brzegu profilu
+// Sample dominant colours from the portrait edge for the glass refraction on the profile border
 async function applyDrawerRefractionColors(agent) {
   const fallbackA = agent.palette.accent;
   const fallbackB = agent.palette.accent2 || agent.palette.accent;
@@ -822,7 +822,7 @@ async function applyDrawerRefractionColors(agent) {
       els.profileDrawer.style.setProperty('--refract-b', c2);
     }
   } catch {
-    // Bezpieczny fallback do palety agenta
+    // Safe fallback to the agent palette
   }
 }
 
@@ -1016,7 +1016,7 @@ function openProfile(agentId, triggerEl = null) {
   const agent = state.data.agents.find((a) => a.id === agentId);
   if (!agent) return;
 
-  // Zachowaj pozycję i element fokusu tylko przy otwieraniu z galerii (nie przy przeskoku między profilami)
+  // Keep scroll position and focus only when opening from the gallery (not when jumping between profiles)
   if (!state.openProfileId) {
     state.savedScrollY = window.scrollY;
     state.returnFocusEl = triggerEl || document.activeElement;
@@ -1051,7 +1051,7 @@ function closeProfile() {
     if (state.openProfileId) return;
     els.drawerBackdrop.hidden = true;
     els.profileDrawer.hidden = true;
-    // Przywróć poprzednie miejsce w galerii i fokus klawiatury
+    // Restore the previous gallery position and keyboard focus
     window.scrollTo({ top: state.savedScrollY, behavior: 'instant' });
     if (state.returnFocusEl && document.contains(state.returnFocusEl)) {
       state.returnFocusEl.focus({ preventScroll: true });
@@ -1192,7 +1192,7 @@ async function loadWorkspace({ silent = false } = {}) {
 }
 
 // ==========================================================================
-// Obsługa zdarzeń
+// Event handling
 // ==========================================================================
 
 document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -1262,7 +1262,7 @@ els.statsStrip.addEventListener('click', (e) => {
 els.refreshBtn.addEventListener('click', () => loadWorkspace());
 els.mobileRefreshBtn.addEventListener('click', () => loadWorkspace());
 
-// Delegacja kliknięć w głównej treści i w panelu profilu
+// Click delegation in the main content and the profile panel
 document.addEventListener('click', (e) => {
   const agentCard = e.target.closest('[data-agent-id]');
   if (agentCard) {
