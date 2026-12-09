@@ -225,6 +225,13 @@ class InstallTest(unittest.TestCase):
             res = subprocess.run([sys.executable, str(tool), brief], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(res.returncode, 0, res.stderr)
             self.assertEqual(json.loads(res.stdout)["primary"], expected, brief)
+        polish = subprocess.run([sys.executable, str(tool), "Dam ci znać jutro"], capture_output=True, text=True, encoding="utf-8")
+        self.assertNotIn("atlas", json.loads(polish.stdout)["candidates"])
+        router = self.workspace / "tools" / "route.py"
+        explicit = subprocess.run([sys.executable, str(router), "--skill", "web-performance", "--json"],
+                                  capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(explicit.returncode, 0, explicit.stderr)
+        self.assertEqual(json.loads(explicit.stdout)["route"], ["web-performance"])
         too_long = subprocess.run([sys.executable, str(tool), "a" * 5000], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(too_long.returncode, 2)
         self.assertIn("summarize it first", too_long.stderr)

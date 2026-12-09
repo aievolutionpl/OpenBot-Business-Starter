@@ -10,6 +10,9 @@ All notable changes to OpenBot Business Starter. Versions follow the `version` i
 - Dashboard error messages are in English in the English base.
 - `team_route.py` speaks English, understands more English briefs (inbox, meetings, proposals, clients, blog, banners, subtitles), reads `--stdin` with a size limit and reports a too-long brief without a traceback.
 - New tests cover the dashboard protections and English team routing.
+- `route.py --skill` accepts every installed skill, including the web, sales and QA skills added in 1.2.0.
+- `team_route.py` only treats upper-case `CI` (plus `ci/cd` and `pipeline`) as a developer keyword, so the Polish word "ci" no longer sends a brief to ATLAS.
+- Dashboard code comments are in English; `ROUTER.md` no longer points at a `starter/` folder that does not exist.
 
 ## 1.2.1 (2026-12-08)
 

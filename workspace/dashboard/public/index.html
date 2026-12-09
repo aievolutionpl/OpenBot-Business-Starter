@@ -11,7 +11,7 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <div class="app-shell" id="app-shell">
-    <!-- Wąska nawigacja po lewej (desktop) / dolna (telefon) -->
+    <!-- Narrow navigation: left on desktop, bottom on phones -->
     <aside class="rail glass-surface" aria-label="Main navigation">
       <div class="rail-brand">
         <div class="brand-mark" aria-hidden="true">
@@ -69,9 +69,9 @@
       </div>
     </aside>
 
-    <!-- Główna kolumna robocza -->
+    <!-- Main working column -->
     <div class="workspace-col">
-      <!-- Górny pasek z nazwą zespołu, wyborem okresu i zwartym pasem statystyk -->
+      <!-- Top bar with team name, period picker and compact stats strip -->
       <header class="topbar glass-surface">
         <div class="topbar-row">
           <div class="topbar-identity">
@@ -96,17 +96,17 @@
           </div>
         </div>
 
-        <!-- Zwarty pas statystyk powiązany kliknięciem z listą źródłową -->
+        <!-- Compact stats strip; each stat links to its source list -->
         <section class="stats-strip" id="stats-strip" aria-label="Team statistics">
-          <!-- Renderowane dynamicznie -->
+          <!-- Rendered dynamically -->
         </section>
       </header>
 
-      <!-- Treść aktywnego widoku -->
+      <!-- Active view content -->
       <main id="main-content" class="main-content" tabindex="-1">
         <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
 
-        <!-- Widok: Przegląd -->
+        <!-- View: Overview -->
         <section id="view-overview" class="view-section" aria-label="Team overview">
           <div class="overview-grid">
             <div class="overview-primary">
@@ -157,7 +157,7 @@
           </div>
         </section>
 
-        <!-- Widok: Zespół -->
+        <!-- View: Team -->
         <section id="view-team" class="view-section" aria-label="Full team list" hidden>
           <div class="section-head section-head-wrap">
             <div>
@@ -191,7 +191,7 @@
           <div class="gallery-grid gallery-grid-wide" id="team-gallery" aria-live="polite"></div>
         </section>
 
-        <!-- Widok: Aktywność -->
+        <!-- View: Activity -->
         <section id="view-activity" class="view-section" aria-label="Task and activity history" hidden>
           <div class="section-head section-head-wrap">
             <div>
@@ -229,7 +229,7 @@
     </div>
   </div>
 
-  <!-- Tło i wysuwany panel profilu agenta (Obsidian Glass z refrakcją krawędzi) -->
+  <!-- Backdrop and slide-out agent profile panel (Obsidian Glass with edge refraction) -->
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
   <aside
     class="profile-drawer glass-surface"
@@ -253,11 +253,11 @@
     </div>
 
     <div class="drawer-body" id="drawer-body">
-      <!-- Wypełniane dynamicznie -->
+      <!-- Filled dynamically -->
     </div>
   </aside>
 
-  <!-- Modal podglądu rezultatu (bezpieczny podgląd markdown, obrazu lub strony HTML) -->
+  <!-- Result preview modal (safe preview of markdown, an image or an HTML page) -->
   <div class="modal-backdrop" id="artifact-modal-backdrop" hidden></div>
   <div
     class="artifact-modal glass-surface"

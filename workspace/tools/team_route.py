@@ -9,7 +9,7 @@ MAX_BRIEF = 4096
 
 ROUTES = {
     "atlas": (
-        "website", "landing page", "landing*", "bug", "github", "deploy", "ci",
+        "website", "landing page", "landing*", "bug", "github", "deploy", "=CI", "ci/cd", "pipeline*",
         "kod", "stron*", "test*", "programist*", "aplikacj*", "skrypt*",
         "formularz*", "integracj*", "app", "code", "script*", "integration*",
     ),
@@ -66,7 +66,10 @@ ROUTES = {
 }
 
 
-def _matches(pattern, normalized):
+def _matches(pattern, normalized, original=""):
+    # "=WORD" matches case-sensitively, e.g. "CI" without the Polish pronoun "ci".
+    if pattern.startswith("="):
+        return bool(re.search(r"(?<!\w)" + re.escape(pattern[1:]) + r"(?!\w)", original))
     if pattern.endswith("*"):
         stem = re.escape(pattern[:-1])
         return bool(re.search(r"(?<!\w)" + stem + r"\w*", normalized))
@@ -78,7 +81,7 @@ def route(brief):
         raise ValueError(f"brief exceeds {MAX_BRIEF} characters; summarize it first")
     normalized = brief.casefold()
     scores = {
-        agent: sum(_matches(word, normalized) for word in words)
+        agent: sum(_matches(word, normalized, brief) for word in words)
         for agent, words in ROUTES.items()
     }
     ordered = sorted((a for a in scores if scores[a]), key=lambda a: (-scores[a], a))

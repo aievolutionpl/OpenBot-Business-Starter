@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif']);
 
-// Deterministyczna, nasycona paleta akcentów do monogramów i refrakcji krawędzi panelu
+// Deterministic saturated accent palette for monograms and panel edge refraction
 const AGENT_PALETTE = [
   { bg: '#2c1e3d', accent: '#c084fc', accent2: '#f472b6' },
   { bg: '#182b3a', accent: '#38bdf8', accent2: '#22d3ee' },
@@ -81,7 +81,7 @@ const SKILL_LABELS = {
   'jarvis-image-gpt': 'Image generation (GPT Image)'
 };
 
-// Polskie synonimy domenowe do wyszukiwania (np. „montaż” znajduje specjalistę od wideo)
+// Polish domain synonyms for search (e.g. "montaż" finds the video specialist)
 const SEARCH_SYNONYMS = {
   cinematic: ['video', 'editing', 'clip', 'captions', 'montaż', 'montaz', 'wideo', 'video', 'film', 'filmy', 'rolka', 'rolki', 'shorts', 'tiktok', 'storyboard', 'napisy', 'srt', 'ujęcia', 'kamera', 'klip', 'klipy', 'reels'],
   video: ['montaż', 'montaz', 'wideo', 'film', 'rolki', 'shorts', 'klip', 'napisy'],
@@ -213,14 +213,14 @@ function parseAgentMarkdown(mdText, fileId) {
 
     if (!result.name && line.startsWith('# ')) {
       const heading = line.slice(2).trim();
-      // Wyodrębnij opcjonalne emoji na początku
+      // Extract an optional leading emoji
       const emojiMatch = heading.match(/^([^\p{L}\p{N}]+)\s+(.+)$/u);
       let rest = heading;
       if (emojiMatch && emojiMatch[1].trim().length <= 4) {
         result.emoji = emojiMatch[1].trim();
         rest = emojiMatch[2].trim();
       }
-      // Format: "Imię Nazwisko (KOD, dawniej DawneImię)" lub "Imię (KOD)"
+      // Format: "First Last (CODE, formerly OldName)" or "Name (CODE)"
       const parenMatch = rest.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
       if (parenMatch) {
         result.name = parenMatch[1].trim();
@@ -248,7 +248,7 @@ function parseAgentMarkdown(mdText, fileId) {
       continue;
     }
 
-    // Tabela klucz-wartość: | **Przyjdź z** | ... |
+    // Key-value table: | **Come with** | ... |
     if (line.startsWith('|')) {
       const cells = line.split('|').map((c) => c.trim()).filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
       if (cells.length >= 2) {
@@ -341,7 +341,7 @@ function parseRouteKeywords(pyText) {
   let m;
   while ((m = regex.exec(pyText)) !== null) {
     const id = m[1].toLowerCase();
-    const words = [...m[2].matchAll(/"([^"]+)"/g)].map((w) => w[1]);
+    const words = [...m[2].matchAll(/"([^"]+)"/g)].map((w) => w[1].replace(/^=/, ''));
     map.set(id, words);
   }
   return map;
@@ -588,7 +588,7 @@ async function parseTasksTable(companyDir, agents) {
   const st = await statSafe(tasksPath);
   const rows = [];
   const lines = md.replace(/\r\n/g, '\n').split('\n');
-  // Columns are read by header (tools/task.py, English or Polish board). Legacy layout: ID, Kto, Status, Dowód, Następny krok.
+  // Columns are read by header (tools/task.py, English or Polish board). Legacy layout: ID, Kto, Status, Dowód, Następny krok (Polish headers).
   let col = null;
   const key = (h) => stripDiacritics(h.toLowerCase());
   for (const rawLine of lines) {
@@ -641,7 +641,7 @@ async function discoverTasksAndOutputs(companyDir, agents, primaryId) {
   const evidenceRoot = path.join(companyDir, 'evidence');
   const primaryAgent = agents.find((a) => a.id === primaryId) || agents[0] || null;
 
-  // 1. Przejrzyj katalogi zadań w output/<TASK_DIR>/
+  // 1. Walk the task folders in output/<TASK_DIR>/
   const outputEntries = await readdirSafe(outputRoot);
   const taskDirs = outputEntries.filter((e) => e.isDirectory());
 
@@ -652,12 +652,12 @@ async function discoverTasksAndOutputs(companyDir, agents, primaryId) {
     const fullTaskDir = path.join(outputRoot, taskFolderName);
     const subEntries = await readdirSafe(fullTaskDir);
 
-    // Sprawdź czy jest tabela wyników np. WYNIKI.md
+    // Check for a results table, e.g. WYNIKI.md
     const wynikiPath = path.join(fullTaskDir, 'WYNIKI.md');
     const wynikiInfo = await parseBenchResultsTable(wynikiPath, agents);
     const wynikiStat = await statSafe(wynikiPath);
 
-    // Sprawdź powiązany folder w evidence/
+    // Check the matching folder in evidence/
     let evidenceDirName = null;
     const evEntries = await readdirSafe(evidenceRoot);
     for (const ev of evEntries) {
@@ -675,7 +675,7 @@ async function discoverTasksAndOutputs(companyDir, agents, primaryId) {
       receipt = await readJsonSafe(path.join(evidenceRoot, evidenceDirName, 'receipt.json'));
     }
 
-    // Podfoldery per agent w output/<TASK_DIR>/<agent>/
+    // Per-agent subfolders in output/<TASK_DIR>/<agent>/
     let foundSubAgentOutputs = 0;
     for (const sub of subEntries) {
       if (!sub.isDirectory()) continue;
@@ -742,7 +742,7 @@ async function discoverTasksAndOutputs(companyDir, agents, primaryId) {
       });
     }
 
-    // Jeśli istnieje zbiorcze podsumowanie / infografika w głównym folderze zadania, przypisz koordynację do lidera (primary)
+    // A summary or infographic in the task root folder means coordination: credit the lead (primary)
     const rootFiles = [];
     for (const f of subEntries) {
       if (!f.isFile()) continue;
@@ -787,7 +787,7 @@ async function discoverTasksAndOutputs(companyDir, agents, primaryId) {
     }
   }
 
-  // 2. Uzupełnij z TASKS.md zadania, które nie miały własnego folderu w output/ (np. TEAM-03, SZTAB-01)
+  // 2. Add tasks from TASKS.md that have no folder in output/ (e.g. TEAM-03, SZTAB-01)
   const { rows: tableRows, fileMtime: tasksMtime } = await parseTasksTable(companyDir, agents);
   if (tableRows.length > 0) {
     hasTaskHistory = true;
@@ -798,7 +798,7 @@ async function discoverTasksAndOutputs(companyDir, agents, primaryId) {
       const owner = row.agent || primaryAgent;
       if (!owner) continue;
 
-      // Poszukaj konkretnego pliku dowodowego wspomnianego w wierszu
+      // Look for a specific evidence file named in the row
       let artifact = null;
       let ts = tasksMtime || new Date().toISOString();
       const backticks = [...row.evidence.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
@@ -837,14 +837,14 @@ async function discoverTasksAndOutputs(companyDir, agents, primaryId) {
     }
   }
 
-  // Sortuj malejąco po czasie
+  // Sort newest first
   tasks.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 
   return { tasks, hasTaskHistory };
 }
 
 async function readLiveSignal(companyDir) {
-  // Status „pracuje teraz” wyłącznie przy aktualnym sygnale z systemu (maks. 5 minut wstecz)
+  // "Working now" only with a fresh system signal (at most 5 minutes old)
   const signalPath = path.join(companyDir, 'runtime', 'live-status.json');
   const signal = await readJsonSafe(signalPath);
   if (!signal || !signal.updatedAt || !Array.isArray(signal.activeAgents)) {
@@ -866,7 +866,7 @@ async function readLiveSignal(companyDir) {
 }
 
 async function discoverExtraWorkspaceSkills(companyDir, registryEntries) {
-  // Opcjonalnie sprawdź workspace-skills przypisane agentom (tylko nazwy skilli, żadnych prywatnych treści)
+  // Optionally read workspace skills assigned to agents (skill names only, no private content)
   const agentsRoot = path.resolve(companyDir, '..', '..', 'Agents');
   const byId = new Map();
   if (!Array.isArray(registryEntries)) return byId;
@@ -898,7 +898,7 @@ export async function scanWorkspace(companyDir) {
   const teamInfo = parseTeamMarkdown(teamMd);
   const routeKeywords = parseRouteKeywords(routePy);
 
-  // Zbierz definicje agentów zarówno z team.json jak i z katalogu agents/*.md
+  // Collect agent definitions from both team.json and agents/*.md
   const agentFiles = (await readdirSafe(path.join(companyDir, 'agents')))
     .filter((d) => d.isFile() && d.name.toLowerCase().endsWith('.md'))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -914,7 +914,7 @@ export async function scanWorkspace(companyDir) {
 
   const rawAgentsMap = new Map();
 
-  // 1. Wpisy z team.json (zachowujemy ich kolejność jako główną)
+  // 1. Entries from team.json (their order is the primary order)
   if (Array.isArray(teamJson?.agents)) {
     for (const item of teamJson.agents) {
       if (!item?.id) continue;
@@ -922,7 +922,7 @@ export async function scanWorkspace(companyDir) {
     }
   }
 
-  // 2. Pliki agents/*.md — uzupełniają wpisy z team.json ORAZ odkrywają zupełnie nowych agentów!
+  // 2. agents/*.md files: fill in team.json entries AND discover new agents
   for (const file of agentFiles) {
     const fileId = path.parse(file.name).name.toLowerCase();
     const mdText = await readTextSafe(path.join(companyDir, 'agents', file.name));
@@ -951,7 +951,7 @@ export async function scanWorkspace(companyDir) {
     });
   }
 
-  // Wczytaj opisy ról z skills/<skill>/SKILL.md
+  // Load role descriptions from skills/<skill>/SKILL.md
   const skillCache = new Map();
   async function getSkillDescription(skillSlug) {
     if (!skillSlug) return '';
@@ -981,7 +981,7 @@ export async function scanWorkspace(companyDir) {
     const status = formatStatusPl(reg?.status, warningNote);
     const liveInfo = liveSignal.get(raw.id) || liveSignal.get(raw.code.toLowerCase()) || null;
 
-    // Umiejętności: główny skill + workspace-skills + wyodrębnione tagi z tytułu/roli
+    // Skills: main skill + workspace skills + tags taken from the title or role
     const rawSkillSlugs = [];
     if (raw.skill) rawSkillSlugs.push(raw.skill);
     const recommended = Array.isArray(raw.recommendedSkills) ? raw.recommendedSkills : [];
@@ -1014,7 +1014,7 @@ export async function scanWorkspace(companyDir) {
       pushBadge(tp.charAt(0).toUpperCase() + tp.slice(1));
     }
 
-    // Słowa kluczowe do wyszukiwania (polskie synonimy + route.py + opisy)
+    // Search keywords (Polish synonyms + route.py + descriptions)
     const kwSet = new Set();
     const addKw = (v) => {
       if (v) kwSet.add(String(v).toLowerCase());
@@ -1061,7 +1061,7 @@ export async function scanWorkspace(companyDir) {
       searchText: stripDiacritics([...kwSet].join(' ')),
       handoffsOut: [],
       handoffsIn: [],
-      // Dane techniczne trafiają tylko do rozwijanych szczegółów (bez nativeId ani haseł)
+      // Technical data only goes to the expandable details (no nativeId, no secrets)
       tech: {
         model: raw.model || reg?.model || 'Nie podano',
         provider: raw.providerPreference || reg?.provider || 'Nie podano',
@@ -1077,7 +1077,7 @@ export async function scanWorkspace(companyDir) {
     agentsByCode.set(agentObj.id.toUpperCase(), agentObj);
   }
 
-  // Zbuduj relacje przekazywania pracy (WORKFLOWS.md + reguły raportowania z kart)
+  // Build handoff relations (WORKFLOWS.md + reporting rules from the cards)
   const workflowEdges = parseWorkflows(workflowsMd, agentsByCode);
   const agentsById = new Map(agents.map((a) => [a.id, a]));
   const primaryId = (teamJson?.primary || 'jarvis').toLowerCase();
@@ -1113,7 +1113,7 @@ export async function scanWorkspace(companyDir) {
     addHandoff(e.fromId, e.toId, e.trigger, e.artifact);
   }
 
-  // Dodaj ogólny obieg zespołu (specjaliści raportują wyniki do szefa; szef kieruje gotowe prace do QA)
+  // Add the general team flow (specialists report to the lead; the lead sends finished work to QA)
   if (primaryAgent) {
     for (const a of agents) {
       if (a.id === primaryAgent.id) continue;
@@ -1130,10 +1130,10 @@ export async function scanWorkspace(companyDir) {
     }
   }
 
-  // Odkryj zadania i wyniki
+  // Discover tasks and results
   const { tasks, hasTaskHistory } = await discoverTasksAndOutputs(companyDir, agents, primaryId);
 
-  // Przypisz ostatnią udokumentowaną czynność każdemu agentowi
+  // Assign each agent its latest documented action
   for (const a of agents) {
     const agentTasks = tasks.filter((t) => t.agentId === a.id);
     a.lastActivity = agentTasks[0]
@@ -1149,10 +1149,10 @@ export async function scanWorkspace(companyDir) {
     a.totalTasks = agentTasks.length;
   }
 
-  // Określ referencyjne „teraz” (czas serwera)
+  // Pick the reference "now" (server time)
   const nowIso = new Date().toISOString();
 
-  // Zestawienie źródeł użytych przy tym skanowaniu (bez ścieżek absolutnych)
+  // Sources used by this scan (no absolute paths)
   const sources = [];
   if (teamJson) sources.push('team.json');
   if (agentFiles.length) sources.push(`agents/*.md (${agentFiles.length})`);

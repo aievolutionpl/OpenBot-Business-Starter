@@ -155,7 +155,31 @@ def installed_matches(brief, directory):
     return ranked
 
 
+def installed_skill_names(directory):
+    """Names of skill folders installed next to the bundled ones (each with a SKILL.md)."""
+    if not directory.is_dir():
+        return set()
+    return {path.parent.name for path in directory.glob("*/SKILL.md")
+            if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.parent.name)}
+
+
 def route_installed(brief, directory, *, skill=None, client=False):
+    if skill is not None and skill not in SKILLS:
+        if len(brief) > MAX_BRIEF:
+            raise ValueError(f"brief exceeds {MAX_BRIEF} characters; summarize it first")
+        if skill not in installed_skill_names(directory):
+            raise ValueError("unknown skill; pick one from .agents/skills/")
+        steps = ["workspace-company-brain", skill] if client else [skill]
+        return {
+            "status": "explicit",
+            "primary": skill,
+            "next_skill": steps[0],
+            "route": steps,
+            "candidates": [skill],
+            "reason": "Explicit installed skill selected; check scope and prerequisites.",
+            "advisory_only": True,
+            "installed_candidates": [],
+        }
     result = route(brief, skill=skill, client=client)
     ranked = installed_matches(brief, directory) if not skill else []
     result["installed_candidates"] = [name for _, name in ranked[:4]]
@@ -174,7 +198,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("brief", nargs="?", help="short non-sensitive task description")
     parser.add_argument("--stdin", action="store_true", help="read brief from UTF-8 standard input")
-    parser.add_argument("--skill", choices=sorted(SKILLS), help="explicit bundled skill")
+    skills_dir = Path(__file__).resolve().parents[1] / ".agents" / "skills"
+    parser.add_argument("--skill", choices=sorted(SKILLS | installed_skill_names(skills_dir)),
+                        metavar="SKILL", help="explicit skill from .agents/skills/")
     parser.add_argument("--client", action="store_true", help="known real-business work")
     parser.add_argument("--json", action="store_true", help="machine-readable result")
     args = parser.parse_args()
@@ -193,8 +219,7 @@ def main():
     else:
         brief = args.brief or ""
     try:
-        result = route_installed(brief, Path(__file__).resolve().parents[1] / ".agents" / "skills",
-                                 skill=args.skill, client=args.client)
+        result = route_installed(brief, skills_dir, skill=args.skill, client=args.client)
     except ValueError as exc:
         parser.error(str(exc))
     if args.json:
