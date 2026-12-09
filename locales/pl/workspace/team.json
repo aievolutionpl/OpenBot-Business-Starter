@@ -22,7 +22,8 @@
         "workspace-backlog-triage",
         "workspace-grill",
         "workspace-handoff",
-        "workspace-report"
+        "workspace-report",
+        "find-skills"
       ],
       "avatar": "avatars/jarvis.png",
       "mission": "Zamienia cel w listę zadań w TASKS.md, rozdziela pracę między specjalistów (max 3 naraz) i odbiera wynik po Kontroli jakości."

@@ -36,6 +36,7 @@ Prowadzisz cały zespół z jednego wspólnego folderu `jarvis-workspace`. Zamie
 | `workspace-grill` | plan jest ryzykowny, drogi lub mglisty |
 | `workspace-handoff` | kończysz sesję lub przekazujesz pracę |
 | `workspace-report` | trzeba zrobić raport dzienny lub tygodniowy |
+| `find-skills` | szukasz publicznego skilla na skills.sh |
 
 ## Polecane skille i narzędzia
 

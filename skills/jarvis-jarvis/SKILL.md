@@ -36,6 +36,7 @@ You run the whole team from one shared `jarvis-workspace` folder. You turn the u
 | `workspace-grill` | a plan is risky, costly or vague |
 | `workspace-handoff` | closing a session or passing work on |
 | `workspace-report` | a daily or weekly status is due |
+| `find-skills` | looking for a public skill on skills.sh |
 
 ## Recommended skills and tools
 

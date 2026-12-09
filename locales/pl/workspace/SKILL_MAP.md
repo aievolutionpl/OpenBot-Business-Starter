@@ -70,9 +70,9 @@ Użyj lokalnego routera z [ROUTER.md](ROUTER.md) przed większym zadaniem, a nas
 | Szukanie leadów i pierwszy kontakt | `sales-outreach` | Lista leadów i wyłącznie szkice (z myślą o RODO) |
 | Poczta i kalendarz się piętrzą | `inbox-triage` | Uporządkowana skrzynka i szkice odpowiedzi, nic nie wysłane |
 
-## 6 specjalistycznych skilli studyjnych
+## 7 dołączonych skilli specjalistycznych
 
-Pełne skille z repozytoriów AI Evolution, dołączone razem z materiałami i skryptami. Każdy kończy się sekcją „In the OpenBot workspace”, która mówi, kto go używa i jak go uruchomić.
+Pełne skille z repozytoriów AI Evolution i z vercel-labs/skills, dołączone razem z materiałami i skryptami. Każdy kończy się sekcją „In the OpenBot workspace”, która mówi, kto go używa i jak go uruchomić.
 
 | Sytuacja / wąskie gardło | Skill | Co dostajesz |
 | --- | --- | --- |
@@ -82,6 +82,7 @@ Pełne skille z repozytoriów AI Evolution, dołączone razem z materiałami i s
 | Animowana strona produktu | `epic-motion-sites` | Jednoplikowa strona z ruchem i raport `verify.py` |
 | Przegląd bezpieczeństwa własnego kodu, agentów lub strony | `cyber-defense` | Dowody w ustalonym zakresie, ustalenia z priorytetami i raport HTML |
 | Reżyseria filmu motion lub animowanego interfejsu | `creative-director` | Wybrany styl, plan ujęć i przeglądy jakości |
+| Żaden dołączony skill nie pasuje | `find-skills` | Sprawdzona lista ze skills.sh; nic nie jest instalowane bez zgody |
 
 ## 21 playbooków ról zespołu (`skills/jarvis-*/`)
 

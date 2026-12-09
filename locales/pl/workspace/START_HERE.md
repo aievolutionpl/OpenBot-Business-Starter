@@ -19,7 +19,7 @@ Napisz do **Kierownika zespołu**, podając **cel, termin i materiały**. Kierow
 | [3d/](3d/README.md) | Sceny, modele i eksporty 3D (`.blend`, `.glb`, `.stl`) | pracuje Projektant 3D |
 | `memory/` | [Fakty](memory/FACTS.md), [decyzje](memory/DECISIONS.md), [procedury](memory/SOP.md) | szukasz ustaleń lub zapisujesz nowy fakt |
 | `skills/` | 21 playbooków ról (`jarvis-*`; 5 należy do opcjonalnego [pakietu Web Studio](packs/web-studio/README.md)) | agent wykonuje zadanie swojej roli |
-| `.agents/skills/` | 59 skilli roboczych, w tym 3 skanery jakości i 4 skrypty kontroli stron | [router](ROUTER.md) lub [mapa](SKILL_MAP.md) wskazuje metodę |
+| `.agents/skills/` | 60 skilli roboczych, w tym 3 skanery jakości i 4 skrypty kontroli stron | [router](ROUTER.md) lub [mapa](SKILL_MAP.md) wskazuje metodę |
 | `tools/` | 9 skryptów CLI (tylko standardowa biblioteka Pythona) | zarządzasz tablicą, faktami, paragonami i routingiem |
 | `templates/` | 7 gotowych szablonów notatek, decyzji i przekazań | zakładasz nowy projekt lub raport |
 | [appearance/](appearance/README.md) | Tło `Black Dots` (wideo MP4 i obraz JPG) | konfigurujesz wygląd aplikacji OpenBot |

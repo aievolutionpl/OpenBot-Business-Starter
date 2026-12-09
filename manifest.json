@@ -40,7 +40,8 @@
         "workspace-backlog-triage",
         "workspace-grill",
         "workspace-handoff",
-        "workspace-report"
+        "workspace-report",
+        "find-skills"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:jarvis] Agree the expected result and acceptance criteria. Record one task per result in TASKS.md with tools/task.py. Hand the work to the right role (max 3 at once) with the context it needs. Send the result to Quality Control for an independent check, then report the status and evidence to the user. Reply in the user's language. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",

@@ -1,6 +1,6 @@
 # Upstream skill catalog
 
-Links only: apart from the six skills listed under "Already bundled", nothing here is bundled, installed, run, or implied to be interoperable with your agent setup. Browse a pinned `SKILL.md` and its companion files before granting it access. License notes describe the linked source, not a grant from Workspace OS.
+Links only: apart from the seven skills listed under "Already bundled", nothing here is bundled, installed, run, or implied to be interoperable with your agent setup. Browse a pinned `SKILL.md` and its companion files before granting it access. License notes describe the linked source, not a grant from Workspace OS.
 
 Start from the workspace skill map. Pick **one** missing tool from this list, review its companion files and permissions, and run the first try on fictional data.
 
@@ -9,7 +9,7 @@ Start from the workspace skill map. Pick **one** missing tool from this list, re
 
 ## Already bundled
 
-These six skills ship in `.agents/skills/` and are assigned to team roles in the [skill map](SKILL_MAP.md). Load them directly instead of fetching the upstream repository.
+These seven skills ship in `.agents/skills/` and are assigned to team roles in the [skill map](SKILL_MAP.md). Load them directly instead of fetching the upstream repository.
 
 - `meta-ads-designer` from [aievolutionpl/meta-ads-designer](https://github.com/aievolutionpl/meta-ads-designer) (MIT)
 - `agent-design-taste` from [aievolutionpl/agent-design-taste](https://github.com/aievolutionpl/agent-design-taste) (MIT)
@@ -17,6 +17,7 @@ These six skills ship in `.agents/skills/` and are assigned to team roles in the
 - `epic-motion-sites` from [aievolutionpl/epic-motion-sites](https://github.com/aievolutionpl/epic-motion-sites) (MIT)
 - `cyber-defense` from [aievolutionpl/cyber-defense-agent](https://github.com/aievolutionpl/cyber-defense-agent) (MIT)
 - `creative-director` from [aievolutionpl/social-motion-agent](https://github.com/aievolutionpl/social-motion-agent) (MIT); its `studio.py` commands still need that repository's checkout
+- `find-skills` from [vercel-labs/skills](https://github.com/vercel-labs/skills) (MIT), used by the Team Lead to search [skills.sh](https://skills.sh/); installs need the owner's approval
 
 ## Choose one workflow
 

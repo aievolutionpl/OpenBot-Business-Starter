@@ -8,7 +8,8 @@ All notable changes to OpenBot Business Starter. Versions follow the `version` i
 - 19 of the 21 roles gained the matching skills, kept the same in `manifest.json`, both `team.json` files, the EN/PL cards and the EN/PL "Which skill when" tables.
 - `workspace-company-brain` now runs the bundled engine (`py -3 -m company_brain_builder` from its folder) instead of asking for a separate install. `workspace-ad-creative` points at the bundled `meta-ads-designer`.
 - The skill map (EN/PL) has a section for the six studio skills; the upstream catalog lists them as bundled.
-- 80 skills in total (59 workspace skills). README, badges, diagrams and the hero images show the new count.
+- The Team Lead (`JARVIS`) gained `find-skills` from vercel-labs/skills (MIT) to search skills.sh. Workspace rules on top of it: search freely, check with `workspace-skill-scout`, install only after the owner approves, and only into this workspace.
+- 81 skills in total (60 workspace skills). README, badges, diagrams and the hero images show the new count.
 
 ## 1.3.0 (2026-12-09)
 

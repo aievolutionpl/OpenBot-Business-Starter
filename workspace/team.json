@@ -22,7 +22,8 @@
         "workspace-backlog-triage",
         "workspace-grill",
         "workspace-handoff",
-        "workspace-report"
+        "workspace-report",
+        "find-skills"
       ],
       "avatar": "avatars/jarvis.png",
       "mission": "Turns a goal into tasks in TASKS.md, splits work between specialists (max 3 at once) and accepts the result after Quality Control."

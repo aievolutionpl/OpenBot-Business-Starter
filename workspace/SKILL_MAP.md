@@ -70,9 +70,9 @@ Run the local router from [ROUTER.md](ROUTER.md) before a larger task, then load
 | Finding and contacting leads | `sales-outreach` | A lead list and drafts only (GDPR-aware) |
 | Mail and calendar pile up | `inbox-triage` | Sorted inbox and reply drafts, nothing sent |
 
-## 6 specialist studio skills
+## 7 bundled specialist skills
 
-Full skills from the AI Evolution repositories, bundled with their references and scripts. Each one ends with an "In the OpenBot workspace" section that says who uses it and how to run it.
+Full skills from the AI Evolution repositories and from vercel-labs/skills, bundled with their references and scripts. Each one ends with an "In the OpenBot workspace" section that says who uses it and how to run it.
 
 | Situation / bottleneck | Skill | What you get |
 | --- | --- | --- |
@@ -82,6 +82,7 @@ Full skills from the AI Evolution repositories, bundled with their references an
 | An animated product page | `epic-motion-sites` | A single-file motion site and a `verify.py` report |
 | Security review of own code, agents or site | `cyber-defense` | Scoped evidence, prioritised findings and an HTML report |
 | Directing a motion video or animated UI | `creative-director` | A locked style, shot plan and review passes |
+| No bundled skill fits the job | `find-skills` | A vetted shortlist from skills.sh; nothing installed without approval |
 
 ## 21 team role playbooks (`skills/jarvis-*/`)
 
