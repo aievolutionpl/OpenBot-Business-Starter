@@ -2,7 +2,7 @@
 
 Ten wspólny folder trzyma cały zespół OpenBot oraz inne podłączone narzędzia AI (Codex, Claude Code, Gemini CLI, Cursor, Hermes) w jednym rytmie pracy: te same zadania, pamięć projektów, procedury, wyniki i dowody weryfikacji.
 
-Napisz do **Kierownika Jarvisa**, podając **cel, termin i materiały**. Koordynator nada numer zadania w tablicy, przekaże pracę właściwym specjalistom i odbierze wynik przez Kontrolę jakości.
+Napisz do **Kierownika zespołu**, podając **cel, termin i materiały**. Kierownik zespołu nada numer zadania w tablicy, przekaże pracę właściwym specjalistom i odbierze wynik przez Kontrolę jakości.
 
 ## Co gdzie leży
 
@@ -41,7 +41,7 @@ Napisz do **Kierownika Jarvisa**, podając **cel, termin i materiały**. Koordyn
 
 ## Pierwsza próba i przydatne komendy
 
-Poproś w czacie **Kierownika Jarvisa** lub kanał **Sztab**:
+Poproś w czacie **Kierownika zespołu** lub kanał **Sztab**:
 > Przekaż Marketingowi przygotowanie jednego szkicu posta dla fikcyjnej kawiarni Kłos. Poproś Kontrolę jakości o sprawdzenie CTA oraz uruchomienie skanera tekstu i zapisz wynik oraz dowód w workspace.
 
 Przydatne polecenia lokalne:

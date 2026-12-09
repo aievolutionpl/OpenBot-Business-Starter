@@ -1,14 +1,14 @@
 # The JARVIS team: who does what
 
-The package holds **16 ready profiles**: 12 core roles in the **HQ** channel, 2 specialist makers (**3D Designer**, **Content Planner**) and 2 dedicated image tools (**IMAGE GEMINI**, **IMAGE GPT**).
+The package holds **16 ready profiles**: 12 core roles in the **HQ** channel, 2 specialist makers (**3D Designer**, **Content Planner**) and 2 dedicated image tools (**Image Gemini**, **Image GPT**).
 
-> Not sure who should take it? Message **Jarvis Lead** or the **HQ** channel.
+> Not sure who should take it? Message **Team Lead** or the **HQ** channel.
 
 ## Core team in the HQ channel (01–12)
 
 | No. | Name in OpenBot | Code | Focus | Role card | Main skill |
 | --- | --- | --- | --- | --- | --- |
-| 01 | **Jarvis Lead** | `JARVIS` | Runs the shift. Plans work, assigns tasks, accepts results | [jarvis.md](agents/jarvis.md) | `jarvis-jarvis` |
+| 01 | **Team Lead** | `JARVIS` | Runs the shift. Plans work, assigns tasks, accepts results | [jarvis.md](agents/jarvis.md) | `jarvis-jarvis` |
 | 02 | **Developer** | `ATLAS` | Apps, websites, scripts and integrations | [atlas.md](agents/atlas.md) | `jarvis-atlas` |
 | 03 | **Marketing** | `NOVA` | Brand message, copywriting, posts and campaigns | [nova.md](agents/nova.md) | `jarvis-nova` |
 | 04 | **Designer** | `PIXEL` | Ad creatives, thumbnails, banners and brand style | [pixel.md](agents/pixel.md) | `jarvis-pixel` |
@@ -27,8 +27,8 @@ The package holds **16 ready profiles**: 12 core roles in the **HQ** channel, 2 
 | --- | --- | --- | --- | --- | --- |
 | 13 | **3D Designer** | `DESIGN-3D` | 3D models, icons, characters and scenes (Blender, GLB, STL) | [design-3d.md](agents/design-3d.md) | `jarvis-design-3d` |
 | 14 | **Content Planner** | `CONTENT-PLANNER` | Editorial briefs for Google and AI answers (SEO/GEO) | [content-planner.md](agents/content-planner.md) | `jarvis-content-planner` |
-| 15 | **IMAGE GEMINI** | `IMAGE-GEMINI` | Image tool · generates images or writes Gemini prompts | [image-gemini.md](agents/image-gemini.md) | `jarvis-image-gemini` |
-| 16 | **IMAGE GPT** | `IMAGE-GPT` | Image tool · generates images or writes GPT Image prompts | [image-gpt.md](agents/image-gpt.md) | `jarvis-image-gpt` |
+| 15 | **Image Gemini** | `IMAGE-GEMINI` | Image tool · generates images or writes Gemini prompts | [image-gemini.md](agents/image-gemini.md) | `jarvis-image-gemini` |
+| 16 | **Image GPT** | `IMAGE-GPT` | Image tool · generates images or writes GPT Image prompts | [image-gpt.md](agents/image-gpt.md) | `jarvis-image-gpt` |
 
 ## Optional Web Studio pack (17–21, only when the owner asks)
 
@@ -46,7 +46,7 @@ Details: [packs/web-studio/README.md](packs/web-studio/README.md).
 
 ```mermaid
 flowchart LR
-  W[Owner] --> J[Jarvis Lead]
+  W[Owner] --> J[Team Lead]
   J --> S[Specialists<br/>max 3 at once]
   S --> Q[3 quality scanners]
   Q --> K[Quality Control<br/>verify.md + receipt.json]

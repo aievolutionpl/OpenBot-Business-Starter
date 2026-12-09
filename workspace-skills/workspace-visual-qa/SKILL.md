@@ -21,4 +21,4 @@ No fabricated inspection or automatic publication. A design score is a rubric ju
 
 Read the [worked example](references/example.md) when running this workflow for the first time.
 
-Team upgrade: for pages use `design-anti-slop/scripts/shots.py` for real screenshots and its blocker list (references/blokery.md, section "Obrazy") for generated images.
+Team upgrade: for pages use `design-anti-slop/scripts/shots.py` for real screenshots and its blocker list (references/blockers.md, section "Obrazy") for generated images.

@@ -35,7 +35,7 @@ The owner starts the install with a chat request, for example: *"Install this pl
    - Duplicate markers, or a taken name without a marker: report the conflict. Leave unrelated profiles untouched.
 2. **Create missing profiles** one by one with `create_agent`, passing `name`, `title`, `description` (in the chosen language) and `folders` set to `<Shared>/jarvis-workspace`.
    - `kind: "team"` roles inherit the installer's model.
-   - Image tools (`kind: "image-tool"`: IMAGE GEMINI and IMAGE GPT): check the `providerHint` provider with `list_models`. Use it when available with image support. Otherwise create the profile on the installer's model in prompt-draft mode and say so in the report. Do not test paid generation.
+   - Image tools (`kind: "image-tool"`: Image Gemini and Image GPT): check the `providerHint` provider with `list_models`. Use it when available with image support. Otherwise create the profile on the installer's model in prompt-draft mode and say so in the report. Do not test paid generation.
    - As `initialMessage`, give the role from `manifest.json` and ask the agent to read `<Shared>/jarvis-workspace/START_HERE.md` and its card `agents/<id>.md`, then confirm it is ready.
    - Save each profile's `nativeId` in `<Shared>/jarvis-workspace/registry.json`. On a resumed install, add the shared folder with `add_agent_folders` to any profile that lacks it.
 3. **Register and attach skills** (`list_local_skills`, `create_skill`, `install_local_skill`):
@@ -47,7 +47,7 @@ The owner starts the install with a chat request, for example: *"Install this pl
 
 ## 3. Channel, section, backdrop and readiness test
 
-1. **Team channel** (`HQ`, or `Sztab` in Polish): check `list_channels`, active and archived. Create the channel with the 12 `channelMembers` and the **Jarvis Lead** ID as `leadAgentId`. Start the channel instructions with `channelMarker`, then add: "The lead gives each job a task ID in TASKS.md, hands it to one specialist (at most 3 at once), routes the result to Quality Control (SENTINEL) before the owner sees it, and keeps everything in the jarvis-workspace folder."
+1. **Team channel** (`HQ`, or `Sztab` in Polish): check `list_channels`, active and archived. Create the channel with the 12 `channelMembers` and the **Team Lead** ID as `leadAgentId`. Start the channel instructions with `channelMarker`, then add: "The lead gives each job a task ID in TASKS.md, hands it to one specialist (at most 3 at once), routes the result to Quality Control (SENTINEL) before the owner sees it, and keeps everything in the jarvis-workspace folder."
    - If a channel with this marker exists, only add the missing members with `update_channel`. Report clashes or an archived channel to the owner.
 2. **Section `JARVIS Workspace`:** use `list_sections`, create the section if missing and place the new profiles with `assign_agent_section`. Keep the owner's manual reordering on a resumed install.
 3. **Backdrop `Black Dots`:** if `openbot.set_backdrop` is available and the owner has no custom backdrop to keep, call it with:
@@ -57,6 +57,6 @@ The owner starts the install with a chat request, for example: *"Install this pl
    Record `Black Dots` in `registry.json` (`backdrop`). Without the tool, point the owner to `appearance/README.md` for the manual video upload (`Black Dots.mp4`).
 4. **Readiness test (no cost, nothing external):**
    - Re-read `list_agents`, the profile skills and the channel members.
-   - Ask **Jarvis Lead** to hand a safe trial task to **Marketing**: one draft post for the fictional café Kłos (one call to action, `humanizer-pl` or `workspace-humanizer` check with 0 blockers, saved in `output/DEMO-01/`). Then **Quality Control** writes `pass` in `evidence/DEMO-01/verify.md`, runs `tools/receipt.py DEMO-01 --file ...` and closes the task in `TASKS.md`.
+   - Ask **Team Lead** to hand a safe trial task to **Marketing**: one draft post for the fictional café Kłos (one call to action, `humanizer-pl` or `workspace-humanizer` check with 0 blockers, saved in `output/DEMO-01/`). Then **Quality Control** writes `pass` in `evidence/DEMO-01/verify.md`, runs `tools/receipt.py DEMO-01 --file ...` and closes the task in `TASKS.md`.
    - Then run `py -3 "<Shared>/jarvis-workspace/tools/check.py"` and `task.py check` again.
 5. **Final report:** give the path `<Shared>/jarvis-workspace`, the folder status, the 16 profiles, skills, channel, section, backdrop, the readiness test result and any missing tools or providers. Only after a successful test, ask whether the owner wants the optional **Web Studio pack** (5 agents for a website and shop studio: `BRIEF`, `FRAME`, `CRAFT`, `STACK`, `LAUNCH`) from `optionalPacks` in `manifest.json`, or other roles from `OPTIONAL_AGENT.md`. Create pack agents only after a clear yes, following `packs/web-studio/README.md`.

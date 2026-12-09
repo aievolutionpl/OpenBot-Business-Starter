@@ -7,7 +7,7 @@ Every task, project file, result, piece of evidence and approval lives inside th
 - verification evidence: `evidence/<task-ID>/`
 - owner approvals: `approvals/`
 
-**Jarvis Lead (`JARVIS`)** gives each task a unique ID and names one owner per task and per file. A hand-off describes the working scope. It never counts as approval for external actions.
+**Team Lead (`JARVIS`)** gives each task a unique ID and names one owner per task and per file. A hand-off describes the working scope. It never counts as approval for external actions.
 
 ```json
 {

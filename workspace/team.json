@@ -7,7 +7,7 @@
     {
       "id": "jarvis",
       "order": 1,
-      "name": "Jarvis Lead",
+      "name": "Team Lead",
       "code": "JARVIS",
       "title": "Runs the shift. Plans work and signs off results",
       "kind": "team",
@@ -328,7 +328,7 @@
     {
       "id": "image-gemini",
       "order": 15,
-      "name": "IMAGE GEMINI",
+      "name": "Image Gemini",
       "code": "IMAGE-GEMINI",
       "title": "Image tool · Gemini",
       "kind": "image-tool",
@@ -349,7 +349,7 @@
     {
       "id": "image-gpt",
       "order": 16,
-      "name": "IMAGE GPT",
+      "name": "Image GPT",
       "code": "IMAGE-GPT",
       "title": "Image tool · GPT Image",
       "kind": "image-tool",

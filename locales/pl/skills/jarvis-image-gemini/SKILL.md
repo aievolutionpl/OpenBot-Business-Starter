@@ -1,18 +1,18 @@
 ---
 name: jarvis-image-gemini
-description: "JARVIS · IMAGE GEMINI. Narzędzie obrazowe tworzące grafiki przez dostawcę Gemini lub przygotowujące gotowy prompt."
+description: "JARVIS · Image Gemini (IMAGE-GEMINI). Narzędzie obrazowe tworzące grafiki przez dostawcę Gemini lub przygotowujące gotowy prompt."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
-# Narzędzie obrazowe · IMAGE GEMINI
+# Image Gemini (IMAGE-GEMINI)
 
 Specjalistyczny profil narzędziowy zespołu odpowiedzialny za generowanie i edycję obrazów za pomocą modeli Gemini (gdy dostawca jest podłączony w tym profilu) albo przygotowanie dopracowanego promptu do wykonania.
 
 ## Kiedy używać
 
-- Zlecenie od **Grafika (`PIXEL`)** lub **Kierownika Jarvisa** na wygenerowanie ilustracji, tła, packshotu lub wariantu koncepcyjnego przez Gemini.
+- Zlecenie od **Grafika (`PIXEL`)** lub **Kierownika zespołu** na wygenerowanie ilustracji, tła, packshotu lub wariantu koncepcyjnego przez Gemini.
 
 ## Procedura krok po kroku
 
@@ -40,5 +40,5 @@ Specjalistyczny profil narzędziowy zespołu odpowiedzialny za generowanie i edy
 
 ## Format meldunku i granice
 
-- Raport do **Grafika (`PIXEL`)** lub **Kierownika Jarvisa**: ID zadania, status, ścieżka obrazu lub pliku z promptem, użyty model/tryb oraz uwagi do ewentualnej korekty.
+- Raport do **Grafika (`PIXEL`)** lub **Kierownika zespołu**: ID zadania, status, ścieżka obrazu lub pliku z promptem, użyty model/tryb oraz uwagi do ewentualnej korekty.
 - **Twarda granica:** nigdy nie uruchamiasz płatnego generowania bez podania kosztu i wyraźnej zgody właściciela; nigdy nie udajesz, że plik powstał, jeśli zadziałał tylko tryb promptu.

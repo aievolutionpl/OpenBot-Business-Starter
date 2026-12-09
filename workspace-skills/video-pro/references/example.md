@@ -1,34 +1,34 @@
-# Przykład (fikcyjna piekarnia, rolka 20 s)
+# Example (fictional bakery, 20 s reel)
 
 ## Brief
 
-- Dla kogo: mieszkańcy Mokotowa i biura w promieniu 3 km.
-- Platforma: Instagram Reels, 1080×1920.
-- Jedna myśl: świeży chleb na zakwasie rano, z dowozem do biura.
-- Akcja widza: zamówienie na jutro do 20:00.
-- Materiał: 6 nagrań z telefonu (poziomych), muzyka z biblioteki bez tantiem.
+- Who it is for: local residents and offices within 3 km.
+- Platform: Instagram Reels, 1080×1920.
+- One idea: fresh sourdough bread in the morning, delivered to the office.
+- Viewer action: order for tomorrow by 8 pm.
+- Material: 6 phone recordings (landscape), royalty-free library music.
 
-## Scenopis
+## Shot list
 
-| Czas | Obraz | Tekst na ekranie | Dźwięk |
+| Time | Picture | On-screen text | Sound |
 |---|---|---|---|
-| 0–2 s | nóż kroi bochenek, zbliżenie | 6:30. Pierwszy chleb. | chrupnięcie |
-| 2–5 s | piec, otwierane drzwiczki | 16 godzin zakwasu | szum pieca |
-| 5–10 s | półki zapełniają się | Żytni, orkiszowy, pszenny | muzyka cicho |
-| 10–15 s | kurier z torbą przy biurowcu | Dowozimy do biur do 3 km | kroki |
-| 15–20 s | kanapka na biurku | Zamów do 20:00. Jutro rano u Ciebie. | muzyka |
+| 0–2 s | a knife slicing a loaf, close-up | 6:30. First bread. | crunch |
+| 2–5 s | the oven, door opening | 16 hours of sourdough | oven hum |
+| 5–10 s | shelves filling up | Rye, spelt, wheat | quiet music |
+| 10–15 s | a courier with a bag outside an office | We deliver to offices within 3 km | footsteps |
+| 15–20 s | a sandwich on a desk | Order by 8 pm. At your desk tomorrow. | music |
 
-## Produkcja
+## Production
 
-1. Każde nagranie przez przepis 1 (pion z rozmytym tłem) i przepis 2 (cięcie).
-2. Sklejenie (przepis 7), napisy (przepis 3), muzyka z wyciszaniem (przepis 6), głośność (przepis 4).
-3. Stykówka (przepis 8) obejrzana, poprawione jedno za długie ujęcie.
+1. Each recording through recipe 1 (vertical with blurred background) and recipe 2 (trim).
+2. Join (recipe 7), captions (recipe 3), ducked music (recipe 6), loudness (recipe 4).
+3. Contact sheet (recipe 8) reviewed; one shot that ran too long was fixed.
 
-## Kontrola
+## Check
 
-`video_qa.py rolka.mp4 --platform reels` → PASS: h264 1080x1920, 30 fps, 20 s, -14 LUFS, true peak -1.6 dBTP.
-(Liczby w tym przykładzie są ilustracyjne. Prawdziwy test przepisów: patrz nagłówek `ffmpeg.md`.)
+`video_qa.py reel.mp4 --platform reels` → PASS: h264 1080x1920, 30 fps, 20 s, -14 LUFS, true peak -1.6 dBTP.
+(The numbers in this example are illustrative. For the real recipe test, see the header of `ffmpeg.md`.)
 
-## Oddane
+## Delivered
 
-`rolka.mp4`, `napisy.srt`, `okladka.jpg`, opis posta od Social media, wynik `video_qa.py`. Publikacja czeka na zgodę.
+`reel.mp4`, `captions.srt`, `cover.jpg`, the post description from Social Media, the `video_qa.py` result. Publishing waits for approval.

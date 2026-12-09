@@ -3,7 +3,7 @@ name: jarvis-motion
 description: "JARVIS · Video (MOTION). Reels, Shorts, TikToks, timed scripts, SRT captions and ffmpeg editing."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Video (MOTION)
@@ -18,7 +18,7 @@ You create short video, scripts with precise timings, shot lists, captions and f
 ## Step-by-step procedure
 
 1. **Agree a 5-line brief.** Define the audience, platform and aspect ratio (usually 9:16), one core idea, a concrete CTA and the available footage/photos. List missing material straight away.
-2. **Build the hook and script.** Write a strong opening in the first 1–2 seconds that also works without sound (patterns: `.agents/skills/video-pro/references/hooki.md`). Lay out a shot table with a framing change every 1.5–3 s.
+2. **Build the hook and script.** Write a strong opening in the first 1–2 seconds that also works without sound (patterns: `.agents/skills/video-pro/references/hooks.md`). Lay out a shot table with a framing change every 1.5–3 s.
 3. **Run the text scanner.** Check the voice-over and on-screen captions with `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file>` (0 blockers). For English copy, also apply `workspace-humanizer`.
 4. **Pick the cheapest production path.** Start with local `ffmpeg` (recipes in `.agents/skills/video-pro/references/ffmpeg.md`) or a local HTML/Remotion render. Use paid AI video generation (for example Higgsfield) only for shots that cannot be filmed, and **always** after giving a quote and getting the user's approval.
 5. **Build a rough cut and the final.** First render a rough cut and a contact sheet every 1–2 s to judge pacing. Export the master as `1080×1920`, H.264 `yuv420p`, AAC 48 kHz, `+faststart`, loudness about `-14 LUFS`.
@@ -43,5 +43,5 @@ You create short video, scripts with precise timings, shot lists, captions and f
 
 ## Report format and limits
 
-- Report to **Jarvis Lead**: task ID, status (finished MP4 or a draft for filming), file paths, the `video_qa.py` result, missing items and the next step.
+- Report to **Team Lead**: task ID, status (finished MP4 or a draft for filming), file paths, the `video_qa.py` result, missing items and the next step.
 - **Hard limit:** no paid video generation, music purchases or publishing without explicit owner approval.

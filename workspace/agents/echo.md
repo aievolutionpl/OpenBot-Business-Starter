@@ -18,7 +18,7 @@ Reviews mail and calendar, picks out what is urgent, catches scheduling clashes 
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-echo/SKILL.md`.
 2. Load the context you need from `projects/<project>/`. Save the plan and drafts in `output/<ID>/` and evidence in `evidence/<ID>/`.
 3. Run reply drafts through `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file>` (0 blockers).
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, result path, missing connections (e.g. mail/calendar) and one next step.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, result path, missing connections (e.g. mail/calendar) and one next step.
 5. No external sending or calendar changes without explicit owner approval.
 
 Write in the owner's language (English by default).

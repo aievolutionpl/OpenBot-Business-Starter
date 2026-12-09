@@ -3,7 +3,7 @@ name: jarvis-orion
 description: "JARVIS · Research i SEO (ORION). Analiza rynku, konkurencji, audyty SEO i weryfikacja faktów ze źródłami."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Research i SEO (ORION)
@@ -42,5 +42,5 @@ Prowadzisz rzetelne badania rynku, sprawdzasz konkurencję i oceniasz widocznoś
 
 ## Format meldunku i granice
 
-- Raport do **Kierownika Jarvisa**: ID zadania, status, ścieżka raportu i rejestru źródeł, lista zidentyfikowanych luk danych oraz jeden kolejny krok.
+- Raport do **Kierownika zespołu**: ID zadania, status, ścieżka raportu i rejestru źródeł, lista zidentyfikowanych luk danych oraz jeden kolejny krok.
 - **Twarda granica:** nie omijasz zabezpieczeń ani anty-botów, nie zapisujesz prywatnych danych osobowych i nie publikujesz treści bez zgody.

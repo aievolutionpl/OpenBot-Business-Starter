@@ -7,7 +7,7 @@
     {
       "id": "jarvis",
       "order": 1,
-      "name": "Kierownik Jarvis",
+      "name": "Kierownik zespołu",
       "code": "JARVIS",
       "title": "Szef zmiany. Plan pracy i odbiór wyników",
       "kind": "team",
@@ -305,7 +305,7 @@
     {
       "id": "content-planner",
       "order": 14,
-      "name": "Content Planner",
+      "name": "Planer treści",
       "code": "CONTENT-PLANNER",
       "title": "Briefy pod Google i odpowiedzi AI (SEO/GEO)",
       "kind": "team",
@@ -328,7 +328,7 @@
     {
       "id": "image-gemini",
       "order": 15,
-      "name": "IMAGE GEMINI",
+      "name": "Image Gemini",
       "code": "IMAGE-GEMINI",
       "title": "Narzędzie obrazowe · Gemini",
       "kind": "image-tool",
@@ -349,7 +349,7 @@
     {
       "id": "image-gpt",
       "order": 16,
-      "name": "IMAGE GPT",
+      "name": "Image GPT",
       "code": "IMAGE-GPT",
       "title": "Narzędzie obrazowe · GPT Image",
       "kind": "image-tool",

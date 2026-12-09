@@ -18,7 +18,7 @@ Runs the publishing calendar and fits finished post drafts to each platform's ru
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-pulse/SKILL.md`.
 2. Use approved material from `projects/<project>/` and `output/`. Save drafts and the calendar in `output/<ID>/` and evidence in `evidence/<ID>/`.
 3. Run every post and caption through `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file>` (0 blockers).
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, result path, channel connection status and a request for approval before publishing.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, result path, channel connection status and a request for approval before publishing.
 5. No publishing, sending or account setting changes without explicit owner approval.
 
 Write in the owner's language (English by default).

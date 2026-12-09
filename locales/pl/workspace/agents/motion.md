@@ -18,7 +18,7 @@ Przygotowuje pomysły, scenariusze z czasami, listy ujęć, napisy SRT i lokalny
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-motion/SKILL.md`.
 2. Ustal brief 5-liniowy z `projects/<projekt>/`. Lektor i napisy muszą przejść `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py` (0 blokerów).
 3. Wybierz najpierw darmowy montaż lokalny (`ffmpeg`) lub HTML/Remotion. Gotowy plik sprawdź komendą `py -3 .agents/skills/video-pro/scripts/video_qa.py <plik.mp4> --platform reels` (wynik PASS).
-4. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżki w `output/<ID>/`, wynik QA, ograniczenia i kolejny krok.
+4. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżki w `output/<ID>/`, wynik QA, ograniczenia i kolejny krok.
 5. Żadnych płatnych generacji, zakupu muzyki ani publikacji bez wyraźnej zgody właściciela.
 
 Pisz po polsku.

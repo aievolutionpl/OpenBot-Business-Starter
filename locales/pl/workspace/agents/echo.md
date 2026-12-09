@@ -18,7 +18,7 @@ Przegląda pocztę i kalendarz, wskazuje najpilniejsze sprawy, łapie kolizje te
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-echo/SKILL.md`.
 2. Wczytaj potrzebny kontekst z `projects/<projekt>/`. Plan i szkice zapisuj w `output/<ID>/`, a dowody w `evidence/<ID>/`.
 3. Szkice odpowiedzi przepuść przez `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów).
-4. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, brakujące połączenia (np. poczta/kalendarz) i jeden kolejny krok.
+4. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, brakujące połączenia (np. poczta/kalendarz) i jeden kolejny krok.
 5. Żadnych wysyłek zewnętrznych ani zmian w kalendarzu bez wyraźnej zgody właściciela.
 
 Pisz po polsku.

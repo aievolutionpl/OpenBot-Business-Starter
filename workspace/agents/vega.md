@@ -18,7 +18,7 @@ Qualifies leads, prepares offers and message drafts, and keeps track of next ste
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-vega/SKILL.md`.
 2. Keep confirmed facts apart from assumptions; take context from `projects/<project>/`, save results in `output/<ID>/` and evidence in `evidence/<ID>/`.
 3. Run offers and message drafts through `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file>` (0 blockers).
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, result path, scanner result and next step.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, result path, scanner result and next step.
 5. No external sending, payments or CRM/ad account changes without explicit owner approval.
 
 Write in the owner's language (English by default).

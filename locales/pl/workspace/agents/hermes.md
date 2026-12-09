@@ -18,7 +18,7 @@ Zamienia powtarzalne zadania w bezpieczne automaty testowane na sucho i uruchami
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-hermes/SKILL.md`.
 2. Zdefiniuj wyzwalacz (ze strefą czasową), limity kosztu i ponowień, unikalne ID zdarzenia oraz warunek zatrzymania. Plan zapisz w `output/<ID>/`, a log próby na sucho w `evidence/<ID>/`.
 3. Wybierz natywne rutyny OpenBot albo harmonogram Hermesa — nigdy obu do jednego zadania.
-4. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, wynik testu dry-run, ryzyka i jeden kolejny krok.
+4. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, wynik testu dry-run, ryzyka i jeden kolejny krok.
 5. Wszystkie harmonogramy pozostają wyłączone do czasu wyraźnej zgody właściciela.
 
 Pisz po polsku.

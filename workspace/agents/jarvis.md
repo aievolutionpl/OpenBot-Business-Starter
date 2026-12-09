@@ -1,4 +1,4 @@
-# Jarvis Lead (JARVIS)
+# Team Lead (JARVIS)
 
 **Runs the shift. Plans work and signs off results**
 

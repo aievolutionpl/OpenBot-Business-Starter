@@ -196,23 +196,35 @@ def validate(include_claude=False, lang="en"):
     for rel, src_path in role_files.items():
         file_map[f"skills/{rel}"] = src_path.read_bytes()
 
+    ws_skill_files = dict(iter_tree_files(ws_skills_root))
+    ws_skill_data = {rel: src_path.read_bytes() for rel, src_path in ws_skill_files.items()}
+
     # Language overlays: every translated file must replace an existing English file.
     overlays = {}
     for code in LANGUAGES[1:]:
         locale_root = checked_path(PACKAGE, f"{manifest.get('localesDir', 'locales')}/{code}")
-        pairs = {"workspace": ("", ws_files), "skills": ("skills/", role_files)}
+        pairs = {
+            "workspace": ("", ws_files),
+            "skills": ("skills/", role_files),
+            "workspace-skills": (None, ws_skill_files),
+        }
         count = 0
         for folder, (prefix, base) in pairs.items():
+            folder_root = locale_root / folder
+            if folder == "workspace-skills" and not folder_root.exists():
+                continue
             for rel, src_path in iter_tree_files(checked_path(locale_root, folder)):
                 if rel not in base:
                     raise ValueError(f"{code} overlay file has no English original: {folder}/{rel}")
                 count += 1
                 if code == lang:
-                    file_map[prefix + rel] = src_path.read_bytes()
+                    if prefix is None:
+                        ws_skill_data[rel] = src_path.read_bytes()
+                    else:
+                        file_map[prefix + rel] = src_path.read_bytes()
         overlays[code] = count
 
-    for rel, src_path in iter_tree_files(ws_skills_root):
-        data = src_path.read_bytes()
+    for rel, data in ws_skill_data.items():
         file_map[f".agents/skills/{rel}"] = data
         if include_claude:
             file_map[f".claude/skills/{rel}"] = data

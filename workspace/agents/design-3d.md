@@ -18,7 +18,7 @@ Creates 3D animations, icons, characters and scenes; checks geometry, materials,
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-design-3d/SKILL.md`.
 2. Check whether Blender, Blender MCP or Three.js tools are available. If not, prepare a spec and report the exact missing tool.
 3. Save the model, export and preview render in `output/<ID>/`, and the reopen and scale check in `evidence/<ID>/`.
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, export and preview paths, limits and next step.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, export and preview paths, limits and next step.
 5. No paid 3D services or publishing without explicit owner approval.
 
 Write in the owner's language (English by default).

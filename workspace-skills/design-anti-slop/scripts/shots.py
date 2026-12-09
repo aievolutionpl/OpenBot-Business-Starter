@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""shots.py - zrzuty strony w 3 szerokosciach (1440, 768, 390).
+"""shots.py - page screenshots at 3 widths (1440, 768, 390).
 
-Uzycie:
-  py -3 shots.py strona.html  folder_wyjscia  [--full]
-  py -3 shots.py http://127.0.0.1:4173  folder_wyjscia
-Wynik: folder_wyjscia/desktop-1440.png, tablet-768.png, mobile-390.png
-       oraz raport: czy strona ma poziomy scroll (tekst wychodzi poza ekran).
+Usage:
+  py -3 shots.py page.html  output_folder  [--full]
+  py -3 shots.py http://127.0.0.1:4173  output_folder
+Result: output_folder/desktop-1440.png, tablet-768.png, mobile-390.png
+        plus a report: does the page scroll horizontally (content wider than the screen).
 
-Silnik: Python Playwright z zainstalowanym Chrome albo Edge (channel), bez pobierania przegladarek.
-Nic nie wysyla do sieci poza adresem, ktory podasz.
+Engine: Python Playwright with an installed Chrome or Edge (channel), no browser downloads.
+Sends nothing to the network beyond the address you give.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def main() -> int:
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        print("BLOCKED: brak pakietu playwright (py -3 -m pip install playwright).")
+        print("BLOCKED: the playwright package is missing (py -3 -m pip install playwright).")
         return 3
     out.mkdir(parents=True, exist_ok=True)
     problems = 0
@@ -43,7 +43,7 @@ def main() -> int:
             except Exception:
                 continue
         if browser is None:
-            print("BLOCKED: Playwright nie uruchomil Chrome, Edge ani Chromium.")
+            print("BLOCKED: Playwright could not start Chrome, Edge or Chromium.")
             return 3
         for name, w, h, mobile in SIZES:
             ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
@@ -57,11 +57,11 @@ def main() -> int:
             broken_img = page.evaluate("[...document.images].filter(i => i.complete && i.naturalWidth === 0).length")
             note = []
             if overflow > 1:
-                note.append(f"POZIOMY SCROLL +{overflow}px")
+                note.append(f"HORIZONTAL SCROLL +{overflow}px")
                 problems += 1
             if broken_img:
-                note.append(f"brak obrazkow: {broken_img}")
-            print(f"{name}: OK  {png}  {'; '.join(note) if note else 'bez przelewania'}")
+                note.append(f"missing images: {broken_img}")
+            print(f"{name}: OK  {png}  {'; '.join(note) if note else 'no overflow'}")
             ctx.close()
         browser.close()
     return 1 if problems else 0

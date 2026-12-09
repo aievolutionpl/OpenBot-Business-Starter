@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/readme/hero.pl.png" alt="OpenBot Business Starter: jeden link, cała firma AI. 16 agentów + 5 opcjonalnych, 74 skille, bramka jakości." width="100%"></p>
 
-<p align="center"><a href="README.md">English</a> · <b>Polski</b></p>
+<p align="center"><a href="README.md"><img alt="English description: read in English" src="assets/readme/buttons/read-english.svg" height="40"></a></p>
 
 <h1 align="center">OpenBot Business Starter</h1>
 
@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://openbot.run"><img alt="Dla OpenBot" src="assets/readme/badges/openbot.pl.svg"></a>
-  <a href="CHANGELOG.md"><img alt="Wersja 1.2.2" src="assets/readme/badges/version.pl.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Wersja 1.3.0" src="assets/readme/badges/version.pl.svg"></a>
   <img alt="16 agentów + 5 opcjonalnych" src="assets/readme/badges/agents.pl.svg">
   <img alt="74 skille" src="assets/readme/badges/skills.pl.svg">
   <img alt="Języki EN i PL" src="assets/readme/badges/languages.pl.svg">
@@ -55,7 +55,7 @@ Zachowaj moje istniejące pliki i profile. Żadnych harmonogramów ani płatnych
 1. **Bezpieczny podgląd.** Agent klonuje repo do swojego workspace'u i uruchamia `install_files.py --shared "<Shared>" --lang pl` na sucho. Nic jeszcze nie jest zapisywane.
 2. **Wspólny folder.** Z `--apply` (i `--claude`, jeśli używasz też Claude Code) tworzy `jarvis-workspace`: strukturę folderów, pamięć, 9 narzędzi CLI, dashboard i wszystkie **74 skille** (21 playbooków ról + 50 skilli procesowych + 3 skanery QA).
 3. **16 agentów OpenBot.** Tworzy brakujące profile (istniejące rozpoznaje po `marker`), wgrywa portrety, podpina skille, zakłada kanał **Sztab** (12 ról głównych) i sekcję **JARVIS Workspace** oraz ustawia tło **Black Dots**.
-4. **Test gotowości.** **Kierownik Jarvis** zleca **Marketingowi** bezpieczne zadanie próbne (szkic posta dla fikcyjnej kawiarni Kłos). **Kontrola jakości** sprawdza je skanerem tekstu i zamyka paragonem. Dostajesz raport z dowodami.
+4. **Test gotowości.** **Kierownik zespołu** zleca **Marketingowi** bezpieczne zadanie próbne (szkic posta dla fikcyjnej kawiarni Kłos). **Kontrola jakości** sprawdza je skanerem tekstu i zamyka paragonem. Dostajesz raport z dowodami.
 
 <details>
 <summary><b>Instalacja samych plików z terminala</b></summary>
@@ -82,7 +82,7 @@ Każdy agent ma portret w [assets/avatars/](assets/avatars/), kartę roli w [loc
 
 | | Agent | Czym się zajmuje | Playbook i skanery |
 | :---: | --- | --- | --- |
-| <img src="assets/avatars/jarvis.png" alt="Kierownik Jarvis" width="52"> | **Kierownik Jarvis**<br>`JARVIS` | Prowadzi zmianę. Zamienia Twój cel na zadania w `TASKS.md`, deleguje (maks. 3 naraz) i oddaje wyniki po QA. | `jarvis-jarvis` · `workspace-coordinate` |
+| <img src="assets/avatars/jarvis.png" alt="Kierownik zespołu" width="52"> | **Kierownik zespołu**<br>`JARVIS` | Prowadzi zmianę. Zamienia Twój cel na zadania w `TASKS.md`, deleguje (maks. 3 naraz) i oddaje wyniki po QA. | `jarvis-jarvis` · `workspace-coordinate` |
 | <img src="assets/avatars/atlas.png" alt="Programista" width="52"> | **Programista**<br>`ATLAS` | Aplikacje, strony, skrypty, integracje, testy i naprawy CI. | `jarvis-atlas` · `design-anti-slop` |
 | <img src="assets/avatars/nova.png" alt="Marketing" width="52"> | **Marketing**<br>`NOVA` | Przekaz marki, teksty, posty, newslettery i kampanie oparte na potwierdzonych faktach. | `jarvis-nova` · `humanizer-pl` · `workspace-humanizer` |
 | <img src="assets/avatars/pixel.png" alt="Grafik" width="52"> | **Grafik**<br>`PIXEL` | Miniatury, kreacje reklamowe, banery, materiały marki i wizualne QA (wynik min. 75/100). | `jarvis-pixel` · `design-anti-slop` |
@@ -100,9 +100,9 @@ Każdy agent ma portret w [assets/avatars/](assets/avatars/), kartę roli w [loc
 | | Agent | Czym się zajmuje | Playbook |
 | :---: | --- | --- | --- |
 | <img src="assets/avatars/design-3d.png" alt="Projektant 3D" width="52"> | **Projektant 3D**<br>`DESIGN-3D` | Filmy, ikony, postacie i sceny 3D (Blender, GLB, STL) z kontrolą geometrii i renderami podglądu. | `jarvis-design-3d` |
-| <img src="assets/avatars/content-planner.png" alt="Content Planner" width="52"> | **Content Planner**<br>`CONTENT-PLANNER` | Briefy treści pod Google i odpowiedzi AI (SEO/GEO) z fraz lub Search Console. | `jarvis-content-planner` |
-| <img src="assets/avatars/image-gemini.png" alt="IMAGE GEMINI" width="52"> | **IMAGE GEMINI**<br>`IMAGE-GEMINI` | Narzędzie obrazowe na Gemini. Zwraca obraz albo gotowy prompt i status, gdy generator nie jest podłączony. | `jarvis-image-gemini` |
-| <img src="assets/avatars/image-gpt.png" alt="IMAGE GPT" width="52"> | **IMAGE GPT**<br>`IMAGE-GPT` | Narzędzie obrazowe na GPT Image. Zwraca obraz albo gotowy prompt i status, gdy generator nie jest podłączony. | `jarvis-image-gpt` |
+| <img src="assets/avatars/content-planner.png" alt="Planer treści" width="52"> | **Planer treści**<br>`CONTENT-PLANNER` | Briefy treści pod Google i odpowiedzi AI (SEO/GEO) z fraz lub Search Console. | `jarvis-content-planner` |
+| <img src="assets/avatars/image-gemini.png" alt="Image Gemini" width="52"> | **Image Gemini**<br>`IMAGE-GEMINI` | Narzędzie obrazowe na Gemini. Zwraca obraz albo gotowy prompt i status, gdy generator nie jest podłączony. | `jarvis-image-gemini` |
+| <img src="assets/avatars/image-gpt.png" alt="Image GPT" width="52"> | **Image GPT**<br>`IMAGE-GPT` | Narzędzie obrazowe na GPT Image. Zwraca obraz albo gotowy prompt i status, gdy generator nie jest podłączony. | `jarvis-image-gpt` |
 
 ### Opcjonalny pakiet Web Studio (5, tworzony tylko na Twoją prośbę)
 
@@ -166,7 +166,7 @@ Wszystkie korzystają wyłącznie z biblioteki standardowej Pythona.
 
 ## Przepływ pracy i bramka jakości
 
-<p align="center"><img src="assets/readme/workflow.pl.svg" alt="Przepływ od Kierownika Jarvisa przez specjalistów do Kontroli jakości" width="100%"></p>
+<p align="center"><img src="assets/readme/workflow.pl.svg" alt="Przepływ od Kierownika zespołu przez specjalistów do Kontroli jakości" width="100%"></p>
 
 Zanim **Kontrola jakości (`SENTINEL`)** przepuści pracę do Ciebie, przechodzi ona przez automatyczne skanery z [workspace-skills/](workspace-skills/):
 
@@ -230,7 +230,7 @@ Po instalacji wypróbuj bezpieczne zadanie, bez kosztów i bez wysyłania czegok
 ## Zasady bezpieczeństwa
 
 1. Żaden agent nie publikuje, nie wysyła maili, nie wdraża na produkcję, nie usuwa plików i nie uruchamia harmonogramów bez Twojej wyraźnej zgody w czacie.
-2. Płatne generowanie obrazów i wideo wymaga najpierw wyceny i Twojej zgody. `IMAGE GEMINI` i `IMAGE GPT` mówią otwarcie, gdy zwracają tylko prompt.
+2. Płatne generowanie obrazów i wideo wymaga najpierw wyceny i Twojej zgody. `Image Gemini` i `Image GPT` mówią otwarcie, gdy zwracają tylko prompt.
 3. Hasła, tokeny i dane osobowe klientów nie trafiają do `jarvis-workspace` (ich miejsce to bezpieczne ustawienia OpenBot).
 
 ---

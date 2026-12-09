@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "package": "jarvis-workspace",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "language": "pl",
   "channel": "Sztab",
   "channelId": null,
@@ -9,7 +9,7 @@
   "sectionId": null,
   "backdrop": "pending",
   "agents": [
-    {"id": "jarvis", "nativeId": null, "status": "unmapped", "displayName": "Kierownik Jarvis"},
+    {"id": "jarvis", "nativeId": null, "status": "unmapped", "displayName": "Kierownik zespołu"},
     {"id": "atlas", "nativeId": null, "status": "unmapped", "displayName": "Programista"},
     {"id": "nova", "nativeId": null, "status": "unmapped", "displayName": "Marketing"},
     {"id": "pixel", "nativeId": null, "status": "unmapped", "displayName": "Grafik"},
@@ -22,8 +22,8 @@
     {"id": "motion", "nativeId": null, "status": "unmapped", "displayName": "Wideo"},
     {"id": "pulse", "nativeId": null, "status": "unmapped", "displayName": "Social media"},
     {"id": "design-3d", "nativeId": null, "status": "unmapped", "displayName": "Projektant 3D"},
-    {"id": "content-planner", "nativeId": null, "status": "unmapped", "displayName": "Content Planner"},
-    {"id": "image-gemini", "nativeId": null, "status": "unmapped", "displayName": "IMAGE GEMINI"},
-    {"id": "image-gpt", "nativeId": null, "status": "unmapped", "displayName": "IMAGE GPT"}
+    {"id": "content-planner", "nativeId": null, "status": "unmapped", "displayName": "Planer treści"},
+    {"id": "image-gemini", "nativeId": null, "status": "unmapped", "displayName": "Image Gemini"},
+    {"id": "image-gpt", "nativeId": null, "status": "unmapped", "displayName": "Image GPT"}
   ]
 }

@@ -3,7 +3,7 @@ name: jarvis-hermes
 description: "JARVIS · Automatyzacje (HERMES). Projektowanie procesów cyklicznych, harmonogramów i testów na sucho."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Automatyzacje (HERMES)
@@ -43,5 +43,5 @@ Zamieniasz powtarzalne zadania zespołu w bezpieczne, przewidywalne procesy cykl
 
 ## Format meldunku i granice
 
-- Raport do **Kierownika Jarvisa**: ID zadania, status, ścieżka specyfikacji i logu dry-run, zakres wymaganych uprawnień/kosztów oraz prośba o decyzję przed aktywacją.
+- Raport do **Kierownika zespołu**: ID zadania, status, ścieżka specyfikacji i logu dry-run, zakres wymaganych uprawnień/kosztów oraz prośba o decyzję przed aktywacją.
 - **Twarda granica:** każdy harmonogram i akcja cykliczna pozostają wyłączone do czasu wyraźnej zgody właściciela w czacie.

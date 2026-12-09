@@ -99,26 +99,6 @@ const SEARCH_SYNONYMS = {
   orchestration: ['lead', 'coordination', 'delegate', 'team', 'szef', 'koordynacja', 'plan', 'delegowanie', 'projekt', 'zespół', 'kampania']
 };
 
-const WORKFLOW_DESC_PL = {
-  'Weekday morning': 'Poranny przegląd dnia',
-  'New client brief': 'Nowy brief klienta',
-  'Website request': 'Zamówienie strony lub aplikacji',
-  'Weekly content': 'Tygodniowy pakiet treści',
-  'CI failure': 'Naprawa błędu w CI',
-  'Sales follow-up due': 'Follow-up sprzedażowy',
-  'Monthly reporting': 'Raport miesięczny KPI'
-};
-
-const WORKFLOW_RESULT_PL = {
-  'Inbox, calendar, AI radar, three priorities': 'Przegląd poczty, kalendarza i trzy priorytety dnia',
-  'Source-backed client brain, campaign draft': 'Uporządkowana wiedza o kliencie i szkic kampanii',
-  'Tested branch, SEO audit, preview': 'Sprawdzony kod, audyt SEO i podgląd projektu',
-  'Platform-ready drafts and review': 'Gotowe szkice pod platformy po kontroli jakości',
-  'Reproduction, patch proposal, regression evidence': 'Reprodukcja problemu, poprawka i dowód testów',
-  'Draft message, no automatic sending': 'Szkic wiadomości bez automatycznej wysyłki',
-  'KPI report with definitions and source dates': 'Raport KPI ze źródłami i datami'
-};
-
 function stripDiacritics(str) {
   return String(str || '')
     .normalize('NFD')
@@ -357,9 +337,9 @@ function parseWorkflows(mdText, agentsByCode) {
     const cells = line.split('|').map((c) => c.trim()).filter((_, i, a) => i > 0 && i < a.length - 1);
     if (cells.length < 3 || cells[0].toLowerCase() === 'trigger') continue;
 
-    const trigger = WORKFLOW_DESC_PL[cells[0]] || cells[0];
+    const trigger = cells[0];
     const sequence = cells[1];
-    const resultDesc = WORKFLOW_RESULT_PL[cells[2]] || cells[2];
+    const resultDesc = cells[2];
 
     const stages = sequence.split('->').map((s) =>
       s
@@ -1119,14 +1099,14 @@ export async function scanWorkspace(companyDir) {
       if (a.id === primaryAgent.id) continue;
       const alreadyToPrimary = a.handoffsOut.some((h) => h.agentId === primaryAgent.id);
       if (!alreadyToPrimary) {
-        addHandoff(a.id, primaryAgent.id, 'Zakończenie zadania', 'Wynik zadania, dowód weryfikacji i kolejny krok');
+        addHandoff(a.id, primaryAgent.id, 'Task completion', 'Task result, verification evidence and next step');
       }
       if (qaAgent && a.id !== qaAgent.id && !a.handoffsOut.some((h) => h.agentId === qaAgent.id)) {
-        addHandoff(a.id, qaAgent.id, 'Kontrola przed oddaniem', 'Gotowy materiał do weryfikacji faktów i bezpieczeństwa');
+        addHandoff(a.id, qaAgent.id, 'Check before hand-off', 'Finished material for fact and safety review');
       }
     }
     if (qaAgent) {
-      addHandoff(primaryAgent.id, qaAgent.id, 'Odbiór prac zespołu', 'Zebrane wyniki specjalistów przed przekazaniem właścicielowi');
+      addHandoff(primaryAgent.id, qaAgent.id, 'Team sign-off', 'Collected specialist results before they go to the owner');
     }
   }
 

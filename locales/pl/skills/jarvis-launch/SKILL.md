@@ -3,7 +3,7 @@ name: jarvis-launch
 description: "JARVIS · Start i wydajność (LAUNCH). Lista startowa, SEO i szybkość. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Start i wydajność (LAUNCH)
@@ -43,5 +43,5 @@ Przepływ: BRIEF → FRAME → PIXEL (projekt) → CRAFT lub STACK → SENTINEL 
 
 ## Format meldunku i granice
 
-- Raportuj do **Kierownika Jarvisa**: ID zadania, status, ścieżki wyników w `output/<ID>/`, uruchomione testy i ich wynik, otwarte pytania i jeden kolejny krok.
+- Raportuj do **Kierownika zespołu**: ID zadania, status, ścieżki wyników w `output/<ID>/`, uruchomione testy i ich wynik, otwarte pytania i jeden kolejny krok.
 - **Twarda granica:** Bez zmian DNS, publikacji i zgłoszeń do Search Console bez wyraźnej zgody właściciela i blokady publikacji.

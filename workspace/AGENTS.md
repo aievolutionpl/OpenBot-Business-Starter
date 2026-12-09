@@ -16,7 +16,7 @@ Open only what the current task needs. Never load the whole folder at once.
 
 ## Working and safety rules
 
-- **One role per task, one writer per file.** The lead (`JARVIS`) issues a unique task ID with `tools/task.py` and coordinates dependencies.
+- **One role per task, one writer per file.** The Team Lead (`JARVIS`) issues a unique task ID with `tools/task.py` and coordinates dependencies.
 - **Paths:** briefs in `projects/<project>/`, results in `output/<ID>/`, evidence in `evidence/<ID>/`, approvals in `approvals/`.
 - **Quality control:** public work, code, graphics and video go through the matching scanner (`humanizer-pl`, `design-anti-slop`, `video-pro`) and an independent sign-off by **Quality Control (`SENTINEL`)**.
 - **Closing a task:** `done` requires `evidence/<ID>/verify.md` starting with `pass` and a positive receipt from `py -3 tools/receipt.py <ID> --file <artifact>`.

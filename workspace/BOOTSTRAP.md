@@ -4,7 +4,7 @@ This shared folder (`jarvis-workspace`) works for the 16 OpenBot profiles and al
 
 ## Pick a mode
 
-- **OpenBot (default team):** send requests to **Jarvis Lead** or the **HQ** channel. All 16 profiles have this folder in their allowed paths and share one task board.
+- **OpenBot (default team):** send requests to **Team Lead** or the **HQ** channel. All 16 profiles have this folder in their allowed paths and share one task board.
 - **Hermes Agent:** open this folder in Hermes, read [START_HERE.md](START_HERE.md), review `.agents/skills/`, and only then run `hermes skills trust` to enable the local skills.
 - **Codex, Cursor, OpenCode or Copilot:** open this folder as a project. These tools read [AGENTS.md](AGENTS.md) and discover `.agents/skills/` on their own.
 - **Claude Code:** if the installer ran with `--claude`, the skills were also copied to `.claude/skills/`, and [CLAUDE.md](CLAUDE.md) pulls in `@AGENTS.md`.

@@ -18,7 +18,7 @@ Checks the market, competitors and SEO; backs every number with a dated source a
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-orion/SKILL.md`.
 2. Load the context you need from `projects/<project>/`. Save results and the source log in `output/<ID>/` and evidence in `evidence/<ID>/`.
 3. Run outward-facing reports through `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file>` (0 blockers).
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, report path, data gaps and one next step.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, report path, data gaps and one next step.
 5. No external actions and no working around security blocks.
 
 Write in the owner's language (English by default).

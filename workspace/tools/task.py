@@ -37,7 +37,7 @@ LANG = {
         "cols": ["ID", "Cel", "Właściciel", "Termin", "Kryterium odbioru", "Status", "Zależy od", "Dowód", "Następny krok"],
         "status": {"proposed": "Propozycja", "assigned": "Przydzielone", "running": "W toku", "blocked": "Zablokowane",
                    "review": "Do kontroli", "approved": "Zatwierdzone", "done": "Zrobione", "cancelled": "Anulowane"},
-        "header": "# Tablica zadań\n\nProwadzona przez `tools/task.py` (Koordynator). Ręczne zmiany są dozwolone, ale zachowaj kolumny.\n\n",
+        "header": "# Tablica zadań\n\nProwadzona przez `tools/task.py` (Kierownik zespołu). Ręczne zmiany są dozwolone, ale zachowaj kolumny.\n\n",
         "none": "brak",
     },
 }

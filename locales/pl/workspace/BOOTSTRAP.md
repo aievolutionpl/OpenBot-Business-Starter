@@ -4,7 +4,7 @@ Ten wspólny folder (`jarvis-workspace`) jest gotowy nie tylko dla 16 profili Op
 
 ## Wybierz tryb pracy
 
-- **OpenBot (domyślny zespół):** kieruj zlecenia do **Kierownika Jarvisa** albo na kanał **Sztab**. Każdy z 16 profili ma ten folder w dozwolonych ścieżkach i korzysta ze wspólnej tablicy zadań.
+- **OpenBot (domyślny zespół):** kieruj zlecenia do **Kierownika zespołu** albo na kanał **Sztab**. Każdy z 16 profili ma ten folder w dozwolonych ścieżkach i korzysta ze wspólnej tablicy zadań.
 - **Hermes Agent:** otwórz ten katalog w Hermesie, przeczytaj [START_HERE.md](START_HERE.md), przejrzyj `.agents/skills/` i dopiero potem uruchom `hermes skills trust`, aby włączyć lokalne skille.
 - **Codex, Cursor, OpenCode lub Copilot:** otwórz ten folder jako projekt. Narzędzia automatycznie czytają [AGENTS.md](AGENTS.md) i odkrywają `.agents/skills/`.
 - **Claude Code:** jeśli instalator był uruchomiony z flagą `--claude`, skille zostały skopiowane również do `.claude/skills/`, a [CLAUDE.md](CLAUDE.md) automatycznie dołącza `@AGENTS.md`.

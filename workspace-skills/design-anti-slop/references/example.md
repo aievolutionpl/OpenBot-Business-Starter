@@ -1,22 +1,22 @@
-# Przykład (fikcyjna piekarnia, strona zamówień)
+# Example (fictional bakery, order page)
 
-## Wersja „slop” (`test-slop.html`)
+## The "slop" version (`test-slop.html`)
 
-Wycentrowane hero, etykieta „NOWOŚĆ · AI · 2026”, gradient fiolet → purpura w nagłówku „Odkryj przyszłość pracy”, przycisk „Zacznij teraz →”, trzy identyczne karty z emoji i lorem ipsum, font Inter, tło #0B0B0B.
+Centred hero, a "NEW · AI · 2026" label, a violet-to-purple gradient on the headline "Discover the future of work", a "Get started →" button, three identical cards with emoji and lorem ipsum, the Inter font, a #0B0B0B background.
 
-`design_slop_check.py`: 5 blokerów (szablon nr 1, slogan, lorem, brak charset, brak viewport), 12 uwag.
+`design_slop_check.py`: 5 blockers (template no. 1, slogan, lorem, no charset, no viewport), 12 warnings.
 
-## Plan przed poprawką
+## The plan before the fix
 
-- Cel: sąsiad z Mokotowa zamawia chleb na jutro w 20 sekund z telefonu.
-- Paleta: papier #EEF1EC, tusz #1D2B24, zieleń zakwasu #2F7D4F (akcent, tylko przycisk), biały na przycisku.
-- Typografia: Fraunces (szeryf z charakterem) do nagłówka i tekstu, nic więcej.
-- Układ: A (podział asymetryczny), na telefonie jedna kolumna.
-- Zasady: godzina i cena są w nagłówku; jeden przycisk; zero ozdobników.
+- Goal: a neighbour orders tomorrow's bread from a phone in 20 seconds.
+- Palette: paper #EEF1EC, ink #1D2B24, sourdough green #2F7D4F (accent, button only), white on the button.
+- Type: Fraunces (a serif with character) for headline and body, nothing else.
+- Layout: A (asymmetric split), one column on phones.
+- Rules: time and price sit in the headline; one button; no decoration.
 
-## Wersja poprawiona (`test-clean.html`)
+## The fixed version (`test-clean.html`)
 
-`design_slop_check.py`: 0 blokerów, 0 uwag.
-`shots.py`: trzy zrzuty, bez poziomego scrolla; zgłoszony brak `chleb.jpg` (w przykładzie celowo, w prawdziwym projekcie to bloker do uzupełnienia).
+`design_slop_check.py`: 0 blockers, 0 warnings.
+`shots.py`: three screenshots, no horizontal scroll; it reports the missing `bread.jpg` (on purpose in this example; in a real project that is a blocker to fix).
 
-Pierwsza wersja „czysta” miała dwa błędy widoczne dopiero na zrzucie: krzaki zamiast polskich liter i układ, który nie składał się na telefonie. Dlatego zrzuty są obowiązkowe.
+The first "clean" version had two faults that only the screenshots showed: garbled accented letters and a layout that did not collapse on phones. That is why screenshots are mandatory.

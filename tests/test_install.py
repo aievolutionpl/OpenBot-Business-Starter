@@ -141,6 +141,9 @@ class InstallTest(unittest.TestCase):
 
     def test_installed_workspace_tools_work(self):
         self.run_installer("--shared", self.shared, "--apply", "--summary-only")
+        english_video = (self.workspace / ".agents/skills/video-pro/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/hooks.md", english_video)
+        self.assertNotRegex(english_video, "[ąęłśżź]")
 
         def run_tool(rel_cmd):
             return subprocess.run(
@@ -334,7 +337,8 @@ class InstallTest(unittest.TestCase):
     def test_polish_overlay_matches_english_base(self):
         locale = PACKAGE / "locales" / "pl"
         orphans = []
-        for overlay_root, base_root in ((locale / "workspace", PACKAGE / "workspace"), (locale / "skills", PACKAGE / "skills")):
+        for overlay_root, base_root in ((locale / "workspace", PACKAGE / "workspace"), (locale / "skills", PACKAGE / "skills"),
+                                        (locale / "workspace-skills", PACKAGE / "workspace-skills")):
             for path in overlay_root.rglob("*"):
                 if path.is_file() and "__pycache__" not in path.parts:
                     if not (base_root / path.relative_to(overlay_root)).is_file():
@@ -349,6 +353,9 @@ class InstallTest(unittest.TestCase):
             self.assertTrue(pl["description"].startswith(agent["marker"]), agent["id"])
             self.assertLessEqual(len(pl["description"]), 2000)
             self.assertLessEqual(len(agent["description"]), 2000)
+            for text in (agent["name"], pl["name"], agent["description"], pl["description"]):
+                for stale in ("Jarvis Lead", "IMAGE GEMINI", "IMAGE GPT", "Koordynator"):
+                    self.assertNotIn(stale, text, agent["id"])
 
         for registry_path, lang in ((PACKAGE / "workspace/registry.json", "en"), (locale / "workspace/registry.json", "pl")):
             registry = json.loads(registry_path.read_text(encoding="utf-8"))
@@ -366,6 +373,9 @@ class InstallTest(unittest.TestCase):
         self.assertIn("Cel", tasks)
         registry = json.loads((self.workspace / "registry.json").read_text(encoding="utf-8"))
         self.assertEqual(registry["language"], "pl")
+        video_skill = (self.workspace / ".agents/skills/video-pro/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("hooks.md", video_skill)
+        self.assertRegex(video_skill, "[ąęłśżź]")
         for tool in (["tools/task.py", "check"], ["tools/check.py"]):
             res = subprocess.run([sys.executable, str(self.workspace / tool[0]), *tool[1:]], cwd=self.workspace,
                                  capture_output=True, text=True, encoding="utf-8")

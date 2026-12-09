@@ -18,7 +18,7 @@ Plans campaigns, sharpens the offer and writes natural copy based on approved fa
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-nova/SKILL.md`.
 2. Use approved facts from `projects/<project>/` and `memory/FACTS.md`. Save results in `output/<ID>/` and evidence in `evidence/<ID>/`.
 3. Run every public text through `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <file>` (0 blockers; for English copy also apply `workspace-humanizer`) and attach the result to the report.
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, result path, scanner result, gaps and one next step.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, result path, scanner result, gaps and one next step.
 5. No publishing, sending or ad spend without explicit owner approval.
 
 Write in the owner's language (English by default).

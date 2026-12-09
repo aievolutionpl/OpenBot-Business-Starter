@@ -35,7 +35,7 @@ Właściciel zaczyna instalację prośbą w czacie, np. *„Zainstaluj ten plugi
    - Zdublowany znacznik albo zajęta nazwa bez znacznika: zgłoś konflikt. Niezwiązanych profili nie ruszaj.
 2. **Brakujące profile** twórz pojedynczo przez `create_agent` z `name`, `title`, `description` z `i18n.pl` oraz `folders` = `<Shared>/jarvis-workspace`.
    - Role `kind: "team"` dziedziczą model agenta instalującego.
-   - Narzędzia obrazowe (`kind: "image-tool"`: IMAGE GEMINI i IMAGE GPT): sprawdź dostawcę z `providerHint` przez `list_models`. Jeśli jest i obsługuje obrazy, użyj go. Jeśli nie, utwórz profil na modelu instalującym w trybie szkicu promptów i zaznacz to w raporcie. Nie testuj płatnej generacji.
+   - Narzędzia obrazowe (`kind: "image-tool"`: Image Gemini i Image GPT): sprawdź dostawcę z `providerHint` przez `list_models`. Jeśli jest i obsługuje obrazy, użyj go. Jeśli nie, utwórz profil na modelu instalującym w trybie szkicu promptów i zaznacz to w raporcie. Nie testuj płatnej generacji.
    - Jako `initialMessage` podaj rolę z `manifest.json` i poproś agenta o przeczytanie `<Shared>/jarvis-workspace/START_HERE.md` oraz karty `agents/<id>.md`, a potem o potwierdzenie gotowości.
    - Zapisz `nativeId` każdego profilu w `<Shared>/jarvis-workspace/registry.json`. Przy wznowieniu dopisz folder współdzielony przez `add_agent_folders`, jeśli go brakuje.
 3. **Rejestracja i przypisanie skilli** (`list_local_skills`, `create_skill`, `install_local_skill`):
@@ -47,7 +47,7 @@ Właściciel zaczyna instalację prośbą w czacie, np. *„Zainstaluj ten plugi
 
 ## 3. Kanał, sekcja, tło i próba gotowości
 
-1. **Kanał `Sztab`:** sprawdź `list_channels` (aktywne i archiwalne). Utwórz kanał z 12 członkami z `channelMembers` i ID **Kierownika Jarvisa** jako `leadAgentId`. Instrukcje kanału zacznij od `channelMarker` i dodaj: „Koordynator nadaje numer zadania w TASKS.md, przekazuje pracę jednemu specjaliście (max 3 naraz), kieruje wynik do Kontroli jakości (SENTINEL), zanim zobaczy go właściciel, i trzyma wszystko w folderze jarvis-workspace.”
+1. **Kanał `Sztab`:** sprawdź `list_channels` (aktywne i archiwalne). Utwórz kanał z 12 członkami z `channelMembers` i ID **Kierownika zespołu** jako `leadAgentId`. Instrukcje kanału zacznij od `channelMarker` i dodaj: „Kierownik zespołu nadaje numer zadania w TASKS.md, przekazuje pracę jednemu specjaliście (max 3 naraz), kieruje wynik do Kontroli jakości (SENTINEL), zanim zobaczy go właściciel, i trzyma wszystko w folderze jarvis-workspace.”
    - Gdy kanał z tym znacznikiem już istnieje, dodaj tylko brakujących członków przez `update_channel`. Kolizje i kanał archiwalny zgłoś właścicielowi.
 2. **Sekcja `JARVIS Workspace`:** `list_sections`, utwórz brakującą sekcję i przypisz nowe profile przez `assign_agent_section`. Przy wznowieniu zachowaj ręczny układ właściciela.
 3. **Tło `Black Dots`:** gdy dostępne jest `openbot.set_backdrop`, a właściciel nie ma własnego tła do zachowania, wywołaj je z:
@@ -57,6 +57,6 @@ Właściciel zaczyna instalację prośbą w czacie, np. *„Zainstaluj ten plugi
    Wpisz `Black Dots` w `registry.json` (`backdrop`). Bez narzędzia wskaż właścicielowi `appearance/README.md` (ręczne wgranie `Black Dots.mp4`).
 4. **Próba gotowości (bez kosztów i bez działań zewnętrznych):**
    - Odczytaj ponownie `list_agents`, skille profili i skład kanału.
-   - Poproś **Kierownika Jarvisa** o przekazanie bezpiecznego zadania **Marketingowi**: jeden szkic posta dla fikcyjnej kawiarni Kłos (jedno wezwanie do działania, skan `humanizer-pl` z 0 blokerów, zapis w `output/DEMO-01/`). Potem **Kontrola jakości** wpisuje `pass` w `evidence/DEMO-01/verify.md`, uruchamia `tools/receipt.py DEMO-01 --file ...` i zamyka zadanie w `TASKS.md`.
+   - Poproś **Kierownika zespołu** o przekazanie bezpiecznego zadania **Marketingowi**: jeden szkic posta dla fikcyjnej kawiarni Kłos (jedno wezwanie do działania, skan `humanizer-pl` z 0 blokerów, zapis w `output/DEMO-01/`). Potem **Kontrola jakości** wpisuje `pass` w `evidence/DEMO-01/verify.md`, uruchamia `tools/receipt.py DEMO-01 --file ...` i zamyka zadanie w `TASKS.md`.
    - Na koniec ponownie `py -3 "<Shared>/jarvis-workspace/tools/check.py"` i `task.py check`.
 5. **Raport końcowy:** ścieżka `<Shared>/jarvis-workspace`, stan folderu, 16 profili, skille, kanał, sekcja, tło, wynik próby i ewentualne braki narzędzi lub dostawców. Dopiero po udanej próbie zapytaj, czy dodać opcjonalny **pakiet Web Studio** (5 agentów dla studia stron i sklepów: `BRIEF`, `FRAME`, `CRAFT`, `STACK`, `LAUNCH`) z `optionalPacks` w `manifest.json` albo inne role z `OPTIONAL_AGENT.md`. Agentów z pakietu twórz dopiero po wyraźnym „tak”, według `packs/web-studio/README.md`.

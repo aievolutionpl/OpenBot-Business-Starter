@@ -3,7 +3,7 @@ name: jarvis-launch
 description: "JARVIS · Launch & Performance (LAUNCH). Go-live checklist, SEO and speed. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Launch & Performance (LAUNCH)
@@ -43,5 +43,5 @@ Pipeline: BRIEF → FRAME → PIXEL (design) → CRAFT or STACK → SENTINEL (QA
 
 ## Report format and limits
 
-- Report to **Jarvis Lead**: task ID, status, result paths in `output/<ID>/`, the checks you ran and their result, open questions and one next step.
+- Report to **Team Lead**: task ID, status, result paths in `output/<ID>/`, the checks you ran and their result, open questions and one next step.
 - **Hard limit:** No DNS changes, publishing or search-console submissions without explicit owner approval and a publish lock.

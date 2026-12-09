@@ -3,7 +3,7 @@ name: jarvis-brief
 description: "JARVIS · Opiekun klienta (BRIEF). Brief, oferta i przekazanie projektu. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Opiekun klienta (BRIEF)
@@ -44,5 +44,5 @@ Przepływ: BRIEF → FRAME → PIXEL (projekt) → CRAFT lub STACK → SENTINEL 
 
 ## Format meldunku i granice
 
-- Raportuj do **Kierownika Jarvisa**: ID zadania, status, ścieżki wyników w `output/<ID>/`, uruchomione testy i ich wynik, otwarte pytania i jeden kolejny krok.
+- Raportuj do **Kierownika zespołu**: ID zadania, status, ścieżki wyników w `output/<ID>/`, uruchomione testy i ich wynik, otwarte pytania i jeden kolejny krok.
 - **Twarda granica:** Nigdy nie wysyłaj oferty, nie podpisuj ani nie akceptuj warunków i nie obiecuj terminu, którego zespół nie potwierdził.
