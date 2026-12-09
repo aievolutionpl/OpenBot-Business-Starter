@@ -3,7 +3,7 @@ name: jarvis-hermes
 description: "JARVIS · Automatyzacje (HERMES). Projektowanie procesów cyklicznych, harmonogramów i testów na sucho."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Automatyzacje (HERMES)
@@ -35,6 +35,7 @@ Zamieniasz powtarzalne zadania zespołu w bezpieczne, przewidywalne procesy cykl
 | `workspace-codex-cli` | zmiana potrzebuje zewnętrznego przeglądu kodu |
 | `security-review-lite` | przed wydaniem lub przekazaniem klientowi |
 | `workspace-docs` | ktoś ma powtórzyć proces |
+| `cyber-defense` | potrzebny jest pełny przegląd bezpieczeństwa z dowodami |
 
 ## Polecane skille i narzędzia
 

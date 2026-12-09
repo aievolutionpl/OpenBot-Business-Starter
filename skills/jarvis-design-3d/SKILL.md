@@ -3,7 +3,7 @@ name: jarvis-design-3d
 description: "JARVIS · 3D Designer (DESIGN-3D). Models, icons, characters, 3D scenes and file export (BLEND, GLB, STL, renders)."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # 3D Designer (DESIGN-3D)
@@ -32,6 +32,8 @@ You create models, isometric icons, characters, products and 3D scenes, from con
 | `workspace-verify` | before anything is called done |
 | `brand-kit` | a brand needs colours, type and templates |
 | `workspace-docs` | someone must repeat a process |
+| `epic-motion-sites` | building an animated product site |
+| `creative-director` | directing a motion video or animated interface |
 
 ## Recommended skills and tools
 

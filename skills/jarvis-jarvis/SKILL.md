@@ -3,7 +3,7 @@ name: jarvis-jarvis
 description: "JARVIS · Team Lead (JARVIS). Turns goals into tasks in TASKS.md, delegates and signs off after quality control."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Team Lead (JARVIS)

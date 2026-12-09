@@ -3,7 +3,7 @@ name: jarvis-orion
 description: "JARVIS · Research & SEO (ORION). Market and competitor analysis, SEO audits and source-backed fact checks."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Research & SEO (ORION)
@@ -35,6 +35,7 @@ You run solid market research, check competitors and assess search visibility. E
 | `web-launch-checklist` | a site is about to go live |
 | `web-performance` | a site must load fast or feels slow |
 | `workspace-knowledge` | notes and research pile up |
+| `company-brain-builder` | turning a company website into a company brain |
 
 ## Recommended skills and tools
 

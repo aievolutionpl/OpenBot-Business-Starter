@@ -17,7 +17,7 @@ metadata:
 4. Use authorized generation tools only if available and within approved scope. Otherwise deliver render-ready prompts labelled unrendered. Do not spend, generate large batches, publish or alter accounts without permission.
 5. Pass actual renders to workspace-visual-qa. Check identity, readability, spelling, placement, claim accuracy and destination alignment. Save prompt, output reference and QA findings.
 
-The pinned Meta Ads Designer in the catalog is optional for deeper art direction; this starter does not install or run it.
+For deeper art direction, load the bundled [`meta-ads-designer`](../meta-ads-designer/SKILL.md) skill. Its image-generation script calls a paid API, so it runs only with the owner's key and approval.
 
 Read the [worked example](references/example.md) when running this workflow for the first time.
 

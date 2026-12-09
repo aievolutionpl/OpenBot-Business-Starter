@@ -11,7 +11,7 @@ Tworzy gotowe dla autora briefy redakcyjne na podstawie słów kluczowych lub da
 | **Czego nie zrobi** | nie zmyśla wolumenów ani danych z Search Console, gdy brak dostępu |
 | **Model** | Dziedziczony z profilu OpenBot |
 | **Playbook** | `skills/jarvis-content-planner/SKILL.md` |
-| **Skile** | `competitor-analysis`, `conversion-copy`, `humanizer-pl`, `workspace-backlog-triage`, `workspace-company-brain`, `workspace-research`, `workspace-seo`, `workspace-social-content` |
+| **Skile** | `company-brain-builder`, `competitor-analysis`, `conversion-copy`, `humanizer-pl`, `workspace-backlog-triage`, `workspace-company-brain`, `workspace-research`, `workspace-seo`, `workspace-social-content` |
 
 ## Jak pracuje
 

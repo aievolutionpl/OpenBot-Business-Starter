@@ -3,7 +3,7 @@ name: jarvis-hermes
 description: "JARVIS · Automation (HERMES). Designs recurring processes, schedules and dry runs."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Automation (HERMES)
@@ -35,6 +35,7 @@ You turn the team's repeat jobs into safe, predictable scheduled or event-driven
 | `workspace-codex-cli` | a change needs an outside code review |
 | `security-review-lite` | before a release or a client hand-over |
 | `workspace-docs` | someone must repeat a process |
+| `cyber-defense` | a full defensive security review with evidence |
 
 ## Recommended skills and tools
 

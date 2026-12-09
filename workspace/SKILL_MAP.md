@@ -70,6 +70,19 @@ Run the local router from [ROUTER.md](ROUTER.md) before a larger task, then load
 | Finding and contacting leads | `sales-outreach` | A lead list and drafts only (GDPR-aware) |
 | Mail and calendar pile up | `inbox-triage` | Sorted inbox and reply drafts, nothing sent |
 
+## 6 specialist studio skills
+
+Full skills from the AI Evolution repositories, bundled with their references and scripts. Each one ends with an "In the OpenBot workspace" section that says who uses it and how to run it.
+
+| Situation / bottleneck | Skill | What you get |
+| --- | --- | --- |
+| Ad visuals need full art direction | `meta-ads-designer` | Researched concepts, model-ready prompts, `prompt_lint.py` and `qa.py` checks |
+| A UI must not look generic | `agent-design-taste` | One chosen style, tokens, a rendered page and a taste score |
+| A new client has only a website | `company-brain-builder` | `projects/<client>/brain/` with facts, approved claims and a brand book |
+| An animated product page | `epic-motion-sites` | A single-file motion site and a `verify.py` report |
+| Security review of own code, agents or site | `cyber-defense` | Scoped evidence, prioritised findings and an HTML report |
+| Directing a motion video or animated UI | `creative-director` | A locked style, shot plan and review passes |
+
 ## 21 team role playbooks (`skills/jarvis-*/`)
 
 Each of the 16 profiles has its own role playbook assigned in OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Five more (`jarvis-brief`, `jarvis-frame`, `jarvis-craft`, `jarvis-stack`, `jarvis-launch`) belong to the optional [Web Studio pack](packs/web-studio/README.md). Every playbook has a **Which skill when** table. External skill catalogs are in [SKILL_CATALOG.md](SKILL_CATALOG.md), and connecting new clients is described in [BOOTSTRAP.md](BOOTSTRAP.md).

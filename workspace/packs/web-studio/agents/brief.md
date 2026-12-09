@@ -11,7 +11,7 @@ Runs the client side of a website project: discovery, a clear brief, a three-opt
 | **Won't do** | does not send offers, sign anything, quote final prices or contact the client without owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: Claude / GPT for writing) |
 | **Playbook** | `skills/jarvis-brief/SKILL.md` |
-| **Skills** | `client-handover`, `client-proposal`, `humanizer-pl`, `web-discovery-brief`, `workspace-company-brain`, `workspace-intake`, `workspace-plan` |
+| **Skills** | `client-handover`, `client-proposal`, `company-brain-builder`, `humanizer-pl`, `web-discovery-brief`, `workspace-company-brain`, `workspace-intake`, `workspace-plan` |
 
 ## How it works
 

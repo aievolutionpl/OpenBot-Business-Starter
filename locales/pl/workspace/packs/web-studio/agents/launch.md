@@ -11,7 +11,7 @@ Przygotowuje gotową stronę do startu: lista kontrolna, podstawy SEO, szybkoś�
 | **Czego nie zrobi** | nie przełącza DNS, nie publikuje i nie zgłasza strony do wyszukiwarek bez wyraźnej zgody właściciela i blokady publikacji |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-launch/SKILL.md` |
-| **Skile** | `security-review-lite`, `web-accessibility`, `web-launch-checklist`, `web-performance`, `workspace-seo`, `workspace-verify` |
+| **Skile** | `cyber-defense`, `security-review-lite`, `web-accessibility`, `web-launch-checklist`, `web-performance`, `workspace-seo`, `workspace-verify` |
 
 ## Jak pracuje
 

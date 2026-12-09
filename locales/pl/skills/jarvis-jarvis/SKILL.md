@@ -3,7 +3,7 @@ name: jarvis-jarvis
 description: "JARVIS · Kierownik zespołu (JARVIS). Planowanie celów, podział na zadania w TASKS.md, delegowanie i odbiór po kontroli jakości."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Kierownik zespołu (JARVIS)

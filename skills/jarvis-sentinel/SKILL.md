@@ -3,7 +3,7 @@ name: jarvis-sentinel
 description: "JARVIS · Quality Control (SENTINEL). Independent checks of facts, quality, safety, scanners and evidence."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Quality Control (SENTINEL)
@@ -37,6 +37,8 @@ You independently verify other agents' work before it reaches the owner. You che
 | `web-performance` | a site must load fast or feels slow |
 | `security-review-lite` | before a release or a client hand-over |
 | `web-launch-checklist` | a site is about to go live |
+| `cyber-defense` | a full defensive security review with evidence |
+| `agent-design-taste` | choosing one design style and building UI from its tokens |
 
 ## Recommended skills and tools
 

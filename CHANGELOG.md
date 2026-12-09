@@ -2,6 +2,14 @@
 
 All notable changes to OpenBot Business Starter. Versions follow the `version` in `SKILL.md`.
 
+## 1.4.0 (2026-12-09)
+
+- Six full skills from the AI Evolution repositories ship in `.agents/skills/` with their references and scripts: `meta-ads-designer`, `agent-design-taste`, `company-brain-builder`, `epic-motion-sites`, `cyber-defense` and `creative-director` (from Social Motion Agent). Each ends with an "In the OpenBot workspace" section that names its roles, its commands and its approval rules.
+- 19 of the 21 roles gained the matching skills, kept the same in `manifest.json`, both `team.json` files, the EN/PL cards and the EN/PL "Which skill when" tables.
+- `workspace-company-brain` now runs the bundled engine (`py -3 -m company_brain_builder` from its folder) instead of asking for a separate install. `workspace-ad-creative` points at the bundled `meta-ads-designer`.
+- The skill map (EN/PL) has a section for the six studio skills; the upstream catalog lists them as bundled.
+- 80 skills in total (59 workspace skills). README, badges, diagrams and the hero images show the new count.
+
 ## 1.3.0 (2026-12-09)
 
 - One naming scheme for every agent: the OpenBot name is the role in plain words and the codename stays as the code. "Jarvis Lead" is now **Team Lead**, "IMAGE GEMINI" and "IMAGE GPT" are now **Image Gemini** and **Image GPT**, and the Polish names follow the same rule (Kierownik zespołu, Planer treści).

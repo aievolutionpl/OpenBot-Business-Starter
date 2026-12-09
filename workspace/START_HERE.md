@@ -19,7 +19,7 @@ Message **Team Lead** with a **goal, a deadline and your materials**. The lead g
 | [3d/](3d/README.md) | 3D scenes, models and exports (`.blend`, `.glb`, `.stl`) | the 3D Designer is working |
 | `memory/` | [Facts](memory/FACTS.md), [decisions](memory/DECISIONS.md), [procedures](memory/SOP.md) | you look for an agreed fact or record a new one |
 | `skills/` | 21 role playbooks (`jarvis-*`; 5 belong to the optional [Web Studio pack](packs/web-studio/README.md)) | an agent works inside its role |
-| `.agents/skills/` | 53 working skills, including 3 quality scanners and 4 web check scripts | the [router](ROUTER.md) or the [skill map](SKILL_MAP.md) points to a method |
+| `.agents/skills/` | 59 working skills, including 3 quality scanners and 4 web check scripts | the [router](ROUTER.md) or the [skill map](SKILL_MAP.md) points to a method |
 | `tools/` | 9 CLI scripts (Python standard library only) | you manage the board, facts, receipts and routing |
 | `templates/` | 7 templates for notes, decisions and handoffs | you open a new project or report |
 | [appearance/](appearance/README.md) | The `Black Dots` backdrop (MP4 video and JPG image) | you set up the look of the OpenBot app |

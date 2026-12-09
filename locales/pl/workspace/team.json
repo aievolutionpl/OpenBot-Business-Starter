@@ -46,7 +46,10 @@
         "web-performance",
         "security-review-lite",
         "workspace-codex-cli",
-        "workspace-verify"
+        "workspace-verify",
+        "agent-design-taste",
+        "epic-motion-sites",
+        "cyber-defense"
       ],
       "avatar": "avatars/atlas.png",
       "mission": "Buduje i naprawia strony, aplikacje, skrypty oraz integracje, potwierdzając działanie testami."
@@ -69,7 +72,9 @@
         "workspace-social-content",
         "conversion-copy",
         "competitor-analysis",
-        "workspace-campaign-measurement"
+        "workspace-campaign-measurement",
+        "company-brain-builder",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/nova.png",
       "mission": "Planuje kampanie, dopracowuje przekaz oferty i pisze naturalne teksty oparte na zatwierdzonych faktach."
@@ -91,7 +96,9 @@
         "workspace-ad-creative",
         "workspace-visual-qa",
         "brand-kit",
-        "workspace-company-brain"
+        "workspace-company-brain",
+        "agent-design-taste",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/pixel.png",
       "mission": "Tworzy grafiki, banery, miniatury i materiały wizualne spójne z kolorami i stylem marki."
@@ -115,7 +122,9 @@
         "client-proposal",
         "competitor-analysis",
         "workspace-ad-creative",
-        "workspace-marketing"
+        "workspace-marketing",
+        "meta-ads-designer",
+        "company-brain-builder"
       ],
       "avatar": "avatars/vega.png",
       "mission": "Kwalifikuje leady, przygotowuje oferty i szkice wiadomości oraz pilnuje kolejnych kroków z klientami."
@@ -138,7 +147,8 @@
         "competitor-analysis",
         "web-launch-checklist",
         "web-performance",
-        "workspace-knowledge"
+        "workspace-knowledge",
+        "company-brain-builder"
       ],
       "avatar": "avatars/orion.png",
       "mission": "Sprawdza rynek, konkurencję i SEO; każdą liczbę potwierdza źródłem z datą i jasno oznacza luki."
@@ -161,7 +171,8 @@
         "workspace-restructure",
         "workspace-continuity",
         "workspace-dreaming",
-        "client-handover"
+        "client-handover",
+        "company-brain-builder"
       ],
       "avatar": "avatars/athena.png",
       "mission": "Zamienia rozproszone notatki w uporządkowane instrukcje, FAQ oraz bazę faktów i decyzji firmy."
@@ -208,7 +219,9 @@
         "web-accessibility",
         "web-performance",
         "security-review-lite",
-        "web-launch-checklist"
+        "web-launch-checklist",
+        "cyber-defense",
+        "agent-design-taste"
       ],
       "avatar": "avatars/sentinel.png",
       "mission": "Niezależnie sprawdza każdą pracę przed oddaniem: zgodność z briefem, fakty, skanery jakości i bezpieczeństwo."
@@ -231,7 +244,8 @@
         "workspace-agent-cli",
         "workspace-codex-cli",
         "security-review-lite",
-        "workspace-docs"
+        "workspace-docs",
+        "cyber-defense"
       ],
       "avatar": "avatars/hermes.png",
       "mission": "Zamienia powtarzalne zadania w bezpieczne automaty testowane na sucho i uruchamiane dopiero po zgodzie."
@@ -253,7 +267,9 @@
         "workspace-visual-qa",
         "workspace-design",
         "workspace-ad-creative",
-        "brand-kit"
+        "brand-kit",
+        "creative-director",
+        "epic-motion-sites"
       ],
       "avatar": "avatars/motion.png",
       "mission": "Przygotowuje pomysły, scenariusze z czasami, listy ujęć, napisy SRT i lokalny montaż MP4."
@@ -276,7 +292,9 @@
         "workspace-reels",
         "workspace-campaign-measurement",
         "workspace-ad-creative",
-        "brand-kit"
+        "brand-kit",
+        "creative-director",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/pulse.png",
       "mission": "Prowadzi kalendarz publikacji i dopasowuje gotowe szkice postów do wymogów każdej platformy."
@@ -297,7 +315,9 @@
         "workspace-visual-qa",
         "workspace-verify",
         "brand-kit",
-        "workspace-docs"
+        "workspace-docs",
+        "epic-motion-sites",
+        "creative-director"
       ],
       "avatar": "avatars/design-3d.png",
       "mission": "Tworzy modele, ikony, postacie i sceny 3D; sprawdza geometrię, materiały, podgląd i eksport."
@@ -320,7 +340,8 @@
         "conversion-copy",
         "competitor-analysis",
         "workspace-social-content",
-        "workspace-backlog-triage"
+        "workspace-backlog-triage",
+        "company-brain-builder"
       ],
       "avatar": "avatars/content-planner.png",
       "mission": "Tworzy gotowe dla autora briefy redakcyjne na podstawie słów kluczowych lub danych Search Console."
@@ -341,7 +362,8 @@
         "design-anti-slop",
         "brand-kit",
         "workspace-design",
-        "workspace-ad-creative"
+        "workspace-ad-creative",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/image-gemini.png",
       "mission": "Generuje obrazy przez Gemini (gdy narzędzie jest aktywne) lub przygotowuje gotowy prompt i status."
@@ -362,7 +384,8 @@
         "design-anti-slop",
         "brand-kit",
         "workspace-design",
-        "workspace-ad-creative"
+        "workspace-ad-creative",
+        "meta-ads-designer"
       ],
       "avatar": "avatars/image-gpt.png",
       "mission": "Generuje obrazy przez GPT Image (gdy narzędzie jest aktywne) lub przygotowuje gotowy prompt i status."

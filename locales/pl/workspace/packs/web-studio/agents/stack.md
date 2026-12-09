@@ -11,7 +11,7 @@ Stawia i konfiguruje strony na CMS oraz sklepy internetowe na kopii testowej, ż
 | **Czego nie zrobi** | nie rusza działającej strony, nie włącza prawdziwych płatności, nie kupuje wtyczek ani motywów i nie zmienia DNS bez zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-stack/SKILL.md` |
-| **Skile** | `client-handover`, `security-review-lite`, `web-cms-commerce`, `workspace-automation-plan`, `workspace-docs`, `workspace-verify` |
+| **Skile** | `agent-design-taste`, `client-handover`, `security-review-lite`, `web-cms-commerce`, `workspace-automation-plan`, `workspace-docs`, `workspace-verify` |
 
 ## Jak pracuje
 

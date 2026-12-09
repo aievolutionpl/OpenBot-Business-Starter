@@ -11,7 +11,7 @@ Plans campaigns, sharpens the offer and writes natural copy based on approved fa
 | **Won't do** | does not invent facts, prices or promises and does not publish without owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: Claude Sonnet 5.5) |
 | **Playbook** | `skills/jarvis-nova/SKILL.md` |
-| **Skills** | `competitor-analysis`, `conversion-copy`, `humanizer-pl`, `workspace-campaign-measurement`, `workspace-company-brain`, `workspace-humanizer`, `workspace-marketing`, `workspace-social-content` |
+| **Skills** | `company-brain-builder`, `competitor-analysis`, `conversion-copy`, `humanizer-pl`, `meta-ads-designer`, `workspace-campaign-measurement`, `workspace-company-brain`, `workspace-humanizer`, `workspace-marketing`, `workspace-social-content` |
 
 ## How it works
 

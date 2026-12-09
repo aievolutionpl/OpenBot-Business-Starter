@@ -3,7 +3,7 @@ name: jarvis-craft
 description: "JARVIS · Frontend developer (CRAFT). Szybkie, dostępne strony i komponenty. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Frontend developer (CRAFT)
@@ -36,6 +36,8 @@ Przepływ: BRIEF → FRAME → PIXEL (projekt) → CRAFT lub STACK → SENTINEL 
 | `workspace-git-review` | zmiana wymaga przeglądu przed scaleniem |
 | `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
 | `workspace-verify` | zanim cokolwiek uznasz za gotowe |
+| `agent-design-taste` | wybierasz jeden styl i budujesz interfejs z jego tokenów |
+| `epic-motion-sites` | budujesz animowaną stronę produktu |
 
 ## Polecane skille i narzędzia
 

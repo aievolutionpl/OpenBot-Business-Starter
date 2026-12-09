@@ -11,7 +11,7 @@ Prowadzi stronę klienta w projekcie WWW: rozpoznanie, jasny brief, ofertę w tr
 | **Czego nie zrobi** | nie wysyła ofert, niczego nie podpisuje, nie podaje ostatecznych cen i nie kontaktuje się z klientem bez zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: Claude / GPT do tekstów) |
 | **Playbook** | `skills/jarvis-brief/SKILL.md` |
-| **Skile** | `client-handover`, `client-proposal`, `humanizer-pl`, `web-discovery-brief`, `workspace-company-brain`, `workspace-intake`, `workspace-plan` |
+| **Skile** | `client-handover`, `client-proposal`, `company-brain-builder`, `humanizer-pl`, `web-discovery-brief`, `workspace-company-brain`, `workspace-intake`, `workspace-plan` |
 
 ## Jak pracuje
 

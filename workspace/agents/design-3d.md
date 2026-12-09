@@ -11,7 +11,7 @@ Creates 3D animations, icons, characters and scenes; checks geometry, materials,
 | **Won't do** | does not claim a model is done without a preview and does not run paid 3D generators without approval |
 | **Model** | Inherited from the OpenBot profile |
 | **Playbook** | `skills/jarvis-design-3d/SKILL.md` |
-| **Skills** | `brand-kit`, `design-anti-slop`, `workspace-design`, `workspace-docs`, `workspace-verify`, `workspace-visual-qa` |
+| **Skills** | `brand-kit`, `creative-director`, `design-anti-slop`, `epic-motion-sites`, `workspace-design`, `workspace-docs`, `workspace-verify`, `workspace-visual-qa` |
 
 ## How it works
 

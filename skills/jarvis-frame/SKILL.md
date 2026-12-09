@@ -3,7 +3,7 @@ name: jarvis-frame
 description: "JARVIS · UX Architect (FRAME). Sitemap, wireframes and page copy. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # UX Architect (FRAME)
@@ -35,6 +35,7 @@ Pipeline: BRIEF → FRAME → PIXEL (design) → CRAFT or STACK → SENTINEL (QA
 | `competitor-analysis` | comparing competitors before a decision |
 | `design-anti-slop` | a page, screen or graphic is ready for review |
 | `web-accessibility` | a page or form must work for everyone (WCAG) |
+| `agent-design-taste` | choosing one design style and building UI from its tokens |
 
 ## Recommended skills and tools
 

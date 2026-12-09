@@ -3,7 +3,7 @@ name: jarvis-brief
 description: "JARVIS · Opiekun klienta (BRIEF). Brief, oferta i przekazanie projektu. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Opiekun klienta (BRIEF)
@@ -36,6 +36,7 @@ Przepływ: BRIEF → FRAME → PIXEL (projekt) → CRAFT lub STACK → SENTINEL 
 | `workspace-plan` | zadanie ma kilka zależnych kroków |
 | `workspace-company-brain` | pracujesz dla prawdziwej firmy |
 | `humanizer-pl` | polski tekst publiczny ma brzmieć naturalnie |
+| `company-brain-builder` | zamieniasz stronę firmy w bazę wiedzy o firmie |
 
 ## Polecane skille i narzędzia
 

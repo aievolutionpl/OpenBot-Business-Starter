@@ -11,7 +11,7 @@ Runs the publishing calendar and fits finished post drafts to each platform's ru
 | **Won't do** | does not publish or schedule live posts without explicit owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: Claude Haiku 5.5) |
 | **Playbook** | `skills/jarvis-pulse/SKILL.md` |
-| **Skills** | `brand-kit`, `humanizer-pl`, `video-pro`, `workspace-ad-creative`, `workspace-campaign-measurement`, `workspace-marketing`, `workspace-reels`, `workspace-social-content` |
+| **Skills** | `brand-kit`, `creative-director`, `humanizer-pl`, `meta-ads-designer`, `video-pro`, `workspace-ad-creative`, `workspace-campaign-measurement`, `workspace-marketing`, `workspace-reels`, `workspace-social-content` |
 
 ## How it works
 

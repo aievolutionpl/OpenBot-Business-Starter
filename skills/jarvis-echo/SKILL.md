@@ -3,7 +3,7 @@ name: jarvis-echo
 description: "JARVIS · Organizer (ECHO). Mail and calendar review, daily priorities, deadlines and reply drafts."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Organizer (ECHO)

@@ -3,7 +3,7 @@ name: jarvis-content-planner
 description: "JARVIS · Planer treści (CONTENT-PLANNER). Briefy redakcyjne pod Google i odpowiedzi AI (SEO/GEO) na bazie słów kluczowych lub Search Console."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Planer treści (CONTENT-PLANNER)
@@ -34,6 +34,7 @@ Tworzysz kompletne, gotowe dla autora briefy artykułów i stron docelowych, kt�
 | `competitor-analysis` | porównujesz konkurencję przed decyzją |
 | `workspace-social-content` | piszesz posty, opisy lub karuzele |
 | `workspace-backlog-triage` | wybierasz, co robić dalej |
+| `company-brain-builder` | zamieniasz stronę firmy w bazę wiedzy o firmie |
 
 ## Polecane skille i narzędzia
 

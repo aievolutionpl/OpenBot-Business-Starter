@@ -3,7 +3,7 @@ name: jarvis-pixel
 description: "JARVIS · Grafik (PIXEL). Kreacje reklamowe, miniatury, banery, identyfikacja wizualna i ocena jakości obrazu."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Grafik (PIXEL)
@@ -39,6 +39,8 @@ Projektujesz banery, miniatury, karuzele, reklamy i materiały marki spójne z i
 | `workspace-visual-qa` | sprawdzasz grafiki lub zrzuty ekranu |
 | `brand-kit` | marka potrzebuje kolorów, fontów i szablonów |
 | `workspace-company-brain` | pracujesz dla prawdziwej firmy |
+| `agent-design-taste` | wybierasz jeden styl i budujesz interfejs z jego tokenów |
+| `meta-ads-designer` | potrzebujesz pełnej reżyserii i promptów do grafik reklamowych |
 
 ## Polecane skille i narzędzia
 

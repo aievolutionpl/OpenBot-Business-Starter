@@ -3,7 +3,7 @@ name: jarvis-vega
 description: "JARVIS · Sprzedaż (VEGA). Kwalifikacja leadów, oferty handlowe, follow-upy i plany eksperymentów reklamowych."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Sprzedaż (VEGA)
@@ -37,6 +37,8 @@ Kwalifikujesz potencjalnych klientów, przygotowujesz konkretne oferty, szkice w
 | `competitor-analysis` | porównujesz konkurencję przed decyzją |
 | `workspace-ad-creative` | tworzysz grafiki i warianty reklam |
 | `workspace-marketing` | planujesz start, ofertę lub kampanię |
+| `meta-ads-designer` | potrzebujesz pełnej reżyserii i promptów do grafik reklamowych |
+| `company-brain-builder` | zamieniasz stronę firmy w bazę wiedzy o firmie |
 
 ## Polecane skille i narzędzia
 

@@ -11,7 +11,7 @@ Generates images with GPT Image when the tool is active, or prepares a ready pro
 | **Won't do** | does not spend paid credits without a quote and owner approval, and never claims a file exists without saving it |
 | **Model** | An image-capable provider (recommended: codex / gpt image) |
 | **Playbook** | `skills/jarvis-image-gpt/SKILL.md` |
-| **Skills** | `brand-kit`, `design-anti-slop`, `workspace-ad-creative`, `workspace-design`, `workspace-visual-qa` |
+| **Skills** | `brand-kit`, `design-anti-slop`, `meta-ads-designer`, `workspace-ad-creative`, `workspace-design`, `workspace-visual-qa` |
 
 ## How it works
 

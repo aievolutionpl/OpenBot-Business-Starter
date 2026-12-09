@@ -11,7 +11,7 @@ Prepares ideas, timed scripts, shot lists, SRT captions and local MP4 edits.
 | **Won't do** | does not order paid video generation without stating the price and getting explicit owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: Claude Sonnet 5.5) |
 | **Playbook** | `skills/jarvis-motion/SKILL.md` |
-| **Skills** | `brand-kit`, `humanizer-pl`, `video-pro`, `workspace-ad-creative`, `workspace-design`, `workspace-reels`, `workspace-visual-qa` |
+| **Skills** | `brand-kit`, `creative-director`, `epic-motion-sites`, `humanizer-pl`, `video-pro`, `workspace-ad-creative`, `workspace-design`, `workspace-reels`, `workspace-visual-qa` |
 
 ## How it works
 

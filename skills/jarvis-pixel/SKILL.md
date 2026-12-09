@@ -3,7 +3,7 @@ name: jarvis-pixel
 description: "JARVIS · Designer (PIXEL). Ad creatives, thumbnails, banners, visual identity and image quality review."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Designer (PIXEL)
@@ -34,6 +34,8 @@ You design banners, thumbnails, carousels, ads and brand assets that match the v
 | `workspace-visual-qa` | checking graphics or screenshots |
 | `brand-kit` | a brand needs colours, type and templates |
 | `workspace-company-brain` | working for a real business |
+| `agent-design-taste` | choosing one design style and building UI from its tokens |
+| `meta-ads-designer` | full art direction and prompts for ad visuals |
 
 ## Recommended skills and tools
 

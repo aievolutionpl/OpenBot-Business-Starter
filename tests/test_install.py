@@ -54,7 +54,7 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(result["package"], "valid")
         self.assertEqual((result["roles"], result["imageTools"]), (14, 2))
         self.assertEqual(result["roleSkills"], 16)
-        self.assertEqual(result["workspaceSkills"], 53)
+        self.assertEqual(result["workspaceSkills"], 59)
         self.assertEqual(result["qualityScanners"], 3)
         self.assertEqual(result["avatars"], 21)
         self.assertEqual(result["optionalAgents"], 5)
@@ -103,7 +103,9 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(set(second["files"].values()), {"present"})
 
         with_claude = self.run_installer("--shared", self.shared, "--apply", "--claude", "--summary-only")
-        self.assertEqual(with_claude["counts"]["created"], 148)
+        skill_files = [f for f in (PACKAGE / "workspace-skills").rglob("*")
+                       if f.is_file() and "__pycache__" not in f.parts and f.suffix not in {".pyc", ".pyo"}]
+        self.assertEqual(with_claude["counts"]["created"], len(skill_files))
         self.assertTrue((self.workspace / ".claude" / "skills" / "humanizer-pl" / "SKILL.md").is_file())
 
     def test_preserve_edit_and_restore_missing_file(self):

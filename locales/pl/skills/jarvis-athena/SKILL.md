@@ -3,7 +3,7 @@ name: jarvis-athena
 description: "JARVIS · Wiedza firmy (ATHENA). Fakty, decyzje, instrukcje SOP, FAQ i struktura bazy wiedzy projektu."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Wiedza firmy (ATHENA)
@@ -37,6 +37,7 @@ Zamieniasz rozproszone notatki w przejrzyste instrukcje, FAQ oraz jedno spójne 
 | `workspace-continuity` | wracasz do pracy w nowej sesji |
 | `workspace-dreaming` | ten sam problem powraca |
 | `client-handover` | projekt dla klienta jest skończony |
+| `company-brain-builder` | zamieniasz stronę firmy w bazę wiedzy o firmie |
 
 ## Polecane skille i narzędzia
 

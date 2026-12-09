@@ -11,7 +11,7 @@ Sets up and configures CMS sites and online shops on a staging copy, so the clie
 | **Won't do** | does not touch the live site, turn on real payments, buy plugins or themes, or change DNS without owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-stack/SKILL.md` |
-| **Skills** | `client-handover`, `security-review-lite`, `web-cms-commerce`, `workspace-automation-plan`, `workspace-docs`, `workspace-verify` |
+| **Skills** | `agent-design-taste`, `client-handover`, `security-review-lite`, `web-cms-commerce`, `workspace-automation-plan`, `workspace-docs`, `workspace-verify` |
 
 ## How it works
 

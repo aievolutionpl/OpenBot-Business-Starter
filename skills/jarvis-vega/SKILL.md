@@ -3,7 +3,7 @@ name: jarvis-vega
 description: "JARVIS · Sales (VEGA). Lead qualification, sales offers, follow-ups and ad experiment plans."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Sales (VEGA)
@@ -36,6 +36,8 @@ You qualify prospects and prepare concrete offers, sales message drafts and plan
 | `competitor-analysis` | comparing competitors before a decision |
 | `workspace-ad-creative` | making ad visuals and variants |
 | `workspace-marketing` | planning a launch, offer or campaign |
+| `meta-ads-designer` | full art direction and prompts for ad visuals |
+| `company-brain-builder` | turning a company website into a company brain |
 
 ## Recommended skills and tools
 

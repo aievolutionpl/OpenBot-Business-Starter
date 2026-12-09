@@ -3,7 +3,7 @@ name: jarvis-athena
 description: "JARVIS · Company Knowledge (ATHENA). Facts, decisions, SOPs, FAQs and the project knowledge base."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Company Knowledge (ATHENA)
@@ -35,6 +35,7 @@ You turn scattered notes into clear guides and FAQs, and keep one consistent sou
 | `workspace-continuity` | resuming work in a new session |
 | `workspace-dreaming` | the same friction keeps coming back |
 | `client-handover` | a client project is finished |
+| `company-brain-builder` | turning a company website into a company brain |
 
 ## Recommended skills and tools
 

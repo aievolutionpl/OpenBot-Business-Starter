@@ -11,7 +11,7 @@ Qualifies leads, prepares offers and message drafts, and keeps track of next ste
 | **Won't do** | does not message clients or launch paid ads without owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: Claude Sonnet 5.5) |
 | **Playbook** | `skills/jarvis-vega/SKILL.md` |
-| **Skills** | `client-proposal`, `competitor-analysis`, `humanizer-pl`, `sales-outreach`, `workspace-ad-creative`, `workspace-campaign-measurement`, `workspace-company-brain`, `workspace-marketing`, `workspace-meta-ads` |
+| **Skills** | `client-proposal`, `company-brain-builder`, `competitor-analysis`, `humanizer-pl`, `meta-ads-designer`, `sales-outreach`, `workspace-ad-creative`, `workspace-campaign-measurement`, `workspace-company-brain`, `workspace-marketing`, `workspace-meta-ads` |
 
 ## How it works
 

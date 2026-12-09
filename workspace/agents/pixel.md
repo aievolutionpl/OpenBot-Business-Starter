@@ -11,7 +11,7 @@ Creates graphics, banners, thumbnails and visual assets that match the brand col
 | **Won't do** | does not run paid generators without stating the cost and getting explicit owner approval |
 | **Model** | Inherited from the OpenBot profile (recommended: GPT-6.2 Sol / Codex) |
 | **Playbook** | `skills/jarvis-pixel/SKILL.md` |
-| **Skills** | `brand-kit`, `design-anti-slop`, `humanizer-pl`, `workspace-ad-creative`, `workspace-company-brain`, `workspace-design`, `workspace-visual-qa` |
+| **Skills** | `agent-design-taste`, `brand-kit`, `design-anti-slop`, `humanizer-pl`, `meta-ads-designer`, `workspace-ad-creative`, `workspace-company-brain`, `workspace-design`, `workspace-visual-qa` |
 
 ## How it works
 

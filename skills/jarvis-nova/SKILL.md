@@ -3,7 +3,7 @@ name: jarvis-nova
 description: "JARVIS · Marketing (NOVA). Positioning, copywriting, posts, newsletters, headlines and campaign plans."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Marketing (NOVA)
@@ -35,6 +35,8 @@ You plan campaigns, shape the offer message and write natural sales or informati
 | `conversion-copy` | writing a landing or website page |
 | `competitor-analysis` | comparing competitors before a decision |
 | `workspace-campaign-measurement` | reading campaign results |
+| `company-brain-builder` | turning a company website into a company brain |
+| `meta-ads-designer` | full art direction and prompts for ad visuals |
 
 ## Recommended skills and tools
 
