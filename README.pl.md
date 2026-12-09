@@ -7,12 +7,12 @@
 <p align="center"><b>Pierwszy plugin do <a href="https://openbot.run">OpenBot</a>. Wklejasz jeden link i masz całą firmę gotową do pracy.</b><br>16 agentów z portretami, opcjonalny pakiet 5 agentów Web Studio, 74 skille, 3 automatyczne skanery jakości, wspólna pamięć, 9 narzędzi CLI, lokalny dashboard i tło Black Dots. Domyślnie po angielsku, polski wbudowany.</p>
 
 <p align="center">
-  <a href="https://openbot.run"><img alt="Dla OpenBot" src="https://img.shields.io/badge/dla-OpenBot-7EE8C8?style=flat-square&labelColor=0b0e12"></a>
-  <a href="CHANGELOG.md"><img alt="Wersja 1.2.1" src="https://img.shields.io/badge/wersja-1.2.1-3DA9FF?style=flat-square&labelColor=0b0e12"></a>
-  <img alt="16 agentów + 5 opcjonalnych" src="https://img.shields.io/badge/agenci-16%20%2B%205%20opcjonalnych-3BE37A?style=flat-square&labelColor=0b0e12">
-  <img alt="74 skille" src="https://img.shields.io/badge/skille-74-F5C542?style=flat-square&labelColor=0b0e12">
-  <img alt="Języki EN i PL" src="https://img.shields.io/badge/j%C4%99zyki-EN%20%C2%B7%20PL-B45CFF?style=flat-square&labelColor=0b0e12">
-  <a href="LICENSE"><img alt="Licencja MIT" src="https://img.shields.io/badge/licencja-MIT-FF5A7A?style=flat-square&labelColor=0b0e12"></a>
+  <a href="https://openbot.run"><img alt="Dla OpenBot" src="assets/readme/badges/openbot.pl.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Wersja 1.2.1" src="assets/readme/badges/version.pl.svg"></a>
+  <img alt="16 agentów + 5 opcjonalnych" src="assets/readme/badges/agents.pl.svg">
+  <img alt="74 skille" src="assets/readme/badges/skills.pl.svg">
+  <img alt="Języki EN i PL" src="assets/readme/badges/languages.pl.svg">
+  <a href="LICENSE"><img alt="Licencja MIT" src="assets/readme/badges/license.pl.svg"></a>
 </p>
 
 <p align="center"><a href="#szybki-start">Szybki start</a> · <a href="#zespół-16-agentów">Zespół</a> · <a href="#architektura">Architektura</a> · <a href="#przepływ-pracy-i-bramka-jakości">Bramka jakości</a> · <a href="#języki">Języki</a> · <a href="#wygląd-i-dashboard">Wygląd</a> · <a href="#status">Status</a> · <a href="#linki">Linki</a></p>

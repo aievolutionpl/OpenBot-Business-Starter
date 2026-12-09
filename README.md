@@ -7,12 +7,12 @@
 <p align="center"><b>The first plugin for <a href="https://openbot.run">OpenBot</a>. Drop in one link and get a whole company, ready to work.</b><br>16 agents with portraits, an optional 5-agent Web Studio pack, 74 skills, 3 automatic quality scanners, shared memory, 9 CLI tools, a local dashboard and the Black Dots backdrop. English by default, Polish built in.</p>
 
 <p align="center">
-  <a href="https://openbot.run"><img alt="Built for OpenBot" src="https://img.shields.io/badge/built%20for-OpenBot-7EE8C8?style=flat-square&labelColor=0b0e12"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.2.1" src="https://img.shields.io/badge/version-1.2.1-3DA9FF?style=flat-square&labelColor=0b0e12"></a>
-  <img alt="16 agents + 5 optional" src="https://img.shields.io/badge/agents-16%20%2B%205%20optional-3BE37A?style=flat-square&labelColor=0b0e12">
-  <img alt="74 skills" src="https://img.shields.io/badge/skills-74-F5C542?style=flat-square&labelColor=0b0e12">
-  <img alt="Languages EN and PL" src="https://img.shields.io/badge/languages-EN%20%C2%B7%20PL-B45CFF?style=flat-square&labelColor=0b0e12">
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-FF5A7A?style=flat-square&labelColor=0b0e12"></a>
+  <a href="https://openbot.run"><img alt="Built for OpenBot" src="assets/readme/badges/openbot.en.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.1" src="assets/readme/badges/version.en.svg"></a>
+  <img alt="16 agents + 5 optional" src="assets/readme/badges/agents.en.svg">
+  <img alt="74 skills" src="assets/readme/badges/skills.en.svg">
+  <img alt="Languages EN and PL" src="assets/readme/badges/languages.en.svg">
+  <a href="LICENSE"><img alt="MIT license" src="assets/readme/badges/license.en.svg"></a>
 </p>
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#the-team-16-agents">The team</a> · <a href="#architecture">Architecture</a> · <a href="#workflow-and-quality-gate">Quality gate</a> · <a href="#languages">Languages</a> · <a href="#look-and-dashboard">Look and dashboard</a> · <a href="#status">Status</a> · <a href="#links">Links</a></p>
