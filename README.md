@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://openbot.run"><img alt="Built for OpenBot" src="assets/readme/badges/openbot.en.svg"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.2.1" src="assets/readme/badges/version.en.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.2.2" src="assets/readme/badges/version.en.svg"></a>
   <img alt="16 agents + 5 optional" src="assets/readme/badges/agents.en.svg">
   <img alt="74 skills" src="assets/readme/badges/skills.en.svg">
   <img alt="Languages EN and PL" src="assets/readme/badges/languages.en.svg">

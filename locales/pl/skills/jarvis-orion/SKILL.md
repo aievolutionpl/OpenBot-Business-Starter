@@ -3,7 +3,7 @@ name: jarvis-orion
 description: "JARVIS · Research i SEO (ORION). Analiza rynku, konkurencji, audyty SEO i weryfikacja faktów ze źródłami."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Research i SEO (ORION)

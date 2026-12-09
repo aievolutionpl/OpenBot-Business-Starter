@@ -3,7 +3,7 @@ name: jarvis-image-gemini
 description: "JARVIS · IMAGE GEMINI. Narzędzie obrazowe tworzące grafiki przez dostawcę Gemini lub przygotowujące gotowy prompt."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Narzędzie obrazowe · IMAGE GEMINI

@@ -3,7 +3,7 @@ name: jarvis-design-3d
 description: "JARVIS · Projektant 3D. Modele, ikony, postacie, sceny 3D i eksport plików (BLEND, GLB, STL, rendery)."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Projektant 3D

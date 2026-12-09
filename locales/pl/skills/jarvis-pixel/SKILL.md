@@ -3,7 +3,7 @@ name: jarvis-pixel
 description: "JARVIS · Grafik (PIXEL). Kreacje reklamowe, miniatury, banery, identyfikacja wizualna i ocena jakości obrazu."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Grafik (PIXEL)

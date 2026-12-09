@@ -2,6 +2,15 @@
 
 All notable changes to OpenBot Business Starter. Versions follow the `version` in `SKILL.md`.
 
+## 1.2.2 (2026-12-09)
+
+- Dashboard security: result previews follow symlinks and junctions before the folder check, so a link in `output/` can no longer expose files from outside the workspace.
+- Dashboard security: raw previews (HTML, SVG, portraits) are served with a sandboxing Content-Security-Policy, so a script inside an SVG cannot run in the dashboard.
+- Dashboard security: the server only answers to `localhost` and `127.0.0.1` (or the `--host` it was started with), which blocks DNS rebinding from a web page. Extra names can be allowed with `DASHBOARD_ALLOWED_HOSTS`.
+- Dashboard error messages are in English in the English base.
+- `team_route.py` speaks English, understands more English briefs (inbox, meetings, proposals, clients, blog, banners, subtitles), reads `--stdin` with a size limit and reports a too-long brief without a traceback.
+- New tests cover the dashboard protections and English team routing.
+
 ## 1.2.1 (2026-12-08)
 
 - CI runs on Node 24 actions (`checkout`, `setup-python`, `setup-node` v7) with read-only permissions.

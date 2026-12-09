@@ -3,7 +3,7 @@ name: jarvis-athena
 description: "JARVIS · Company Knowledge (ATHENA). Facts, decisions, SOPs, FAQs and the project knowledge base."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Company Knowledge (ATHENA)

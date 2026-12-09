@@ -3,7 +3,7 @@ name: jarvis-vega
 description: "JARVIS · Sprzedaż (VEGA). Kwalifikacja leadów, oferty handlowe, follow-upy i plany eksperymentów reklamowych."
 license: MIT
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Sprzedaż (VEGA)

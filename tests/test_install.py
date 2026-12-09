@@ -214,6 +214,67 @@ class InstallTest(unittest.TestCase):
             )
             self.assertEqual(dash_check.returncode, 0, dash_check.stdout + dash_check.stderr)
 
+    def test_team_route_english_briefs(self):
+        self.run_installer("--shared", self.shared, "--apply", "--summary-only")
+        tool = self.workspace / "tools" / "team_route.py"
+        for brief, expected in (
+            ("Build a website", "atlas"),
+            ("Sort my inbox and meetings", "echo"),
+            ("Write a sales proposal for a client", "vega"),
+        ):
+            res = subprocess.run([sys.executable, str(tool), brief], capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual(json.loads(res.stdout)["primary"], expected, brief)
+        too_long = subprocess.run([sys.executable, str(tool), "a" * 5000], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(too_long.returncode, 2)
+        self.assertIn("summarize it first", too_long.stderr)
+        self.assertNotIn("Traceback", too_long.stderr)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_dashboard_blocks_escapes_and_foreign_hosts(self):
+        self.run_installer("--shared", self.shared, "--apply", "--summary-only")
+        out = self.workspace / "output" / "T1"
+        out.mkdir(parents=True)
+        (out / "pic.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>', encoding="utf-8")
+        secret = self.shared / "outside-secret.txt"
+        secret.write_text("outside", encoding="utf-8")
+        try:
+            os.symlink(secret, out / "leak.txt")
+            has_link = True
+        except (OSError, NotImplementedError):
+            has_link = False
+        script = (
+            "import('./dashboard/server.mjs').then(({createServer}) => {"
+            "const http = require('node:http');"
+            "const srv = createServer({ companyDir: process.cwd(), host: '127.0.0.1' });"
+            "srv.listen(0, '127.0.0.1', async () => {"
+            "  const port = srv.address().port;"
+            "  const get = (p, host) => new Promise((ok, bad) => {"
+            "    http.get({ port, host: '127.0.0.1', path: p, headers: { Host: host } }, (r) => {"
+            "      let b = ''; r.on('data', (c) => b += c); r.on('end', () => ok({ s: r.statusCode, h: r.headers, b }));"
+            "    }).on('error', bad);"
+            "  });"
+            "  const res = {"
+            "    local: (await get('/api/workspace', 'localhost:' + port)).s,"
+            "    foreign: (await get('/api/workspace', 'evil.example:' + port)).s,"
+            "    svgCsp: (await get('/api/artifact?path=output/T1/pic.svg&raw=1', '127.0.0.1:' + port)).h['content-security-policy'] || '',"
+            "    leak: (await get('/api/artifact?path=output/T1/leak.txt', '127.0.0.1:' + port)).s,"
+            "  };"
+            "  console.log(JSON.stringify(res)); srv.close();"
+            "});});"
+        )
+        res = subprocess.run(
+            ["node", "--input-type=commonjs", "-e", script],
+            cwd=self.workspace, capture_output=True, text=True, encoding="utf-8", timeout=60,
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        data = json.loads(res.stdout.strip().splitlines()[-1])
+        self.assertEqual(data["local"], 200)
+        self.assertEqual(data["foreign"], 421)
+        self.assertIn("sandbox", data["svgCsp"])
+        if has_link:
+            self.assertEqual(data["leak"], 403)
+
     def test_readme_links_and_assets_exist(self):
         md_link = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
         html_ref = re.compile(r"""(?:src|href)=["']([^"']+)["']""")
