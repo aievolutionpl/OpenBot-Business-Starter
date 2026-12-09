@@ -2,7 +2,7 @@
 
 This shared folder keeps the whole OpenBot team and any other connected AI tools (Codex, Claude Code, Gemini CLI, Cursor, Hermes) on one rhythm: the same tasks, project memory, procedures, results and verification evidence.
 
-Message **Jarvis Lead** with a **goal, a deadline and your materials**. The lead gives the task a number on the board, hands the work to the right specialists and accepts the result only after Quality Control has checked it.
+Message **Team Lead** with a **goal, a deadline and your materials**. The lead gives the task a number on the board, hands the work to the right specialists and accepts the result only after Quality Control has checked it.
 
 ## What lives where
 
@@ -43,7 +43,7 @@ Message **Jarvis Lead** with a **goal, a deadline and your materials**. The lead
 
 ## First trial and handy commands
 
-Ask **Jarvis Lead** in chat, or post in the **HQ** channel:
+Ask **Team Lead** in chat, or post in the **HQ** channel:
 > Ask Marketing to draft one post for the fictional Kłos café. Ask Quality Control to check the call to action and run the text scanner, then save the result and the evidence in the workspace.
 
 Handy local commands:

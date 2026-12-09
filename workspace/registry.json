@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "package": "jarvis-workspace",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "language": "en",
   "channel": "HQ",
   "channelId": null,
@@ -9,7 +9,7 @@
   "sectionId": null,
   "backdrop": "pending",
   "agents": [
-    {"id": "jarvis", "nativeId": null, "status": "unmapped", "displayName": "Jarvis Lead"},
+    {"id": "jarvis", "nativeId": null, "status": "unmapped", "displayName": "Team Lead"},
     {"id": "atlas", "nativeId": null, "status": "unmapped", "displayName": "Developer"},
     {"id": "nova", "nativeId": null, "status": "unmapped", "displayName": "Marketing"},
     {"id": "pixel", "nativeId": null, "status": "unmapped", "displayName": "Designer"},
@@ -23,7 +23,7 @@
     {"id": "pulse", "nativeId": null, "status": "unmapped", "displayName": "Social Media"},
     {"id": "design-3d", "nativeId": null, "status": "unmapped", "displayName": "3D Designer"},
     {"id": "content-planner", "nativeId": null, "status": "unmapped", "displayName": "Content Planner"},
-    {"id": "image-gemini", "nativeId": null, "status": "unmapped", "displayName": "IMAGE GEMINI"},
-    {"id": "image-gpt", "nativeId": null, "status": "unmapped", "displayName": "IMAGE GPT"}
+    {"id": "image-gemini", "nativeId": null, "status": "unmapped", "displayName": "Image Gemini"},
+    {"id": "image-gpt", "nativeId": null, "status": "unmapped", "displayName": "Image GPT"}
   ]
 }

@@ -1,4 +1,4 @@
-# Kierownik Jarvis (JARVIS)
+# Kierownik zespołu (JARVIS)
 
 **Szef zmiany. Plan pracy i odbiór wyników**
 

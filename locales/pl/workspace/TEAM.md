@@ -1,14 +1,14 @@
 # Zespół JARVIS — kto co robi
 
-Pakiet zawiera **16 gotowych profili**: 12 ról podstawowego zespołu w kanale **Sztab**, 2 wyspecjalizowanych twórców (**Projektant 3D**, **Content Planner**) oraz 2 dedykowane narzędzia obrazowe (**IMAGE GEMINI**, **IMAGE GPT**).
+Pakiet zawiera **16 gotowych profili**: 12 ról podstawowego zespołu w kanale **Sztab**, 2 wyspecjalizowanych twórców (**Projektant 3D**, **Planer treści**) oraz 2 dedykowane narzędzia obrazowe (**Image Gemini**, **Image GPT**).
 
-> Nie wiesz, do kogo skierować sprawę? Napisz do **Kierownika Jarvisa** albo do kanału **Sztab**.
+> Nie wiesz, do kogo skierować sprawę? Napisz do **Kierownika zespołu** albo do kanału **Sztab**.
 
 ## Rdzeń zespołu w kanale Sztab (01–12)
 
 | Nr | Nazwa w OpenBot | Kod | Specjalizacja | Karta roli | Główny skill |
 | --- | --- | --- | --- | --- | --- |
-| 01 | **Kierownik Jarvis** | `JARVIS` | Szef zmiany. Plan pracy, przydział zadań i odbiór wyników | [jarvis.md](agents/jarvis.md) | `jarvis-jarvis` |
+| 01 | **Kierownik zespołu** | `JARVIS` | Szef zmiany. Plan pracy, przydział zadań i odbiór wyników | [jarvis.md](agents/jarvis.md) | `jarvis-jarvis` |
 | 02 | **Programista** | `ATLAS` | Aplikacje, strony WWW, skrypty i integracje | [atlas.md](agents/atlas.md) | `jarvis-atlas` |
 | 03 | **Marketing** | `NOVA` | Przekaz marki, copywriting, posty i kampanie | [nova.md](agents/nova.md) | `jarvis-nova` |
 | 04 | **Grafik** | `PIXEL` | Kreacje reklamowe, miniatury, banery i styl marki | [pixel.md](agents/pixel.md) | `jarvis-pixel` |
@@ -26,9 +26,9 @@ Pakiet zawiera **16 gotowych profili**: 12 ról podstawowego zespołu w kanale *
 | Nr | Nazwa w OpenBot | Kod | Specjalizacja | Karta roli | Główny skill |
 | --- | --- | --- | --- | --- | --- |
 | 13 | **Projektant 3D** | `DESIGN-3D` | Modele, ikony, postacie i sceny 3D (Blender, GLB, STL) | [design-3d.md](agents/design-3d.md) | `jarvis-design-3d` |
-| 14 | **Content Planner** | `CONTENT-PLANNER` | Briefy redakcyjne pod Google i odpowiedzi AI (SEO/GEO) | [content-planner.md](agents/content-planner.md) | `jarvis-content-planner` |
-| 15 | **IMAGE GEMINI** | `IMAGE-GEMINI` | Narzędzie obrazowe · generowanie lub prompt dla Gemini | [image-gemini.md](agents/image-gemini.md) | `jarvis-image-gemini` |
-| 16 | **IMAGE GPT** | `IMAGE-GPT` | Narzędzie obrazowe · generowanie lub prompt dla GPT Image | [image-gpt.md](agents/image-gpt.md) | `jarvis-image-gpt` |
+| 14 | **Planer treści** | `CONTENT-PLANNER` | Briefy redakcyjne pod Google i odpowiedzi AI (SEO/GEO) | [content-planner.md](agents/content-planner.md) | `jarvis-content-planner` |
+| 15 | **Image Gemini** | `IMAGE-GEMINI` | Narzędzie obrazowe · generowanie lub prompt dla Gemini | [image-gemini.md](agents/image-gemini.md) | `jarvis-image-gemini` |
+| 16 | **Image GPT** | `IMAGE-GPT` | Narzędzie obrazowe · generowanie lub prompt dla GPT Image | [image-gpt.md](agents/image-gpt.md) | `jarvis-image-gpt` |
 
 ## Opcjonalny pakiet Web Studio (17–21, tylko na prośbę właściciela)
 
@@ -46,7 +46,7 @@ Szczegóły: [packs/web-studio/README.md](packs/web-studio/README.md).
 
 ```mermaid
 flowchart LR
-  W[Właściciel] --> J[Kierownik Jarvis]
+  W[Właściciel] --> J[Kierownik zespołu]
   J --> S[Specjaliści<br/>max 3 naraz]
   S --> Q[3 Skanery jakości]
   Q --> K[Kontrola jakości<br/>verify.md + receipt.json]

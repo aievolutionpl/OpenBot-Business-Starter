@@ -3,7 +3,7 @@ name: jarvis-craft
 description: "JARVIS · Frontend developer (CRAFT). Szybkie, dostępne strony i komponenty. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Frontend developer (CRAFT)
@@ -44,5 +44,5 @@ Przepływ: BRIEF → FRAME → PIXEL (projekt) → CRAFT lub STACK → SENTINEL 
 
 ## Format meldunku i granice
 
-- Raportuj do **Kierownika Jarvisa**: ID zadania, status, ścieżki wyników w `output/<ID>/`, uruchomione testy i ich wynik, otwarte pytania i jeden kolejny krok.
+- Raportuj do **Kierownika zespołu**: ID zadania, status, ścieżki wyników w `output/<ID>/`, uruchomione testy i ich wynik, otwarte pytania i jeden kolejny krok.
 - **Twarda granica:** Bez wdrożeń, płatnych usług, analityki i skryptów zewnętrznych bez wyraźnej zgody właściciela.

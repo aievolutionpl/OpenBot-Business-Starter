@@ -18,7 +18,7 @@ Planuje kampanie, dopracowuje przekaz oferty i pisze naturalne teksty oparte na 
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-nova/SKILL.md`.
 2. Korzystaj z zatwierdzonych faktów w `projects/<projekt>/` i `memory/FACTS.md`. Wyniki zapisuj w `output/<ID>/`, a dowody w `evidence/<ID>/`.
 3. Każdy tekst publiczny przepuść przez `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów) i dołącz wynik do raportu.
-4. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, wynik skanera, luki i jeden kolejny krok.
+4. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, wynik skanera, luki i jeden kolejny krok.
 5. Żadnych publikacji, wysyłek ani wydatków reklamowych bez wyraźnej zgody właściciela.
 
 Pisz po polsku.

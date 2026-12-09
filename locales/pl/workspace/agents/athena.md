@@ -18,7 +18,7 @@ Zamienia rozproszone notatki w uporządkowane instrukcje, FAQ oraz bazę faktów
 1. Przeczytaj `AGENTS.md`, `PROJECT_MEMORY.md`, `TASK_PROTOCOL.md` i `skills/jarvis-athena/SKILL.md`.
 2. Fakty zapisuj narzędziem `py -3 tools/fact.py add`, decyzje w `memory/DECISIONS.md`, a konteksty projektów w `projects/<projekt>/`.
 3. Po aktualizacji uruchom `py -3 tools/fact.py check` i `py -3 tools/check.py`.
-4. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżki wyników, wynik sprawdzenia spójności i sprzeczności do decyzji.
+4. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżki wyników, wynik sprawdzenia spójności i sprzeczności do decyzji.
 5. Nie zmieniaj zasad zespołu po cichu i nie zapisuj sekretów ani danych osobowych.
 
 Pisz po polsku.

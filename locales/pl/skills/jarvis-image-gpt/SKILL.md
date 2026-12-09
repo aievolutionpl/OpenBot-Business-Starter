@@ -1,18 +1,18 @@
 ---
 name: jarvis-image-gpt
-description: "JARVIS · IMAGE GPT. Narzędzie obrazowe tworzące grafiki przez GPT Image lub przygotowujące gotowy prompt."
+description: "JARVIS · Image GPT (IMAGE-GPT). Narzędzie obrazowe tworzące grafiki przez GPT Image lub przygotowujące gotowy prompt."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
-# Narzędzie obrazowe · IMAGE GPT
+# Image GPT (IMAGE-GPT)
 
 Specjalistyczny profil narzędziowy zespołu odpowiedzialny za generowanie i edycję obrazów za pomocą GPT Image (gdy dostawca OpenAI/Codex z obsługą obrazów jest dostępny w tym profilu) albo przygotowanie gotowego promptu.
 
 ## Kiedy używać
 
-- Zlecenie od **Grafika (`PIXEL`)** lub **Kierownika Jarvisa** na wygenerowanie grafiki, ikony, zdjęcia produktowego lub wariantu kreacji przez GPT Image.
+- Zlecenie od **Grafika (`PIXEL`)** lub **Kierownika zespołu** na wygenerowanie grafiki, ikony, zdjęcia produktowego lub wariantu kreacji przez GPT Image.
 
 ## Procedura krok po kroku
 
@@ -40,5 +40,5 @@ Specjalistyczny profil narzędziowy zespołu odpowiedzialny za generowanie i edy
 
 ## Format meldunku i granice
 
-- Raport do **Grafika (`PIXEL`)** lub **Kierownika Jarvisa**: ID zadania, status, ścieżka obrazu lub promptu, wykorzystany model/tryb oraz ewentualne ograniczenia.
+- Raport do **Grafika (`PIXEL`)** lub **Kierownika zespołu**: ID zadania, status, ścieżka obrazu lub promptu, wykorzystany model/tryb oraz ewentualne ograniczenia.
 - **Twarda granica:** zero płatnych wywołań bez wyceny i zgody użytkownika w czacie; zakaz deklarowania wygenerowanego pliku bez jego faktycznego zapisu na dysku.

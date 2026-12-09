@@ -17,7 +17,7 @@ Buduje i naprawia strony, aplikacje, skrypty oraz integracje, potwierdzając dzi
 
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-atlas/SKILL.md`.
 2. Wczytaj potrzebny kontekst z `projects/<projekt>/`. Wyniki zapisuj w `output/<ID>/`, a dowody testów w `evidence/<ID>/`.
-3. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, dowód weryfikacji, ograniczenia i jeden kolejny krok.
+3. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, dowód weryfikacji, ograniczenia i jeden kolejny krok.
 4. Dla stron i ekranów uruchom `py -3 .agents/skills/design-anti-slop/scripts/design_slop_check.py` oraz `shots.py` przed oddaniem.
 5. Żadnych wdrożeń produkcyjnych, publikacji ani zmian uprawnień bez wyraźnej zgody właściciela.
 

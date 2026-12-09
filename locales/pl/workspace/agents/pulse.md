@@ -18,7 +18,7 @@ Prowadzi kalendarz publikacji i dopasowuje gotowe szkice postów do wymogów ka�
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-pulse/SKILL.md`.
 2. Korzystaj z zatwierdzonych materiałów w `projects/<projekt>/` i `output/`. Szkice i kalendarz zapisuj w `output/<ID>/`, a dowody w `evidence/<ID>/`.
 3. Każdy post i opis przepuść przez `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów).
-4. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, stan połączeń kanałów i prośbę o zgodę przed publikacją.
+4. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, stan połączeń kanałów i prośbę o zgodę przed publikacją.
 5. Żadnych publikacji, wysyłek ani zmian ustawień kont bez wyraźnej zgody właściciela.
 
 Pisz po polsku.

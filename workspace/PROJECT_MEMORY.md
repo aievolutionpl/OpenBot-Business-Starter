@@ -1,4 +1,4 @@
-# Project memory / Pamięć projektu
+# Project memory
 
 **New chat, same project.** Keep enough evidence for the next agent to resume; don't preserve a transcript for its own sake. This is project memory, not your agent's profile memory or private user preferences.
 
@@ -25,6 +25,6 @@
 3. Update the board once. Give the next session one explicit next action. Promote stable facts and approved decisions only, and link evidence rather than pasting it.
 4. Record a review-worthy event in `memory/ACTIVITY.json`. Use [the local reports](GUIDE.md) to summarize it; treat Dreaming as a proposal and approve changes separately.
 
-**Przykład:** inny agent przejmuje fikcyjne wydarzenie. `ACTIVE_CONTEXT.md` wskazuje `EVENT-3` i polecenie „sprawdź dostępność wejścia”. Tablica zachowuje status i właściciela. `FACTS.md` podaje adres z potwierdzonym źródłem, a `DECISIONS.md` wyjaśnia, dlaczego zmieniono salę. Agent nie musi widzieć poprzedniej rozmowy.
+**Example:** another agent takes over a fictional event. `ACTIVE_CONTEXT.md` points to `EVENT-3` and the action "check step-free access to the entrance". The board keeps the status and owner. `FACTS.md` gives the address with a confirmed source, and `DECISIONS.md` explains why the venue changed. The agent does not need to see the earlier conversation.
 
 See the [handoff template](templates/handoff.md) and the [skill map](SKILL_MAP.md). Do not upload another project’s memory to a model or remote tool. Git ignore rules do not restrict an agent’s filesystem access.

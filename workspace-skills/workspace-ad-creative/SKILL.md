@@ -21,4 +21,4 @@ The pinned Meta Ads Designer in the catalog is optional for deeper art direction
 
 Read the [worked example](references/example.md) when running this workflow for the first time.
 
-Team upgrade: check ad copy with `humanizer-pl` and visuals with the "Obrazy" blockers in `design-anti-slop/references/blokery.md`.
+Team upgrade: check ad copy with `humanizer-pl` and visuals with the "Obrazy" blockers in `design-anti-slop/references/blockers.md`.

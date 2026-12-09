@@ -16,7 +16,7 @@ Otwieraj tylko to, czego wymaga bieżące zadanie. Nigdy nie wczytuj całego fol
 
 ## Zasady pracy i bezpieczeństwa
 
-- **Jedna rola na zadanie, jeden autor na plik.** Koordynator (`JARVIS`) nadaje unikalne ID zadania przez `tools/task.py` i koordynuje zależności.
+- **Jedna rola na zadanie, jeden autor na plik.** Kierownik zespołu (`JARVIS`) nadaje unikalne ID zadania przez `tools/task.py` i koordynuje zależności.
 - **Ścieżki pracy:** briefy w `projects/<projekt>/`, wyniki w `output/<ID>/`, dowody w `evidence/<ID>/`, zgody w `approvals/`.
 - **Kontrola jakości:** prace publiczne, kod, grafiki i wideo przechodzą przez właściwy skaner (`humanizer-pl`, `design-anti-slop`, `video-pro`) oraz niezależny odbiór **Kontroli jakości (`SENTINEL`)**.
 - **Zamknięcie zadania:** status `Zrobione` wymaga `evidence/<ID>/verify.md` zaczynającego się od `pass` i pozytywnego paragonu `py -3 tools/receipt.py <ID> --file <artefakt>`.

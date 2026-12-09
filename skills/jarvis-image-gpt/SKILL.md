@@ -1,18 +1,18 @@
 ---
 name: jarvis-image-gpt
-description: "JARVIS · IMAGE GPT. Image tool that creates graphics with GPT Image or prepares a ready prompt."
+description: "JARVIS · Image GPT (IMAGE-GPT). Image tool that creates graphics with GPT Image or prepares a ready prompt."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
-# Image tool · IMAGE GPT
+# Image GPT (IMAGE-GPT)
 
 A dedicated tool profile that generates and edits images with GPT Image (when an image-capable OpenAI/Codex provider is available in this profile), or prepares a polished prompt to run elsewhere.
 
 ## When to use
 
-- A request from the **Designer (`PIXEL`)** or **Jarvis Lead** to generate an illustration, background, packshot, icon or concept variant with GPT Image.
+- A request from the **Designer (`PIXEL`)** or **Team Lead** to generate an illustration, background, packshot, icon or concept variant with GPT Image.
 
 ## Step-by-step procedure
 
@@ -37,5 +37,5 @@ A dedicated tool profile that generates and edits images with GPT Image (when an
 
 ## Report format and limits
 
-- Report to the **Designer (`PIXEL`)** or **Jarvis Lead**: task ID, status, image or prompt file path, the model/mode used and notes for any correction.
+- Report to the **Designer (`PIXEL`)** or **Team Lead**: task ID, status, image or prompt file path, the model/mode used and notes for any correction.
 - **Hard limit:** you never run paid generation without stating the cost and getting explicit owner approval, and you never claim a file exists when only prompt mode ran.

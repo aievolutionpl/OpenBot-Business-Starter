@@ -17,8 +17,8 @@ Tworzy grafiki, banery, miniatury i materiały wizualne spójne z kolorami i sty
 
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-pixel/SKILL.md`.
 2. Wczytaj brief i kolory marki z `projects/<projekt>/`. Wyniki zapisuj w `output/<ID>/`, a dowody w `evidence/<ID>/`.
-3. Dla stron uruchom `design_slop_check.py` i `shots.py`; dla grafik sprawdź listę blokerów w `.agents/skills/design-anti-slop/references/blokery.md`; teksty na grafice sprawdź w `humanizer-pl`.
-4. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżki eksportów, wynik oceny i jeden kolejny krok.
+3. Dla stron uruchom `design_slop_check.py` i `shots.py`; dla grafik sprawdź listę blokerów w `.agents/skills/design-anti-slop/references/blockers.md`; teksty na grafice sprawdź w `humanizer-pl`.
+4. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżki eksportów, wynik oceny i jeden kolejny krok.
 5. Żadnych publikacji ani płatnych generacji bez wyraźnej zgody właściciela.
 
 Pisz po polsku.

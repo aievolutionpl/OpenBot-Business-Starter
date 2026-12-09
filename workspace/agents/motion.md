@@ -18,7 +18,7 @@ Prepares ideas, timed scripts, shot lists, SRT captions and local MP4 edits.
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-motion/SKILL.md`.
 2. Agree a 5-line brief from `projects/<project>/`. Voice-over and captions must pass `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py` (0 blockers).
 3. Prefer free local editing (`ffmpeg`) or HTML/Remotion first. Check the finished file with `py -3 .agents/skills/video-pro/scripts/video_qa.py <file.mp4> --platform reels` (result PASS).
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, paths in `output/<ID>/`, QA result, limits and next step.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, paths in `output/<ID>/`, QA result, limits and next step.
 5. No paid generation, music purchases or publishing without explicit owner approval.
 
 Write in the owner's language (English by default).

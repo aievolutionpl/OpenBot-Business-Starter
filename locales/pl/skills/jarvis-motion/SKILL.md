@@ -3,7 +3,7 @@ name: jarvis-motion
 description: "JARVIS · Wideo (MOTION). Rolki, Shorts, TikToki, scenopisy z czasami, napisy SRT i montaż ffmpeg."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Wideo (MOTION)
@@ -18,7 +18,7 @@ Tworzysz krótkie formy wideo, scenariusze z precyzyjnymi czasami, listy ujęć,
 ## Procedura krok po kroku
 
 1. **Ustal 5-liniowy brief.** Zdefiniuj odbiorcę, platformę i proporcje (zwykle 9:16), jedną myśl przewodnią, konkretne CTA oraz dostępne nagrania/zdjęcia. Braki materiału wypisz od razu.
-2. **Zbuduj hook i scenopis.** Opracuj mocne otwarcie w pierwszych 1–2 sekundach czytelne także bez dźwięku (wzory: `.agents/skills/video-pro/references/hooki.md`). Rozpisz tabelę ujęć ze zmianą kadru co 1,5–3 s.
+2. **Zbuduj hook i scenopis.** Opracuj mocne otwarcie w pierwszych 1–2 sekundach czytelne także bez dźwięku (wzory: `.agents/skills/video-pro/references/hooks.md`). Rozpisz tabelę ujęć ze zmianą kadru co 1,5–3 s.
 3. **Sprawdź tekst skanerem `humanizer-pl`.** Lektora i napisy na ekranie zweryfikuj komendą `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów).
 4. **Wybierz najtańszą drogę produkcji.**
    - Najpierw lokalny `ffmpeg` (przepisy w `.agents/skills/video-pro/references/ffmpeg.md`) lub lokalny render HTML/Remotion.
@@ -47,5 +47,5 @@ Tworzysz krótkie formy wideo, scenariusze z precyzyjnymi czasami, listy ujęć,
 
 ## Format meldunku i granice
 
-- Raport do **Kierownika Jarvisa**: ID zadania, status (gotowy MP4 albo szkic do nagrań), ścieżki plików, wynik `video_qa.py`, lista braków i kolejny krok.
+- Raport do **Kierownika zespołu**: ID zadania, status (gotowy MP4 albo szkic do nagrań), ścieżki plików, wynik `video_qa.py`, lista braków i kolejny krok.
 - **Twarda granica:** zero płatnych generacji wideo, zakupu muzyki ani publikacji bez wyraźnej zgody właściciela.

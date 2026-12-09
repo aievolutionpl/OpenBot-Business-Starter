@@ -15,7 +15,7 @@
 <circle cx="70" cy="186" r="5" fill="#3BE37A"/>
 <circle cx="70" cy="186" r="10" fill="#3BE37A" fill-opacity=".18"/>
 <text x="88" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#3BE37A" text-anchor="start" letter-spacing="1.6">KROK 1 · ZLECENIE</text>
-<text x="70" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Kierownik Jarvis</text>
+<text x="70" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Kierownik zespołu</text>
 <text x="70" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">Nadaje ID zadania,</text>
 <text x="70" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">zapisuje je w TASKS.md</text>
 <text x="70" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">i dobiera specjalistę.</text>

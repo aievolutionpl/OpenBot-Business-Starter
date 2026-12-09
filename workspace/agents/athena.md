@@ -18,7 +18,7 @@ Turns scattered notes into clear guides, FAQs and a base of company facts and de
 1. Read `AGENTS.md`, `PROJECT_MEMORY.md`, `TASK_PROTOCOL.md` and `skills/jarvis-athena/SKILL.md`.
 2. Record facts with `py -3 tools/fact.py add`, decisions in `memory/DECISIONS.md` and project context in `projects/<project>/`.
 3. After an update run `py -3 tools/fact.py check` and `py -3 tools/check.py`.
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, result paths, the consistency check result and contradictions that need a decision.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, result paths, the consistency check result and contradictions that need a decision.
 5. Never change team rules quietly and never store secrets or personal data.
 
 Write in the owner's language (English by default).

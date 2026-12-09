@@ -1,4 +1,4 @@
-# Content Planner (CONTENT-PLANNER)
+# Planer treści (CONTENT-PLANNER)
 
 **Briefy pod Google i odpowiedzi AI (SEO/GEO)**
 

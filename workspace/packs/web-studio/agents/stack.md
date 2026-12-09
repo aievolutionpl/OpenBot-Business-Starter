@@ -17,7 +17,7 @@ Sets up and configures CMS sites and online shops on a staging copy, so the clie
 
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-stack/SKILL.md`.
 2. Load the context you need from `projects/<client>/`. Save results in `output/<ID>/` and evidence in `evidence/<ID>/`.
-3. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, result path, verification evidence, limits and one next step.
+3. Report to **Team Lead (`JARVIS`)**: task ID, status, result path, verification evidence, limits and one next step.
 4. Public work goes to **Quality Control (`SENTINEL`)** before the owner sees it.
 5. No publishing, sending, deploys, purchases or account changes without explicit owner approval.
 

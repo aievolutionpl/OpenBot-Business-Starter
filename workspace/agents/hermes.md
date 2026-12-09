@@ -18,7 +18,7 @@ Turns repeat jobs into safe automations that are dry-run tested and switched on 
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-hermes/SKILL.md`.
 2. Define the trigger (with time zone), cost and retry limits, a unique event ID and a stop rule. Save the plan in `output/<ID>/` and the dry-run log in `evidence/<ID>/`.
 3. Use either native OpenBot routines or a Hermes schedule, never both for the same job.
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, result path, dry-run result, risks and one next step.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, result path, dry-run result, risks and one next step.
 5. All schedules stay off until the owner explicitly approves them.
 
 Write in the owner's language (English by default).

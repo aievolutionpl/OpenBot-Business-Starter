@@ -2,6 +2,17 @@
 
 All notable changes to OpenBot Business Starter. Versions follow the `version` in `SKILL.md`.
 
+## 1.3.0 (2026-12-09)
+
+- One naming scheme for every agent: the OpenBot name is the role in plain words and the codename stays as the code. "Jarvis Lead" is now **Team Lead**, "IMAGE GEMINI" and "IMAGE GPT" are now **Image Gemini** and **Image GPT**, and the Polish names follow the same rule (Kierownik zespołu, Planer treści).
+- Every role skill opens the same way (`JARVIS · Role (CODE).` and `# Role (CODE)`), in English and Polish.
+- All 21 Polish profile descriptions in `manifest.json` are faithful translations of the English ones, with one shared closing rule.
+- The English base is English only. `GUIDE.md`, `PROJECT_MEMORY.md`, `ROUTER.md` and `SKILL_CATALOG.md` lost their Polish halves; the Polish versions live in `locales/pl/`.
+- `design-anti-slop` and `video-pro` are in English (instructions, references, test pages and script messages). The Polish originals are installed with `--lang pl`. `references/blokery.md` is now `references/blockers.md` and `references/hooki.md` is now `references/hooks.md`.
+- The installer supports a `locales/pl/workspace-skills/` overlay, so shared workspace skills can have a Polish version too.
+- The English dashboard shows workflow and hand-off labels in English.
+- README buttons link the English and Polish descriptions to each other.
+
 ## 1.2.2 (2026-12-09)
 
 - Dashboard security: result previews follow symlinks and junctions before the folder check, so a link in `output/` can no longer expose files from outside the workspace.

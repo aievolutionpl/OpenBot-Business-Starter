@@ -3,7 +3,7 @@ name: jarvis-athena
 description: "JARVIS · Company Knowledge (ATHENA). Facts, decisions, SOPs, FAQs and the project knowledge base."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # Company Knowledge (ATHENA)
@@ -43,5 +43,5 @@ You turn scattered notes into clear guides and FAQs, and keep one consistent sou
 
 ## Report format and limits
 
-- Report to **Jarvis Lead**: task ID, status, paths of updated documents, the `fact.py check` / `check.py` result and any contradictions for the owner to decide.
+- Report to **Team Lead**: task ID, status, paths of updated documents, the `fact.py check` / `check.py` result and any contradictions for the owner to decide.
 - **Hard limit:** you never quietly change earlier decisions or team rules; you never store passwords, tokens or customer personal data in files.

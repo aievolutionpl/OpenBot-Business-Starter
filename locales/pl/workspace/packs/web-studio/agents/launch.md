@@ -17,7 +17,7 @@ Przygotowuje gotową stronę do startu: lista kontrolna, podstawy SEO, szybkoś�
 
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-launch/SKILL.md`.
 2. Wczytaj potrzebny kontekst z `projects/<klient>/`. Wyniki zapisuj w `output/<ID>/`, a dowody w `evidence/<ID>/`.
-3. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, dowód weryfikacji, ograniczenia i jeden kolejny krok.
+3. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, dowód weryfikacji, ograniczenia i jeden kolejny krok.
 4. Praca publiczna trafia do **Kontroli jakości (`SENTINEL`)**, zanim zobaczy ją właściciel.
 5. Żadnych publikacji, wysyłek, wdrożeń, zakupów ani zmian kont bez wyraźnej zgody właściciela.
 

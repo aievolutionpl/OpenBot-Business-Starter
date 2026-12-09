@@ -1,12 +1,12 @@
-# Skill router / Automatyczny dobór skilli
+# Skill router
 
 The workspace uses an explicit read-only routing step for meaningful tasks and changed bottlenecks. [AGENTS.md](AGENTS.md) instructs the agent to do this. It is not a background service, native event hook or model-powered classifier.
 
 Run from the installed `jarvis-workspace` folder (the tool reads the skills in `.agents/skills/`):
 
 ```bash
-python3 tools/route.py "Przygotuj Meta Ads dla klienta" --client
-python3 tools/route.py "Napisz post na Facebooka" --json
+python3 tools/route.py "Prepare Meta Ads for a client" --client
+python3 tools/route.py "Write a Facebook post" --json
 python3 tools/route.py "Humanize this draft"
 python3 tools/route.py --skill workspace-design
 python3 tools/route.py --skill web-performance
@@ -39,6 +39,6 @@ Campaign measurement works from aggregate exports. Backlog triage works from exi
 
 Open one stage's instructions and relevant references, not all skills at once. Recheck the blocker after producing the stage output. Skip irrelevant stages: for example, no visual QA for a text-only ad plan. For simple one-shot drafts, project bookkeeping may be unnecessary.
 
-The CLI recommends bundled skills only. Explicit user-selected installed skills and project contracts may guide a better semantic choice. Use [SKILL_CATALOG](SKILL_CATALOG.md) and workspace-skill-scout to review pinned sources, license, dependencies and permissions before any optional install. The router cannot grant permissions, create accounts, publish, spend, install or modify files.
+Keyword routes cover the bundled `workspace-*` skills; other installed skills are ranked from their names and descriptions. Explicit user-selected skills and project contracts may guide a better semantic choice. Use [SKILL_CATALOG](SKILL_CATALOG.md) and workspace-skill-scout to review pinned sources, license, dependencies and permissions before any optional install. The router cannot grant permissions, create accounts, publish, spend, install or modify files.
 
-Polski: router działa lokalnie i dobiera ścieżkę na podstawie polskich i angielskich słów oraz fraz. Agent otwiera tylko jeden skill na etap. Gdy wynik jest niejednoznaczny, wybiera na podstawie intencji i mapy. Dla realnej firmy sprawdza Company Brain oraz zatwierdzone twierdzenia. Router sam nie uruchamia skilli ani narzędzi.
+The router reads English and Polish briefs: it matches words and phrases in both languages.

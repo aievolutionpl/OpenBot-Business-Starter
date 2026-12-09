@@ -3,7 +3,7 @@ name: jarvis-stack
 description: "JARVIS · CMS & Shop Builder (STACK). WordPress, WooCommerce, Shopify and Webflow. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.2.2"
+  version: "1.3.0"
 ---
 
 # CMS & Shop Builder (STACK)
@@ -43,5 +43,5 @@ Pipeline: BRIEF → FRAME → PIXEL (design) → CRAFT or STACK → SENTINEL (QA
 
 ## Report format and limits
 
-- Report to **Jarvis Lead**: task ID, status, result paths in `output/<ID>/`, the checks you ran and their result, open questions and one next step.
+- Report to **Team Lead**: task ID, status, result paths in `output/<ID>/`, the checks you ran and their result, open questions and one next step.
 - **Hard limit:** Never switch on live payments, buy licences, change DNS or edit the live site without explicit owner approval.

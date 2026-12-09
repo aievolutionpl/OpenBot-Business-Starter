@@ -1,6 +1,6 @@
 This skill combines material under two licenses.
 
-1) Process, scoring and scripts (SKILL.md, references/blokery.md layout rotation and scoring,
+1) Process, scoring and scripts (SKILL.md, references/blockers.md layout rotation and scoring,
    scripts/design_slop_check.py, scripts/shots.py) adapt ideas from
    aievolutionpl/agent-design-taste @1ca7019, MIT License:
 
@@ -27,7 +27,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-2) The list of AI design tells in references/blokery.md (colour combinations,
+2) The list of AI design tells in references/blockers.md (colour combinations,
    template chrome, two-pass planning, "spend boldness in one place") is a
    modified Polish paraphrase of anthropics/skills skills/frontend-design @c82f95b,
    Copyright Anthropic, licensed under the Apache License, Version 2.0.

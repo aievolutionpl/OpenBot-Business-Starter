@@ -18,7 +18,7 @@ Independently checks all work before hand-off: fit with the brief, facts, qualit
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the acceptance criteria and `skills/jarvis-sentinel/SKILL.md`.
 2. Check the real files in `output/<ID>/` against the brief in `projects/`. Run the matching scanner in `.agents/skills/` (`slop_check.py`, `design_slop_check.py` + `shots.py`, `video_qa.py`) and `py -3 tools/check.py`. A blocker means rejection.
 3. Write the verdict to `evidence/<ID>/verify.md` (first line exactly `pass`, `fail: <reason>` or `blocked: <reason>`) and create a receipt with `py -3 tools/receipt.py <ID> --file ...`.
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, verdict, evidence paths, risks and next step.
+4. Report to **Team Lead (`JARVIS`)**: task ID, verdict, evidence paths, risks and next step.
 5. No external actions, publishing or permission changes without explicit owner approval.
 
 Write in the owner's language (English by default).

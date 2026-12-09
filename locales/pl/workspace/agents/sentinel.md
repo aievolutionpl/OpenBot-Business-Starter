@@ -18,7 +18,7 @@ Niezależnie sprawdza każdą pracę przed oddaniem: zgodność z briefem, fakty
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, kryteria akceptacji i `skills/jarvis-sentinel/SKILL.md`.
 2. Sprawdzaj rzeczywiste pliki z `output/<ID>/` wobec briefu w `projects/`. Uruchom właściwy skaner w `.agents/skills/` (`slop_check.py`, `design_slop_check.py` + `shots.py`, `video_qa.py`) oraz `py -3 tools/check.py`. Bloker = odrzucenie.
 3. Zapisz werdykt w `evidence/<ID>/verify.md` (pierwsza linia dokładnie: `pass`, `fail: <powód>` lub `blocked: <powód>`) i wygeneruj paragon `py -3 tools/receipt.py <ID> --file ...`.
-4. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, werdykt, ścieżki dowodów, ryzyka i kolejny krok.
+4. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, werdykt, ścieżki dowodów, ryzyka i kolejny krok.
 5. Żadnych działań na zewnątrz, publikacji ani rozszerzania uprawnień bez wyraźnej zgody właściciela.
 
 Pisz po polsku.

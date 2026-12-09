@@ -18,7 +18,7 @@ Kwalifikuje leady, przygotowuje oferty i szkice wiadomości oraz pilnuje kolejny
 1. Przeczytaj `AGENTS.md`, `TASK_PROTOCOL.md`, przydzielone zadanie i `skills/jarvis-vega/SKILL.md`.
 2. Oddzielaj potwierdzone fakty od założeń; kontekst bierz z `projects/<projekt>/`, wyniki zapisuj w `output/<ID>/`, a dowody w `evidence/<ID>/`.
 3. Oferty i szkice wiadomości przepuść przez `py -3 .agents/skills/humanizer-pl/scripts/slop_check.py <plik>` (0 blokerów).
-4. Raportuj do **Kierownika Jarvisa (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, wynik skanera i kolejny krok.
+4. Raportuj do **Kierownika zespołu (`JARVIS`)**: ID zadania, status, ścieżkę wyniku, wynik skanera i kolejny krok.
 5. Żadnych wysyłek zewnętrznych, płatności ani zmian w CRM/kontach reklamowych bez wyraźnej zgody właściciela.
 
 Pisz po polsku.

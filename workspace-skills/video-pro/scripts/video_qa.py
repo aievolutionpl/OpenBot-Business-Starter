@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""video_qa.py - kontrola gotowego pliku wideo przed oddaniem (lokalnie, ffprobe + ffmpeg).
+"""video_qa.py - checks a finished video file before hand-off (locally, ffprobe + ffmpeg).
 
-Uzycie:
-  py -3 video_qa.py film.mp4 [--platform reels|tiktok|shorts|youtube|feed] [--json]
+Usage:
+  py -3 video_qa.py video.mp4 [--platform reels|tiktok|shorts|youtube|feed] [--json]
 
-Sprawdza: kontener i kodeki, rozdzielczosc i proporcje, fps, dlugosc, obecnosc dzwieku,
-glosnosc (LUFS, true peak), czarne klatki na poczatku, rozmiar pliku.
-Kod wyjscia: 0 = PASS, 1 = FAIL (sa bledy), 2 = PASS z uwagami, 3 = BLOCKED (brak ffmpeg).
+Checks: container and codecs, resolution and aspect ratio, fps, duration, audio presence,
+loudness (LUFS, true peak), black frames at the start, file size.
+Exit code: 0 = PASS, 1 = FAIL (errors), 2 = PASS with warnings, 3 = BLOCKED (no ffmpeg).
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import subprocess
 import sys
 
 PLATFORMS = {
-    # w, h, max_s, min_s, docelowa glosnosc LUFS
+    # w, h, max_s, min_s, target loudness LUFS
     "reels":   {"w": 1080, "h": 1920, "max_s": 180, "min_s": 3, "lufs": -14},
     "tiktok":  {"w": 1080, "h": 1920, "max_s": 600, "min_s": 3, "lufs": -14},
     "shorts":  {"w": 1080, "h": 1920, "max_s": 180, "min_s": 3, "lufs": -14},
@@ -63,7 +63,7 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 0
     if not (tool("ffprobe") and tool("ffmpeg")):
-        print("BLOCKED: brak ffmpeg/ffprobe w PATH.")
+        print("BLOCKED: ffmpeg/ffprobe not found in PATH.")
         return 3
     spec = PLATFORMS[plat]
     path = files[0]
@@ -73,7 +73,7 @@ def main(argv: list[str]) -> int:
     dur = float(info.get("format", {}).get("duration", 0) or 0)
     errors, warns, facts = [], [], {}
     if not v:
-        errors.append("brak strumienia wideo")
+        errors.append("no video stream")
     else:
         w, h = int(v["width"]), int(v["height"])
         num, den = (v.get("avg_frame_rate") or "0/1").split("/")
@@ -81,43 +81,43 @@ def main(argv: list[str]) -> int:
         facts.update(video=f'{v.get("codec_name")} {w}x{h} {fps} fps {v.get("pix_fmt")}')
         if (w, h) != (spec["w"], spec["h"]):
             if abs(w / h - spec["w"] / spec["h"]) > 0.01:
-                errors.append(f"proporcje {w}x{h}, a {plat} wymaga {spec['w']}x{spec['h']}")
+                errors.append(f"aspect ratio {w}x{h}, but {plat} needs {spec['w']}x{spec['h']}")
             else:
-                warns.append(f"rozdzielczosc {w}x{h}, zalecane {spec['w']}x{spec['h']}")
+                warns.append(f"resolution {w}x{h}, recommended {spec['w']}x{spec['h']}")
         if v.get("codec_name") not in ("h264", "hevc"):
-            warns.append(f"kodek {v.get('codec_name')}, najbezpieczniej h264")
+            warns.append(f"codec {v.get('codec_name')}, h264 is the safest")
         if v.get("pix_fmt") not in ("yuv420p", "yuvj420p"):
-            warns.append(f"pix_fmt {v.get('pix_fmt')}, ustaw yuv420p (zgodnosc z telefonami)")
+            warns.append(f"pix_fmt {v.get('pix_fmt')}, use yuv420p (phone compatibility)")
         if fps and not (23.9 <= fps <= 60.01):
-            warns.append(f"nietypowe fps {fps}")
+            warns.append(f"unusual fps {fps}")
         b = black_start(path)
         if b > 0.3:
-            warns.append(f"czarny ekran na starcie przez {b:.1f} s, hook musi byc od pierwszej klatki")
-    facts["dlugosc_s"] = round(dur, 2)
+            warns.append(f"black screen for {b:.1f} s at the start; the hook must start on the first frame")
+    facts["duration_s"] = round(dur, 2)
     if dur > spec["max_s"]:
-        errors.append(f"za dlugi: {dur:.1f} s, limit {spec['max_s']} s")
+        errors.append(f"too long: {dur:.1f} s, limit {spec['max_s']} s")
     if dur < spec["min_s"]:
-        errors.append(f"za krotki: {dur:.1f} s")
+        errors.append(f"too short: {dur:.1f} s")
     if not a:
-        warns.append("brak dzwieku (OK tylko, jesli celowo)")
+        warns.append("no audio (fine only if on purpose)")
     else:
         facts["audio"] = f'{a.get("codec_name")} {a.get("sample_rate")} Hz'
         ln = loudness(path)
         if ln:
             i, tp = float(ln["input_i"]), float(ln["input_tp"])
-            facts["glosnosc"] = f"{i} LUFS, true peak {tp} dBTP"
+            facts["loudness"] = f"{i} LUFS, true peak {tp} dBTP"
             if i < -60:
-                warns.append("dzwiek prawie cichy (cisza?)")
+                warns.append("audio almost silent (silence?)")
             elif abs(i - spec["lufs"]) > 2:
-                warns.append(f"glosnosc {i} LUFS, cel ok. {spec['lufs']} LUFS (przepis: normalizacja)")
+                warns.append(f"loudness {i} LUFS, target about {spec['lufs']} LUFS (see the loudness recipe)")
             if tp > -1.0:
-                warns.append(f"true peak {tp} dBTP, ryzyko przesteru (cel <= -1)")
+                warns.append(f"true peak {tp} dBTP, clipping risk (target <= -1)")
     size_mb = os.path.getsize(path) / 1_048_576
-    facts["rozmiar_MB"] = round(size_mb, 1)
+    facts["size_MB"] = round(size_mb, 1)
     if size_mb > 250:
-        warns.append(f"duzy plik {size_mb:.0f} MB")
-    verdict = "FAIL" if errors else ("PASS z uwagami" if warns else "PASS")
-    result = {"plik": path, "platforma": plat, "wynik": verdict, "fakty": facts, "bledy": errors, "uwagi": warns}
+        warns.append(f"large file {size_mb:.0f} MB")
+    verdict = "FAIL" if errors else ("PASS with warnings" if warns else "PASS")
+    result = {"file": path, "platform": plat, "result": verdict, "facts": facts, "errors": errors, "warnings": warns}
     if as_json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
@@ -125,9 +125,9 @@ def main(argv: list[str]) -> int:
         for k, val in facts.items():
             print(f"  {k}: {val}")
         for e in errors:
-            print(f"  BLAD: {e}")
+            print(f"  ERROR: {e}")
         for w_ in warns:
-            print(f"  uwaga: {w_}")
+            print(f"  warning: {w_}")
     return 1 if errors else (2 if warns else 0)
 
 

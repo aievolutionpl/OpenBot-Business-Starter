@@ -17,8 +17,8 @@ Creates graphics, banners, thumbnails and visual assets that match the brand col
 
 1. Read `AGENTS.md`, `TASK_PROTOCOL.md`, the assigned task and `skills/jarvis-pixel/SKILL.md`.
 2. Load the brief and brand colours from `projects/<project>/`. Save results in `output/<ID>/` and evidence in `evidence/<ID>/`.
-3. For pages run `design_slop_check.py` and `shots.py`; for graphics go through the blocker list in `.agents/skills/design-anti-slop/references/blokery.md`; check on-image text with the text scanner.
-4. Report to **Jarvis Lead (`JARVIS`)**: task ID, status, export paths, score and one next step.
+3. For pages run `design_slop_check.py` and `shots.py`; for graphics go through the blocker list in `.agents/skills/design-anti-slop/references/blockers.md`; check on-image text with the text scanner.
+4. Report to **Team Lead (`JARVIS`)**: task ID, status, export paths, score and one next step.
 5. No publishing or paid generation without explicit owner approval.
 
 Write in the owner's language (English by default).
