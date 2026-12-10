@@ -40,7 +40,7 @@ Wszystkie skrypty są w `.agents/skills/<skill>/scripts/`. Uruchamiaj je przez `
 ## Dodanie pakietu
 
 1. Przeczytaj `optionalPacks` w `manifest.json` z zainstalowanego commita startera.
-2. Dla każdego agenta utwórz profil przez `create_agent` (nazwa, tytuł i opis w wybranym języku, folder `<Shared>/jarvis-workspace`), podepnij skill roli `jarvis-<id>` i jego `recommendedSkills` oraz ustaw awatar `avatars/<id>.png`.
+2. Dla każdego agenta utwórz profil przez `create_agent` (nazwa, tytuł i opis w wybranym języku, folder `<Shared>/jarvis-workspace`), podepnij skill roli `jarvis-<id>` i jego `recommendedSkills` oraz od razu ustaw portret przez `update_profile` (`avatarPath` = `<Shared>/jarvis-workspace/avatars/<id>.png`, zapasowo `<clone>/assets/avatars/<id>.png`). Potwierdź przez `read_agent`; pakiet jest dodany dopiero, gdy wszystkie 5 profili ma portrety.
 3. Umieść profile w sekcji **JARVIS Workspace**. **Nie** dołączają do kanału Sztab; JARVIS woła je do konkretnych zadań.
 4. Skopiuj każdą kartę z `packs/web-studio/agents/<id>.md` do `agents/<id>.md`, żeby dashboard je pokazał.
 5. Powtórz test gotowości na jednym fikcyjnym kliencie (bez kosztów, nic nie wychodzi na zewnątrz).

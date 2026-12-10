@@ -40,7 +40,7 @@ All scripts live in `.agents/skills/<skill>/scripts/`. Run them with `py -3` (Wi
 ## Adding the pack
 
 1. Read `optionalPacks` in `manifest.json` from the installed starter commit.
-2. For each agent, create the profile with `create_agent` (name, title and description in the chosen language, folder `<Shared>/jarvis-workspace`), attach its role skill `jarvis-<id>` and its `recommendedSkills`, and set the avatar `avatars/<id>.png`.
+2. For each agent, create the profile with `create_agent` (name, title and description in the chosen language, folder `<Shared>/jarvis-workspace`), attach its role skill `jarvis-<id>` and its `recommendedSkills`, and set its portrait right away with `update_profile` (`avatarPath` = `<Shared>/jarvis-workspace/avatars/<id>.png`, fallback `<clone>/assets/avatars/<id>.png`). Confirm it with `read_agent`; the pack is added only when all 5 profiles show their portraits.
 3. Put the profiles in the **JARVIS Workspace** section. They do **not** join the HQ channel; JARVIS calls them by task.
 4. Copy each card from `packs/web-studio/agents/<id>.md` to `agents/<id>.md` so the dashboard shows them.
 5. Run the readiness test again on one fictional client (no cost, nothing sent).

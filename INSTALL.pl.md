@@ -36,6 +36,7 @@ Właściciel zaczyna instalację prośbą w czacie, np. *„Zainstaluj ten plugi
 2. **Brakujące profile** twórz pojedynczo przez `create_agent` z `name`, `title`, `description` z `i18n.pl` oraz `folders` = `<Shared>/jarvis-workspace`.
    - Role `kind: "team"` dziedziczą model agenta instalującego.
    - Narzędzia obrazowe (`kind: "image-tool"`: Image Gemini i Image GPT): sprawdź dostawcę z `providerHint` przez `list_models`. Jeśli jest i obsługuje obrazy, użyj go. Jeśli nie, utwórz profil na modelu instalującym w trybie szkicu promptów i zaznacz to w raporcie. Nie testuj płatnej generacji.
+   - **Od razu ustaw portret**, zanim utworzysz kolejny profil: `update_profile` z `avatarPath` = `<Shared>/jarvis-workspace/avatars/<id>.png` (zob. krok 4). Profil nie jest gotowy, dopóki awatar nie jest potwierdzony.
    - Jako `initialMessage` podaj rolę z `manifest.json` i poproś agenta o przeczytanie `<Shared>/jarvis-workspace/START_HERE.md` oraz karty `agents/<id>.md`, a potem o potwierdzenie gotowości.
    - Zapisz `nativeId` każdego profilu w `<Shared>/jarvis-workspace/registry.json`. Przy wznowieniu dopisz folder współdzielony przez `add_agent_folders`, jeśli go brakuje.
 3. **Rejestracja i przypisanie skilli** (`list_local_skills`, `create_skill`, `install_local_skill`):
@@ -43,7 +44,11 @@ Właściciel zaczyna instalację prośbą w czacie, np. *„Zainstaluj ten plugi
    - Zarejestruj **3 skanery jakości** z `<clone>/workspace-skills/humanizer-pl`, `design-anti-slop` i `video-pro`.
    - Każdemu z 16 profili przypisz jego skill `jarvis-<id>` oraz zarejestrowane pozycje z `recommendedSkills`. Sprawdź przez `read_agent`, że są zainstalowane i włączone. Nie włączaj ponownie skilli wyłączonych przez właściciela.
    - Pozostałe skille procesowe `workspace-*` są już dostępne dla wszystkich w `<Shared>/jarvis-workspace/.agents/skills/` i przez `tools/route.py`.
-4. **Awatary:** dla każdego nowego profilu (albo istniejącego bez własnej ikony) wywołaj `update_profile` z `avatarPath` = `<Shared>/jarvis-workspace/avatars/<id>.png` (PNG, poniżej 512 KB). Potwierdź wynik narzędzia.
+4. **Awatary (każdy profil dostaje portret z repozytorium):** 21 portretów leży w `assets/avatars/<id>.png` (pole `avatar` w manifeście), a instalator kopiuje je do `<Shared>/jarvis-workspace/avatars/<id>.png`. Dla każdego nowego profilu (albo istniejącego bez własnej ikony):
+   - wywołaj `update_profile` z `avatarPath` = `<Shared>/jarvis-workspace/avatars/<id>.png` (kwadratowy PNG, poniżej 512 KB);
+   - jeśli narzędzie odrzuci tę ścieżkę (np. czyta tylko z Twojego workspace, jak `create_skill`), ponów raz z `<clone>/assets/avatars/<id>.png`; oba pliki są identyczne;
+   - potwierdź przez `read_agent`, że profil ma awatar. Nigdy nie generuj, nie pobieraj ani nie podmieniaj obrazu; jeśli obie ścieżki zawiodą, zapisz profil i dokładny błąd do raportu końcowego.
+   - Zachowaj własną ikonę właściciela, jeśli profil już ją ma.
 
 ## 3. Kanał, sekcja, tło i próba gotowości
 
@@ -56,7 +61,7 @@ Właściciel zaczyna instalację prośbą w czacie, np. *„Zainstaluj ten plugi
    - `bubbles`: `manifest.json` → `backdrop.bubbles`.
    Wpisz `Black Dots` w `registry.json` (`backdrop`). Bez narzędzia wskaż właścicielowi `appearance/README.md` (ręczne wgranie `Black Dots.mp4`).
 4. **Próba gotowości (bez kosztów i bez działań zewnętrznych):**
-   - Odczytaj ponownie `list_agents`, skille profili i skład kanału.
+   - Odczytaj ponownie `list_agents`, skille profili, skład kanału i **awatar każdego profilu** (`read_agent`): oczekiwane 16/16 (plus 5/5 dla pakietu Web Studio). Brakujący portret ustaw teraz jak w kroku 2.4.
    - Poproś **Kierownika zespołu** o przekazanie bezpiecznego zadania **Marketingowi**: jeden szkic posta dla fikcyjnej kawiarni Kłos (jedno wezwanie do działania, skan `humanizer-pl` z 0 blokerów, zapis w `output/DEMO-01/`). Potem **Kontrola jakości** wpisuje `pass` w `evidence/DEMO-01/verify.md`, uruchamia `tools/receipt.py DEMO-01 --file ...` i zamyka zadanie w `TASKS.md`.
    - Na koniec ponownie `py -3 "<Shared>/jarvis-workspace/tools/check.py"` i `task.py check`.
-5. **Raport końcowy:** ścieżka `<Shared>/jarvis-workspace`, stan folderu, 16 profili, skille, kanał, sekcja, tło, wynik próby i ewentualne braki narzędzi lub dostawców. Dopiero po udanej próbie zapytaj, czy dodać opcjonalny **pakiet Web Studio** (5 agentów dla studia stron i sklepów: `BRIEF`, `FRAME`, `CRAFT`, `STACK`, `LAUNCH`) z `optionalPacks` w `manifest.json` albo inne role z `OPTIONAL_AGENT.md`. Agentów z pakietu twórz dopiero po wyraźnym „tak”, według `packs/web-studio/README.md`.
+5. **Raport końcowy:** ścieżka `<Shared>/jarvis-workspace`, stan folderu, 16 profili, awatary (`16/16` albo profile bez portretu i powód), skille, kanał, sekcja, tło, wynik próby i ewentualne braki narzędzi lub dostawców. Dopiero po udanej próbie zapytaj, czy dodać opcjonalny **pakiet Web Studio** (5 agentów dla studia stron i sklepów: `BRIEF`, `FRAME`, `CRAFT`, `STACK`, `LAUNCH`) z `optionalPacks` w `manifest.json` albo inne role z `OPTIONAL_AGENT.md`. Agentów z pakietu twórz dopiero po wyraźnym „tak”, według `packs/web-studio/README.md`.
