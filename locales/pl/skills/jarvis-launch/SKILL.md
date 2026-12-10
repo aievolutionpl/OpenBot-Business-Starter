@@ -3,7 +3,7 @@ name: jarvis-launch
 description: "JARVIS · Start i wydajność (LAUNCH). Lista startowa, SEO i szybkość. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Start i wydajność (LAUNCH)

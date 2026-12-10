@@ -10,6 +10,7 @@
 | `TASKS.md` | ID zadania, właściciel, status, następny krok i link do dowodu | Domysły przedstawione jako ukończone zadanie |
 | `memory/facts/<slug>.md` | Jedno stałe, sprawdzone stwierdzenie ze źródłem, datą i zakresem (`tools/fact.py add`) | Kilka faktów w jednym pliku, chwilowe obserwacje albo osobiste preferencje |
 | `memory/FACTS.md` | Generowany jednowierszowy indeks tych plików plus odnośniki do baz wiedzy firm | Same fakty |
+| `projects/<klient>/client.json`, `CLIENT.md` | Stan i karta klienta prowadzone przez `tools/client.py`: etap, wynik gotowości, zadanie audytu, następne kroki | Fakty (te są w mózgu firmy) |
 | `projects/<klient>/brain/` | Fakty o kliencie ze statusem i źródłami, zatwierdzone twierdzenia publiczne, tokeny marki (zob. `workspace-company-brain`) | Druga kopia w `memory/facts/`; w `memory/FACTS.md` zostaw tylko odnośnik |
 | `projects/<id>/CONTEXT.md` | Kontrakt projektu: dokładne dane wejściowe (ten przebieg i każdy przebieg), czego NIE wczytywać, proces, wyniki, kontrola | Fakty, szkice albo historia; ten plik kieruje, szczegóły są w materiałach |
 | `projects/<id>/reference/` | Stały materiał używany przy każdym przebiegu: głos marki, zasady, marka, schematy | Szkice z jednego przebiegu (te idą do `output/<id-zadania>/`) |

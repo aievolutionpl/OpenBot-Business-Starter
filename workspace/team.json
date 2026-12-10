@@ -23,7 +23,8 @@
         "workspace-grill",
         "workspace-handoff",
         "workspace-report",
-        "find-skills"
+        "find-skills",
+        "workspace-client-onboarding"
       ],
       "avatar": "avatars/jarvis.png",
       "mission": "Turns a goal into tasks in TASKS.md, splits work between specialists (max 3 at once) and accepts the result after Quality Control."
@@ -173,7 +174,8 @@
         "workspace-continuity",
         "workspace-dreaming",
         "client-handover",
-        "company-brain-builder"
+        "company-brain-builder",
+        "workspace-client-onboarding"
       ],
       "avatar": "avatars/athena.png",
       "mission": "Turns scattered notes into clear guides, FAQs and a base of company facts and decisions."

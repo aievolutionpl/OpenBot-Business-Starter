@@ -5,6 +5,7 @@ Wszystkie przepływy działają we wspólnym katalogu `jarvis-workspace` (`proje
 | Zdarzenie / potrzeba | Kolejność ról | Wynik |
 | --- | --- | --- |
 | Poranek w dni robocze | `ECHO` + `ORION` → `JARVIS` | Przegląd poczty, kalendarza, radar zmian i 3 priorytety |
+| Firma dołącza do workspace | `JARVIS` (`tools/client.py add --crawl`) → `ATHENA` (research, pytania do właściciela, `tools/client.py audit`) → `SENTINEL` | `projects/<slug>/` z audytowanym mózgiem firmy, wynikiem gotowości i otwartymi pytaniami |
 | Nowy brief klienta | `VEGA` → `ATHENA` → `NOVA` → `SENTINEL` | Baza faktów klienta i szkic pierwszej kampanii |
 | Nowa strona lub aplikacja | `ATLAS` + `ORION` → `PIXEL` → `SENTINEL` | Przetestowany kod, audyt SEO i zrzuty podglądu |
 | Pakiet treści tygodniowych | `CONTENT-PLANNER` + `NOVA` → `PIXEL` + `MOTION` → `PULSE` → `SENTINEL` | Briefy, grafiki, rolki, kalendarz i kontrola QA |

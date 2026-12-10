@@ -12,15 +12,15 @@ Message **Team Lead** with a **goal, a deadline and your materials**. The lead g
 | `agents/` | One card per role (`jarvis.md` … `image-gpt.md`) | you need the details of one role |
 | [TASKS.md](TASKS.md) | Task board kept by `tools/task.py` | you check progress, deadlines and evidence |
 | [ACTIVE_CONTEXT.md](ACTIVE_CONTEXT.md) | Current state and the single next step | you come back after a break or start a new session |
-| [projects/](projects/README.md) | Briefs and source material per project | you start a project or load its context |
+| [projects/](projects/README.md) | Briefs per project; one folder per client company with its brain (`tools/client.py`) | you start a project, onboard a company or load its context |
 | [output/](output/README.md) | Finished results (`output/<ID>/`) | you collect the result of a task |
 | [evidence/](evidence/README.md) | Test evidence (`verify.md` and `receipt.json`) | you check what was really verified |
 | [approvals/](approvals/README.md) | Owner approvals for external actions | something is about to leave the team |
 | [3d/](3d/README.md) | 3D scenes, models and exports (`.blend`, `.glb`, `.stl`) | the 3D Designer is working |
 | `memory/` | [Facts](memory/FACTS.md), [decisions](memory/DECISIONS.md), [procedures](memory/SOP.md) | you look for an agreed fact or record a new one |
 | `skills/` | 21 role playbooks (`jarvis-*`; 5 belong to the optional [Web Studio pack](packs/web-studio/README.md)) | an agent works inside its role |
-| `.agents/skills/` | 60 working skills, including 3 quality scanners and 4 web check scripts | the [router](ROUTER.md) or the [skill map](SKILL_MAP.md) points to a method |
-| `tools/` | 9 CLI scripts (Python standard library only) | you manage the board, facts, receipts and routing |
+| `.agents/skills/` | 61 working skills, including 3 quality scanners and 4 web check scripts | the [router](ROUTER.md) or the [skill map](SKILL_MAP.md) points to a method |
+| `tools/` | 10 CLI scripts (Python standard library only) | you manage the board, facts, receipts and routing |
 | `templates/` | 7 templates for notes, decisions and handoffs | you open a new project or report |
 | [appearance/](appearance/README.md) | The `Black Dots` backdrop (MP4 video and JPG image) | you set up the look of the OpenBot app |
 | `dashboard/` | Local team dashboard in an Obsidian Glass style | you want to see team cards and results in a browser |
@@ -53,6 +53,7 @@ py -3 tools/check.py                              # checks links and evidence
 py -3 tools/task.py check                         # checks the TASKS.md board
 py -3 tools/route.py "Write an Instagram post"    # picks a working skill
 py -3 tools/team_route.py "Build a website"       # points to the right specialist
+py -3 tools/client.py add "Acme" --url https://acme.example --crawl   # onboards a company + audit
 ```
 
 Team dashboard in the browser: go to `dashboard/` and run `npm start` (opens `http://127.0.0.1:4173`).

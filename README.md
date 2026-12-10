@@ -8,9 +8,9 @@
 
 <p align="center">
   <a href="https://openbot.run"><img alt="Built for OpenBot" src="assets/readme/badges/openbot.en.svg"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.4.0" src="assets/readme/badges/version.en.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.5.0" src="assets/readme/badges/version.en.svg"></a>
   <img alt="16 agents + 5 optional" src="assets/readme/badges/agents.en.svg">
-  <img alt="81 skills" src="assets/readme/badges/skills.en.svg">
+  <img alt="82 skills" src="assets/readme/badges/skills.en.svg">
   <img alt="Languages EN and PL" src="assets/readme/badges/languages.en.svg">
   <a href="LICENSE"><img alt="MIT license" src="assets/readme/badges/license.en.svg"></a>
 </p>
@@ -43,7 +43,7 @@ Paste this into the chat of your local OpenBot agent (it needs terminal access a
 ```text
 Install the OpenBot Business Starter plugin from https://github.com/aievolutionpl/OpenBot-Business-Starter.
 Read SKILL.md, INSTALL.md and manifest.json from the cloned commit.
-Set up the shared jarvis-workspace folder, install the 81 skills, create the 16 agents with portraits,
+Set up the shared jarvis-workspace folder, install the 82 skills, create the 16 agents with portraits,
 the HQ channel, the JARVIS Workspace section and the Black Dots backdrop, then run the readiness test.
 Keep my existing files and profiles. No schedules or paid actions without my approval.
 ```
@@ -55,7 +55,7 @@ Want the Polish workspace? Write the prompt in Polish or add *"Use the Polish ve
 ### What happens after you paste it
 
 1. **Safe preview.** The agent clones the repo into its own workspace and runs `install_files.py --shared "<Shared>"` as a dry run. Nothing is written yet.
-2. **The shared folder.** With `--apply` (and `--claude` if you also use Claude Code) it creates `jarvis-workspace`: folder structure, memory, 9 CLI tools, the dashboard and all **81 skills** (21 role playbooks + 57 process skills + 3 QA scanners).
+2. **The shared folder.** With `--apply` (and `--claude` if you also use Claude Code) it creates `jarvis-workspace`: folder structure, memory, 10 CLI tools, the dashboard and all **82 skills** (21 role playbooks + 58 process skills + 3 QA scanners).
 3. **The 16 OpenBot agents.** It creates the missing profiles (existing ones are found by their `marker`), uploads their portraits, attaches their skills, creates the **HQ** channel (12 core roles) and the **JARVIS Workspace** section, and sets the **Black Dots** backdrop.
 4. **Readiness test.** **Team Lead** hands a safe trial job (a draft post for the fictional café Kłos) to **Marketing**. **Quality Control** checks it with the text scanner and signs it off with a receipt. You get a report with evidence.
 
@@ -151,20 +151,20 @@ jarvis-workspace/
 ├── ACTIVE_CONTEXT.md, TASKS.md       # Current state and the task board with a QA gate
 ├── agents/                           # 16 role cards (jarvis.md ... image-gpt.md)
 ├── skills/                           # 21 role playbooks (16 core + 5 Web Studio)
-├── .agents/skills/                   # 60 skills (57 process skills + 3 QA scanners)
+├── .agents/skills/                   # 61 skills (58 process skills + 3 QA scanners)
 ├── memory/                           # FACTS.md (index), DECISIONS.md, SOP.md, ACTIVITY.json
 ├── templates/                        # Brief, task, handoff, decision and report templates
 ├── projects/, output/, evidence/     # Briefs, results and evidence under one task ID
 ├── approvals/, workflows/, learning/ # Owner approvals, automations and improvement ideas
 ├── 3d/                               # 3D Designer scenes and exports (.blend, .glb, .stl)
 ├── avatars/, appearance/             # 16 PNG portraits and the Black Dots backdrop
-├── tools/                            # 9 CLI tools in plain Python
+├── tools/                            # 10 CLI tools in plain Python
 └── dashboard/                        # Local team view
 ```
 
 OpenBot keeps its own system files next to it in `Shared/` (for example `Data/` and `Transfers/`). The installer never touches them.
 
-### 9 local CLI tools (`tools/`)
+### 10 local CLI tools (`tools/`)
 
 All tools use only the Python standard library.
 
@@ -179,6 +179,7 @@ All tools use only the Python standard library.
 | `publish_lock.py` | Publish lock that stops two agents from overwriting the same deploy target. |
 | `review.py` | Daily and weekly reports plus improvement proposals from `memory/ACTIVITY.json`. |
 | `index.py` | Builds a light keyword index of project files and facts. |
+| `client.py` | Onboards a company that joins the workspace: creates `projects/<slug>/` (card, contract, brief, `reference/`, `assets/`, `brain/`), opens the audit task, runs the company-brain audit (capture, validate, build, score) and prints the exact files each subagent loads (`context <slug> --role <role>`). |
 
 ---
 
@@ -255,7 +256,7 @@ After the install, try a safe job with no cost and nothing leaving your computer
 
 ## Status
 
-- **Tested automatically** (`python -m unittest discover -s tests -v`, on CI for Windows and Linux with Python 3.10 and 3.12): manifest consistency, the format of all 81 skills, 21 unique portraits, the optional Web Studio pack, the web check scripts, the backdrop files, English and Polish installs, the Polish overlay matching the English base, idempotent and concurrent installs, no secrets or hard-coded user paths, the CLI tools (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`), the `humanizer-pl` and `design-anti-slop` scanners and the dashboard reading 16 profiles.
+- **Tested automatically** (`python -m unittest discover -s tests -v`, on CI for Windows and Linux with Python 3.10 and 3.12): manifest consistency, the format of all 82 skills, 21 unique portraits, the optional Web Studio pack, the web check scripts, the backdrop files, English and Polish installs, the Polish overlay matching the English base, idempotent and concurrent installs, no secrets or hard-coded user paths, the CLI tools (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`, `client.py`), the `humanizer-pl` and `design-anti-slop` scanners and the dashboard reading 16 profiles.
 - **Not yet verified:** a full one-prompt run that creates the 16 native agents and the channel on a clean OpenBot instance, and any native "plugin import" in OpenBot. Please open an issue if your install stops somewhere.
 
 ---

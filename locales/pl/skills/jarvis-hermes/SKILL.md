@@ -3,7 +3,7 @@ name: jarvis-hermes
 description: "JARVIS · Automatyzacje (HERMES). Projektowanie procesów cyklicznych, harmonogramów i testów na sucho."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Automatyzacje (HERMES)

@@ -11,7 +11,7 @@ Zamienia cel w listę zadań w `TASKS.md`, rozdziela pracę między specjalistó
 | **Czego nie zrobi** | nie publikuje, nie wysyła, nie płaci i nie zmienia kont bez wyraźnej zgody właściciela |
 | **Model** | Dziedziczony z profilu OpenBot (zalecany: Claude Opus 5.5) |
 | **Playbook** | `skills/jarvis-jarvis/SKILL.md` |
-| **Skile** | `find-skills`, `workspace-backlog-triage`, `workspace-coordinate`, `workspace-grill`, `workspace-handoff`, `workspace-intake`, `workspace-plan`, `workspace-report`, `workspace-verify` |
+| **Skile** | `find-skills`, `workspace-backlog-triage`, `workspace-client-onboarding`, `workspace-coordinate`, `workspace-grill`, `workspace-handoff`, `workspace-intake`, `workspace-plan`, `workspace-report`, `workspace-verify` |
 
 ## Jak pracuje
 

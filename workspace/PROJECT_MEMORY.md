@@ -10,6 +10,7 @@
 | `TASKS.md` | Task ID, owner, status, next action and evidence link | Speculation presented as a completed task |
 | `memory/facts/<slug>.md` | One stable verified statement with source, date and scope (`tools/fact.py add`) | Several facts in one file, temporary observations or personal preferences |
 | `memory/FACTS.md` | A generated one-line index of those files, plus pointer lines to company brains | The facts themselves |
+| `projects/<client>/client.json`, `CLIENT.md` | Client state and card kept by `tools/client.py`: stage, readiness score, audit task, next actions | Facts (those live in the brain) |
 | `projects/<client>/brain/` | Client facts with status and sources, approved public claims, brand tokens (see `workspace-company-brain`) | A second copy in `memory/facts/`; keep only a pointer line in `memory/FACTS.md` |
 | `projects/<id>/CONTEXT.md` | The project's contract: exact inputs (this run vs every run), Do NOT load, process, outputs, check | Facts, drafts or history; it routes, references hold the detail |
 | `projects/<id>/reference/` | Stable material reused every run: voice, rules, brand, schemas | Run-specific drafts (those go to `output/<task-id>/`) |

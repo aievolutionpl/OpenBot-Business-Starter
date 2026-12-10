@@ -29,6 +29,7 @@ Run the local router from [ROUTER.md](ROUTER.md) before a larger task, then load
 | Visual direction | `workspace-design` | Visual spec and checklist |
 | Campaign or offer | `workspace-marketing` | Message map, channel plan and success measure |
 | Short 9:16 video script | `workspace-reels` | Timed script, shot list and captions |
+| A company joins the workspace | `workspace-client-onboarding` | `projects/<slug>/` folders, audit task, company brain, context per role |
 | Work for a real company | `workspace-company-brain` | Client facts, approved claims, brand tokens |
 | Meta ads (FB/IG) | `workspace-meta-ads` | Creative variants and test plan (no spend) |
 | Search visibility | `workspace-seo` | SEO audit with evidence and a priority list |

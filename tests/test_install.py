@@ -54,7 +54,7 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(result["package"], "valid")
         self.assertEqual((result["roles"], result["imageTools"]), (14, 2))
         self.assertEqual(result["roleSkills"], 16)
-        self.assertEqual(result["workspaceSkills"], 60)
+        self.assertEqual(result["workspaceSkills"], 61)
         self.assertEqual(result["qualityScanners"], 3)
         self.assertEqual(result["avatars"], 21)
         self.assertEqual(result["optionalAgents"], 5)

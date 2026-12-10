@@ -23,7 +23,8 @@
         "workspace-grill",
         "workspace-handoff",
         "workspace-report",
-        "find-skills"
+        "find-skills",
+        "workspace-client-onboarding"
       ],
       "avatar": "avatars/jarvis.png",
       "mission": "Zamienia cel w listę zadań w TASKS.md, rozdziela pracę między specjalistów (max 3 naraz) i odbiera wynik po Kontroli jakości."
@@ -173,7 +174,8 @@
         "workspace-continuity",
         "workspace-dreaming",
         "client-handover",
-        "company-brain-builder"
+        "company-brain-builder",
+        "workspace-client-onboarding"
       ],
       "avatar": "avatars/athena.png",
       "mission": "Zamienia rozproszone notatki w uporządkowane instrukcje, FAQ oraz bazę faktów i decyzji firmy."

@@ -28,7 +28,7 @@ REQUIRED_WORKSPACE_FILES = {
     "projects/README.md", "output/README.md", "evidence/README.md",
     "approvals/README.md", "workflows/README.md", "reports/README.md", "learning/README.md",
     "3d/README.md",
-    "tools/check.py", "tools/fact.py", "tools/index.py", "tools/publish_lock.py",
+    "tools/check.py", "tools/client.py", "tools/fact.py", "tools/index.py", "tools/publish_lock.py",
     "tools/receipt.py", "tools/review.py", "tools/route.py", "tools/task.py", "tools/team_route.py",
     "dashboard/package.json", "dashboard/server.mjs", "dashboard/lib/scanner.mjs",
 }

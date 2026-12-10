@@ -2,6 +2,18 @@
 
 All notable changes to OpenBot Business Starter. Versions follow the `version` in `SKILL.md`.
 
+## 1.5.0 (2026-12-10)
+
+- **Client onboarding.** A company that joins the workspace gets its own folder and an automatic company-brain audit. New skill `workspace-client-onboarding` and new tool `tools/client.py` (standard library only):
+  - `add "<Company>" --url <site> [--competitor <url>] [--crawl]` creates `projects/<slug>/` with `client.json`, `CLIENT.md` (client card), `CONTEXT.md` (project contract), `brief.md`, `reference/`, `assets/` and `brain/`, with a stub `AGENT_CONTEXT.md` and `approved_claims.json` so every downstream skill works from minute one. It opens the `BRAIN-<SLUG>` audit task for Company Knowledge (`ATHENA`) and writes one pointer line per client into `memory/FACTS.md`.
+  - `audit <slug> [--crawl]` drives the bundled company-brain-builder engine: capture (only with the owner's OK), validate, build, score. It refreshes the client card, stage (`new`, `draft`, `ready`), readiness score and next actions. Without the engine's Python packages the client stays in manual mode; without cairosvg the brand board is built as SVG.
+  - `context <slug> --role <role>` prints the exact files a subagent loads for that client and role, with warnings (not audited, no approved claims, brain older than 90 days). `list` and `check` show every client and catch broken folders.
+- The router sends "add our company", "nowy klient", "dołączam firmę" and similar briefs to the onboarding route; the team router sends them to Company Knowledge.
+- `AGENTS.md`, `WORKFLOWS.md`, `ROUTER.md`, `SKILL_MAP.md`, `PROJECT_MEMORY.md`, `START_HERE.md` and `projects/README.md` (EN/PL) describe the flow. The Team Lead and Company Knowledge gained the skill; the Team Lead passes the `context` file list with every client task.
+- `workspace-company-brain` manual mode now writes `approved_claims.json` in the same shape as the engine (`{"claims": [...]}`), so manual and engine-built packs read the same way.
+- `.gitignore` keeps `projects/*/brain/` and `projects/*/assets/` (private client data) out of Git.
+- 82 skills in total (61 workspace skills), 10 CLI tools.
+
 ## 1.4.0 (2026-12-09)
 
 - Six full skills from the AI Evolution repositories ship in `.agents/skills/` with their references and scripts: `meta-ads-designer`, `agent-design-taste`, `company-brain-builder`, `epic-motion-sites`, `cyber-defense` and `creative-director` (from Social Motion Agent). Each ends with an "In the OpenBot workspace" section that names its roles, its commands and its approval rules.
