@@ -26,6 +26,7 @@ JSON includes primary, next_skill, route, candidates, reason and advisory_only. 
 
 | Request | Suggested sequence |
 | --- | --- |
+| A company joins the workspace | client-onboarding → company-brain → verify → handoff |
 | Meta Ads for a known client | company-brain → meta-ads → ad-creative → visual-qa → verify → handoff |
 | Organic social post | social-content → humanizer → verify → handoff |
 | Improve a repository | improve → select the next skill after evidence and authorized scope |

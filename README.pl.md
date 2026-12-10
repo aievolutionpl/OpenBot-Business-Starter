@@ -8,9 +8,9 @@
 
 <p align="center">
   <a href="https://openbot.run"><img alt="Dla OpenBot" src="assets/readme/badges/openbot.pl.svg"></a>
-  <a href="CHANGELOG.md"><img alt="Wersja 1.4.0" src="assets/readme/badges/version.pl.svg"></a>
+  <a href="CHANGELOG.md"><img alt="Wersja 1.5.0" src="assets/readme/badges/version.pl.svg"></a>
   <img alt="16 agentów + 5 opcjonalnych" src="assets/readme/badges/agents.pl.svg">
-  <img alt="81 skilli" src="assets/readme/badges/skills.pl.svg">
+  <img alt="82 skilli" src="assets/readme/badges/skills.pl.svg">
   <img alt="Języki EN i PL" src="assets/readme/badges/languages.pl.svg">
   <a href="LICENSE"><img alt="Licencja MIT" src="assets/readme/badges/license.pl.svg"></a>
 </p>
@@ -43,7 +43,7 @@ Wklej to do czatu lokalnego agenta OpenBot (potrzebuje dostępu do terminala i n
 ```text
 Zainstaluj plugin OpenBot Business Starter z https://github.com/aievolutionpl/OpenBot-Business-Starter.
 Przeczytaj SKILL.md, INSTALL.pl.md i manifest.json z pobranego commita. Użyj wersji polskiej (--lang pl).
-Przygotuj wspólny folder jarvis-workspace, zainstaluj 81 skilli, utwórz 16 agentów z portretami,
+Przygotuj wspólny folder jarvis-workspace, zainstaluj 82 skilli, utwórz 16 agentów z portretami,
 kanał Sztab, sekcję JARVIS Workspace i tło Black Dots, a potem uruchom test gotowości.
 Zachowaj moje istniejące pliki i profile. Żadnych harmonogramów ani płatnych akcji bez mojej zgody.
 ```
@@ -53,7 +53,7 @@ Zachowaj moje istniejące pliki i profile. Żadnych harmonogramów ani płatnych
 ### Co dzieje się po wklejeniu
 
 1. **Bezpieczny podgląd.** Agent klonuje repo do swojego workspace'u i uruchamia `install_files.py --shared "<Shared>" --lang pl` na sucho. Nic jeszcze nie jest zapisywane.
-2. **Wspólny folder.** Z `--apply` (i `--claude`, jeśli używasz też Claude Code) tworzy `jarvis-workspace`: strukturę folderów, pamięć, 9 narzędzi CLI, dashboard i wszystkie **81 skilli** (21 playbooków ról + 57 skilli procesowych + 3 skanery QA).
+2. **Wspólny folder.** Z `--apply` (i `--claude`, jeśli używasz też Claude Code) tworzy `jarvis-workspace`: strukturę folderów, pamięć, 10 narzędzi CLI, dashboard i wszystkie **82 skilli** (21 playbooków ról + 58 skilli procesowych + 3 skanery QA).
 3. **16 agentów OpenBot.** Tworzy brakujące profile (istniejące rozpoznaje po `marker`), wgrywa portrety, podpina skille, zakłada kanał **Sztab** (12 ról głównych) i sekcję **JARVIS Workspace** oraz ustawia tło **Black Dots**.
 4. **Test gotowości.** **Kierownik zespołu** zleca **Marketingowi** bezpieczne zadanie próbne (szkic posta dla fikcyjnej kawiarni Kłos). **Kontrola jakości** sprawdza je skanerem tekstu i zamyka paragonem. Dostajesz raport z dowodami.
 
@@ -148,20 +148,20 @@ jarvis-workspace/
 ├── ACTIVE_CONTEXT.md, TASKS.md       # Bieżący stan i tablica zadań z bramką QA
 ├── agents/                           # 16 kart ról (jarvis.md ... image-gpt.md)
 ├── skills/                           # 21 playbooków ról (16 + 5 Web Studio)
-├── .agents/skills/                   # 60 skilli (57 procesowych + 3 skanery QA)
+├── .agents/skills/                   # 61 skilli (58 procesowych + 3 skanery QA)
 ├── memory/                           # FACTS.md (indeks), DECISIONS.md, SOP.md, ACTIVITY.json
 ├── templates/                        # Szablony briefu, zadania, przekazania, decyzji i raportu
 ├── projects/, output/, evidence/     # Briefy, wyniki i dowody pod jednym ID zadania
 ├── approvals/, workflows/, learning/ # Zgody właściciela, automatyzacje i pomysły na ulepszenia
 ├── 3d/                               # Sceny i eksporty Projektanta 3D (.blend, .glb, .stl)
 ├── avatars/, appearance/             # 16 portretów PNG i tło Black Dots
-├── tools/                            # 9 narzędzi CLI w czystym Pythonie
+├── tools/                            # 10 narzędzi CLI w czystym Pythonie
 └── dashboard/                        # Lokalny podgląd zespołu
 ```
 
 OpenBot trzyma obok w `Shared/` własne pliki systemowe (np. `Data/` i `Transfers/`). Instalator ich nie rusza.
 
-### 9 lokalnych narzędzi CLI (`tools/`)
+### 10 lokalnych narzędzi CLI (`tools/`)
 
 Wszystkie korzystają wyłącznie z biblioteki standardowej Pythona.
 
@@ -176,6 +176,7 @@ Wszystkie korzystają wyłącznie z biblioteki standardowej Pythona.
 | `publish_lock.py` | Blokada publikacji, żeby dwóch agentów nie nadpisało tego samego celu wdrożenia. |
 | `review.py` | Raporty dzienne i tygodniowe oraz propozycje ulepszeń z `memory/ACTIVITY.json`. |
 | `index.py` | Buduje lekki indeks słów kluczowych z plików projektów i faktów. |
+| `client.py` | Dołącza firmę do workspace: tworzy `projects/<slug>/` (karta, kontrakt, brief, `reference/`, `assets/`, `brain/`), zakłada zadanie audytu, uruchamia audyt mózgu firmy (capture, validate, build, score) i wypisuje dokładną listę plików dla każdego subagenta (`context <slug> --role <rola>`). |
 
 ---
 
@@ -252,7 +253,7 @@ Po instalacji wypróbuj bezpieczne zadanie, bez kosztów i bez wysyłania czegok
 
 ## Status
 
-- **Testowane automatycznie** (`python -m unittest discover -s tests -v`, w CI na Windows i Linux z Pythonem 3.10 i 3.12): spójność manifestu, format wszystkich 81 skilli, 21 różnych portretów, opcjonalny pakiet Web Studio, skrypty kontroli stron, pliki tła, instalacja angielska i polska, zgodność polskiej nakładki z angielską bazą, powtarzalna i równoległa instalacja, brak sekretów i zaszytych ścieżek użytkownika, narzędzia CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`), skanery `humanizer-pl` i `design-anti-slop` oraz dashboard czytający 16 profili.
+- **Testowane automatycznie** (`python -m unittest discover -s tests -v`, w CI na Windows i Linux z Pythonem 3.10 i 3.12): spójność manifestu, format wszystkich 82 skilli, 21 różnych portretów, opcjonalny pakiet Web Studio, skrypty kontroli stron, pliki tła, instalacja angielska i polska, zgodność polskiej nakładki z angielską bazą, powtarzalna i równoległa instalacja, brak sekretów i zaszytych ścieżek użytkownika, narzędzia CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`, `client.py`), skanery `humanizer-pl` i `design-anti-slop` oraz dashboard czytający 16 profili.
 - **Jeszcze niezweryfikowane:** pełne przejście jednego promptu, które tworzy 16 natywnych agentów i kanał na czystej instancji OpenBot, oraz natywny „import pluginu” w OpenBot. Jeśli instalacja gdzieś stanie, otwórz issue.
 
 ---

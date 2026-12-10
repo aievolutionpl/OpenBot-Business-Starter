@@ -7,3 +7,6 @@ __pycache__/
 local/
 .workspace/locks/
 node_modules/
+# Private client data from tools/client.py (company brains and owner assets)
+projects/*/brain/
+projects/*/assets/

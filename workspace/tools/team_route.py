@@ -36,7 +36,7 @@ ROUTES = {
     ),
     "athena": (
         "memory", "pamięć", "wiedz*", "faq", "instrukcj*", "sop",
-        "dokumentacj*", "decyzj*", "company brain", "knowledge", "documentation", "decision*",
+        "dokumentacj*", "decyzj*", "company brain", "onboard*", "nowa firma", "nową firmę", "new client", "dołącz*", "knowledge", "documentation", "decision*",
     ),
     "echo": (
         "email*", "mail*", "poczt*", "calendar", "kalendarz*", "priorytet*",

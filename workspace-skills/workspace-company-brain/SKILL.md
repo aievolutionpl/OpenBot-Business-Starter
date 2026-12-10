@@ -15,6 +15,8 @@ Agents write generic or invented copy when they don't know the business. A compa
 ## Where it lives
 
 ```text
+projects/<client>/                       created by tools/client.py add (see workspace-client-onboarding)
+  client.json, CLIENT.md, CONTEXT.md     client state, card and project contract
 projects/<client>/brain/                 one client only, ignored by Git
   company_brain.json                     source of truth
   capture/SUMMARY.md                     what the website capture found
@@ -25,17 +27,21 @@ projects/<client>/brain/                 one client only, ignored by Git
   output/COMPETITORS.md                  market map
 ```
 
-`memory/FACTS.md` gets one pointer line per client, never a copy of the facts:
-`- Company brain for <client>: projects/<client>/brain/output/AGENT_CONTEXT.md (score <n>/100, built <YYYY-MM-DD>)`
+`memory/FACTS.md` gets one pointer line per client, never a copy of the facts. `tools/client.py` writes and refreshes it:
+`- Company brain for <client>: projects/<client>/brain/output/AGENT_CONTEXT.md (<stage>, score <n>/100, built <YYYY-MM-DD>)`
+
+A company that is not onboarded yet (no `projects/<client>/client.json`) goes through [`workspace-client-onboarding`](../workspace-client-onboarding/SKILL.md) first: it creates the folders and runs this skill's BUILD automatically.
 
 ## Mode: USE (brain already exists)
 
-1. Read `output/AGENT_CONTEXT.md`. Open `COMPANY_BRAIN.md` or the JSON only for a detail you need.
+1. Get your reading list with `py -3 tools/client.py context <client> --role <role>` and load only those files, starting with `output/AGENT_CONTEXT.md`. Open `COMPANY_BRAIN.md` or the JSON only for a detail you need.
 2. Public copy, ads and pages use only claims from `approved_claims.json`. `TO_CONFIRM` knowledge is for internal drafts and must be labelled.
 3. Re-check dynamic facts (prices, hours, ratings, availability) before anything is published.
 4. If the build date is older than the task's freshness need or the score is low, propose REFRESH as the next action instead of guessing.
 
 ## Mode: BUILD (new client)
+
+Shortcut: `py -3 tools/client.py add "<Company>" --url https://<site> --crawl` does steps 1, 2 and 4 in one go, and `py -3 tools/client.py audit <client>` repeats step 4 after every round of research. The manual steps below are what it runs.
 
 1. Check the engine: `cd .agents/skills/company-brain-builder` and run `py -3 -m company_brain_builder --help` (or `company-brain --help` if the owner installed the CLI). In the steps below, `company-brain` means either form; from the engine folder, write client paths as `../../../projects/<client>/brain`. If Python is missing `jsonschema`, `Pillow` or `cairosvg`, ask the owner before installing anything and continue in manual mode.
 2. Capture (needs network access and the user's OK to crawl the site):
@@ -46,18 +52,18 @@ projects/<client>/brain/                 one client only, ignored by Git
    `company-brain score projects/<client>/brain/company_brain.json`
    `company-brain build projects/<client>/brain/company_brain.json --out projects/<client>/brain/output`
 5. Ask the owner at most 5 to 8 questions (priority offer, best customer, differentiators, claims they approve, official logo and colours, forbidden topics). Only their answers turn facts into `CONFIRMED` and claims into approved ones. Rebuild.
-6. Add the pointer line to `memory/FACTS.md`, the readiness score and top 3 next actions to the task, and verify with `workspace-verify` (open `brandbook.html` and the brand board, check the logo is real).
+6. Run `py -3 tools/client.py audit <client>` (or add the pointer line to `memory/FACTS.md` by hand), put the readiness score and top 3 next actions to the task, and verify with `workspace-verify` (open `brandbook.html` and the brand board, check the logo is real).
 
 **Manual mode (no CLI):** produce the same two files downstream skills read, at the same paths:
 - `projects/<client>/brain/output/AGENT_CONTEXT.md` with sections Company, Offer, Audience, Tone, Open questions;
-- `projects/<client>/brain/output/approved_claims.json`: a JSON array of owner-confirmed claims only, each `{"claim": "...", "source": "...", "verified_at": "YYYY-MM-DD"}`. Start with `[]`.
+- `projects/<client>/brain/output/approved_claims.json`: owner-confirmed claims only, in the same shape the engine writes: `{"as_of": "YYYY-MM-DD", "brand": "<name>", "claims": [{"id": "...", "label": "...", "value": "...", "source_ids": ["..."], "verified_at": "YYYY-MM-DD"}]}`. Start with `"claims": []`. `tools/client.py add` creates both files for you.
 
 Keep unconfirmed statements under Open questions, never in the claims file.
 
 ## Modes REFRESH and AUDIT
 
-- REFRESH: rerun `capture` into the same folder. The CLI keeps your `company_brain.json` and writes a suggestion file; merge changes yourself, never overwrite owner-confirmed data.
-- AUDIT: run `score` and report the number and the top next actions.
+- REFRESH: rerun `capture` into the same folder (with the engine: delete nothing, run `company-brain capture ... --out projects/<client>/brain`, merge, then `tools/client.py audit <client>`). The CLI keeps your `company_brain.json` and writes a suggestion file; merge changes yourself, never overwrite owner-confirmed data.
+- AUDIT: `py -3 tools/client.py audit <client>` (or `score`) and report the number and the top next actions. `py -3 tools/client.py list` shows every client's stage, score and stale brains.
 
 ## Rules
 

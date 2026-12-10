@@ -26,10 +26,10 @@
 <circle cx="336" cy="186" r="5" fill="#F5C542"/>
 <circle cx="336" cy="186" r="10" fill="#F5C542" fill-opacity=".18"/>
 <text x="354" y="192" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#F5C542" text-anchor="start" letter-spacing="1.6">KROK 2</text>
-<text x="336" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Pliki + 81 skilli</text>
+<text x="336" y="222" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#F4F7F6" text-anchor="start">Pliki + 82 skilli</text>
 <text x="336" y="250" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">install_files.py zakłada</text>
 <text x="336" y="272" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">jarvis-workspace: pamięć,</text>
-<text x="336" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">9 narzędzi, dashboard</text>
+<text x="336" y="294" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">10 narzędzi, dashboard</text>
 <text x="336" y="316" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#B9C6CC" text-anchor="start">i 39 + 16 skilli.</text>
 <path d="M550 255H576" stroke="#7EE8C8" stroke-width="2.4"/>
 <path d="M569 249L576 255L569 261" fill="none" stroke="#F4F7F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>

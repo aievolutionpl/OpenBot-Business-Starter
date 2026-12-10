@@ -3,7 +3,7 @@ name: jarvis-frame
 description: "JARVIS · Architekt UX (FRAME). Mapa strony, makiety i teksty podstron. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Architekt UX (FRAME)

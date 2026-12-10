@@ -29,6 +29,7 @@ Użyj lokalnego routera z [ROUTER.md](ROUTER.md) przed większym zadaniem, a nas
 | Kierunek wizualny | `workspace-design` | Specyfikacja wizualna i lista kontrolna |
 | Kampania lub oferta | `workspace-marketing` | Mapa przekazu, plan kanałów i miara sukcesu |
 | Scenopis krótkiego wideo 9:16 | `workspace-reels` | Scenariusz z czasami, lista ujęć i napisy |
+| Firma dołącza do workspace | `workspace-client-onboarding` | Foldery `projects/<slug>/`, zadanie audytu, mózg firmy, kontekst dla każdej roli |
 | Praca dla prawdziwej firmy | `workspace-company-brain` | Fakty klienta, zatwierdzone twierdzenia, tokeny marki |
 | Reklamy Meta (FB/IG) | `workspace-meta-ads` | Warianty kreacji i plan testu (bez wydatków) |
 | Widoczność w wyszukiwarkach | `workspace-seo` | Audyt SEO z dowodami i listą priorytetów |

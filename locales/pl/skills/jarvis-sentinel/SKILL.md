@@ -3,7 +3,7 @@ name: jarvis-sentinel
 description: "JARVIS · Kontrola jakości (SENTINEL). Niezależna weryfikacja faktów, jakości, bezpieczeństwa, skanerów i dowodów."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Kontrola jakości (SENTINEL)

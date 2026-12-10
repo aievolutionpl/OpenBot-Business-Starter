@@ -26,6 +26,7 @@ JSON zawiera pola primary, next_skill, route, candidates, reason i advisory_only
 
 | Zgłoszenie | Proponowana kolejność |
 | --- | --- |
+| Firma dołącza do workspace | client-onboarding → company-brain → verify → handoff |
 | Meta Ads dla znanego klienta | company-brain → meta-ads → ad-creative → visual-qa → verify → handoff |
 | Organiczny post w social media | social-content → humanizer → verify → handoff |
 | Ulepszenie repozytorium | improve → kolejny skill wybrany po dowodach i w zatwierdzonym zakresie |

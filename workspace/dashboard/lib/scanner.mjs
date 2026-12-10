@@ -43,6 +43,7 @@ const SKILL_LABELS = {
   'workspace-social-content': 'Posts and carousels',
   'workspace-meta-ads': 'Meta ads',
   'workspace-humanizer': 'Natural writing style',
+  'workspace-client-onboarding': 'Company onboarding and audit',
   'workspace-company-brain': 'Brand context and facts',
   'workspace-campaign-measurement': 'Campaign measurement',
   'workspace-design': 'Visual design',

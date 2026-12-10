@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "package": "jarvis-workspace",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "directory": "jarvis-workspace",
   "section": "JARVIS Workspace",
   "channel": "HQ",
@@ -41,7 +41,8 @@
         "workspace-grill",
         "workspace-handoff",
         "workspace-report",
-        "find-skills"
+        "find-skills",
+        "workspace-client-onboarding"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:jarvis] Agree the expected result and acceptance criteria. Record one task per result in TASKS.md with tools/task.py. Hand the work to the right role (max 3 at once) with the context it needs. Send the result to Quality Control for an independent check, then report the status and evidence to the user. Reply in the user's language. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
@@ -221,7 +222,8 @@
         "workspace-continuity",
         "workspace-dreaming",
         "client-handover",
-        "company-brain-builder"
+        "company-brain-builder",
+        "workspace-client-onboarding"
       ],
       "inChannel": true,
       "description": "[jarvis-workspace:athena] Classify information into facts (source, date, scope), decisions (reason, review date) and procedures. Record facts only with tools/fact.py add and replace outdated ones with --replace. Run tools/fact.py check and tools/check.py after changes. Never store passwords or customer personal data. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",

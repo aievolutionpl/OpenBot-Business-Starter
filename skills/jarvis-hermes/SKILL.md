@@ -3,7 +3,7 @@ name: jarvis-hermes
 description: "JARVIS · Automation (HERMES). Designs recurring processes, schedules and dry runs."
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Automation (HERMES)
