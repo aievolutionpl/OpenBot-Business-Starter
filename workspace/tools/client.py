@@ -495,6 +495,12 @@ def audit(root, slug, crawl=False, engine_path=None):
     log = []
     if crawl:
         info["crawl_ok"] = True
+    source = brain / "company_brain.json"
+    if not source.is_file() and info.get("url") and not info.get("crawl_ok"):
+        save(root, info)
+        print(f"{slug}: capture needs the owner's OK to crawl {info['url']}. "
+              f"Once given: py -3 tools/client.py audit {slug} --crawl")
+        return 3
     engine = find_engine(root, engine_path)
     ok, png = engine_ready(engine) if engine else (False, False)
     if not engine or not ok:
@@ -504,16 +510,10 @@ def audit(root, slug, crawl=False, engine_path=None):
         print(f"{slug}: {reason}; manual mode. Fill projects/{slug}/brain/output/AGENT_CONTEXT.md "
               "and approved_claims.json with the workspace-company-brain skill.")
         return 2
-    source = brain / "company_brain.json"
     if not source.is_file():
         if not info.get("url"):
             print(f"{slug}: no website and no brain/company_brain.json; write the brain in manual mode first.")
             return 2
-        if not info.get("crawl_ok"):
-            save(root, info)
-            print(f"{slug}: capture needs the owner's OK to crawl {info['url']}. "
-                  f"Once given: py -3 tools/client.py audit {slug} --crawl")
-            return 3
         args = ["capture", info["url"], "--out", brain.resolve()]
         for rival in info.get("competitors", [])[:7]:
             args += ["--competitor", rival]

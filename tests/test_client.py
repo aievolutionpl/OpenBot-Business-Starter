@@ -74,7 +74,7 @@ class ClientOnboardingTest(unittest.TestCase):
         self.assertIn("--crawl", waiting.stdout)
         empty = self.ws / "no-engine"
         empty.mkdir()
-        manual = self.tool("--engine", empty, "audit", "northgate-loaf")
+        manual = self.tool("--engine", empty, "audit", "northgate-loaf", "--crawl")
         self.assertEqual(manual.returncode, 2, manual.stdout + manual.stderr)
         self.assertIn("manual mode", manual.stdout)
 
