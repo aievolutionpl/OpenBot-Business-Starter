@@ -2,6 +2,11 @@
 
 All notable changes to OpenBot Business Starter. Versions follow the `version` in `SKILL.md`.
 
+## Unreleased
+
+- Agent portraits are set as part of creating each profile: right after `create_agent` the installer calls `update_profile` with `<Shared>/jarvis-workspace/avatars/<id>.png`, retries once with `<clone>/assets/avatars/<id>.png` if the tool refuses that path, and confirms the avatar with `read_agent`. The readiness test re-checks every profile (16/16, plus 5/5 for Web Studio) and the final report names any profile still without its portrait. Never a generated or substitute image. Same rules in `SKILL.md`, `INSTALL.md`, `INSTALL.pl.md` and the Web Studio pack guide (EN/PL).
+- A new test checks that all 21 portraits from `assets/avatars/` are installed byte for byte in English and Polish installs, that every `team.json` avatar path resolves, and that the guides keep the avatar step.
+
 ## 1.5.0 (2026-12-10)
 
 - **Client onboarding.** A company that joins the workspace gets its own folder and an automatic company-brain audit. New skill `workspace-client-onboarding` and new tool `tools/client.py` (standard library only):

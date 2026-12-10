@@ -219,6 +219,38 @@ class InstallTest(unittest.TestCase):
             )
             self.assertEqual(dash_check.returncode, 0, dash_check.stdout + dash_check.stderr)
 
+    def test_every_agent_gets_its_repository_portrait(self):
+        """Each profile (16 core + 5 pack) gets the PNG from assets/avatars, installed byte for byte."""
+        manifest = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
+        roles = list(manifest["agents"]) + [r for p in manifest.get("optionalPacks", []) for r in p["agents"]]
+        self.assertEqual(len(roles), 21)
+        for lang in ("en", "pl"):
+            with self.subTest(lang=lang):
+                shared = self.shared / lang
+                shared.mkdir()
+                self.run_installer("--shared", shared, "--apply", "--summary-only", "--lang", lang)
+                ws = shared / "jarvis-workspace"
+                for role in roles:
+                    source = PACKAGE / role["avatar"]
+                    installed = ws / "avatars" / f"{role['id']}.png"
+                    self.assertTrue(installed.is_file(), f"{lang}: {installed}")
+                    self.assertEqual(installed.read_bytes(), source.read_bytes(), role["id"])
+                    head = installed.read_bytes()
+                    self.assertTrue(head.startswith(b"\x89PNG"), role["id"])
+                    self.assertEqual(head[16:20], head[20:24], f"{role['id']}: portrait is not square")
+                team = json.loads((ws / "team.json").read_text(encoding="utf-8"))
+                for agent in team["agents"]:
+                    self.assertTrue((ws / agent["avatar"]).is_file(), f"{lang}: team.json avatar {agent['avatar']}")
+        # The install guide sets each portrait right after create_agent, with a fallback path, and verifies it.
+        for guide in ("INSTALL.md", "INSTALL.pl.md", "SKILL.md"):
+            text = (PACKAGE / guide).read_text(encoding="utf-8")
+            self.assertIn("avatars/<id>.png", text, guide)
+            self.assertIn("<clone>/assets/avatars/<id>.png", text, guide)
+        for guide in ("INSTALL.md", "INSTALL.pl.md"):
+            text = (PACKAGE / guide).read_text(encoding="utf-8")
+            self.assertIn("16/16", text, guide)
+            self.assertIn("update_profile", text.split("create_agent", 2)[2][:600], guide)
+
     def test_team_route_english_briefs(self):
         self.run_installer("--shared", self.shared, "--apply", "--summary-only")
         tool = self.workspace / "tools" / "team_route.py"

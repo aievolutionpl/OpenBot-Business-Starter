@@ -36,6 +36,7 @@ The owner starts the install with a chat request, for example: *"Install this pl
 2. **Create missing profiles** one by one with `create_agent`, passing `name`, `title`, `description` (in the chosen language) and `folders` set to `<Shared>/jarvis-workspace`.
    - `kind: "team"` roles inherit the installer's model.
    - Image tools (`kind: "image-tool"`: Image Gemini and Image GPT): check the `providerHint` provider with `list_models`. Use it when available with image support. Otherwise create the profile on the installer's model in prompt-draft mode and say so in the report. Do not test paid generation.
+   - **Set the portrait right away**, before the next profile: `update_profile` with `avatarPath` = `<Shared>/jarvis-workspace/avatars/<id>.png` (see step 4). A profile is not finished until its avatar is confirmed.
    - As `initialMessage`, give the role from `manifest.json` and ask the agent to read `<Shared>/jarvis-workspace/START_HERE.md` and its card `agents/<id>.md`, then confirm it is ready.
    - Save each profile's `nativeId` in `<Shared>/jarvis-workspace/registry.json`. On a resumed install, add the shared folder with `add_agent_folders` to any profile that lacks it.
 3. **Register and attach skills** (`list_local_skills`, `create_skill`, `install_local_skill`):
@@ -43,7 +44,11 @@ The owner starts the install with a chat request, for example: *"Install this pl
    - Register the **3 QA scanners** from `<clone>/workspace-skills/humanizer-pl`, `design-anti-slop` and `video-pro`.
    - Attach to each of the 16 profiles its own `jarvis-<id>` skill plus the entries in its `recommendedSkills` that are registered. Confirm with `read_agent` that they are installed and enabled, and do not re-enable skills the owner switched off.
    - The other `workspace-*` process skills are already available to every agent in `<Shared>/jarvis-workspace/.agents/skills/` and through `tools/route.py`.
-4. **Avatars:** for each new profile, or an existing one without the owner's own icon, call `update_profile` with `avatarPath` set to `<Shared>/jarvis-workspace/avatars/<id>.png` (PNG, under 512 KB). Confirm the tool result.
+4. **Avatars (every profile gets its portrait from the repository):** the 21 portraits ship in `assets/avatars/<id>.png` (manifest field `avatar`) and the installer copies them to `<Shared>/jarvis-workspace/avatars/<id>.png`. For each new profile, or an existing one without the owner's own icon:
+   - call `update_profile` with `avatarPath` = `<Shared>/jarvis-workspace/avatars/<id>.png` (square PNG, under 512 KB);
+   - if the tool refuses that path (for example because it only reads inside your own workspace, like `create_skill`), retry once with `<clone>/assets/avatars/<id>.png`; both files are identical;
+   - confirm with `read_agent` that the profile now has an avatar. Never generate, download or substitute another image; if both paths fail, record the profile and the exact error for the final report.
+   - Keep the owner's own icon on a profile that already has one.
 
 ## 3. Channel, section, backdrop and readiness test
 
@@ -56,7 +61,7 @@ The owner starts the install with a chat request, for example: *"Install this pl
    - `bubbles`: `manifest.json` → `backdrop.bubbles`.
    Record `Black Dots` in `registry.json` (`backdrop`). Without the tool, point the owner to `appearance/README.md` for the manual video upload (`Black Dots.mp4`).
 4. **Readiness test (no cost, nothing external):**
-   - Re-read `list_agents`, the profile skills and the channel members.
+   - Re-read `list_agents`, the profile skills, the channel members and **every profile's avatar** (`read_agent`): expect 16/16 (plus 5/5 for the Web Studio pack). Set any missing portrait now as in step 2.4.
    - Ask **Team Lead** to hand a safe trial task to **Marketing**: one draft post for the fictional café Kłos (one call to action, `humanizer-pl` or `workspace-humanizer` check with 0 blockers, saved in `output/DEMO-01/`). Then **Quality Control** writes `pass` in `evidence/DEMO-01/verify.md`, runs `tools/receipt.py DEMO-01 --file ...` and closes the task in `TASKS.md`.
    - Then run `py -3 "<Shared>/jarvis-workspace/tools/check.py"` and `task.py check` again.
-5. **Final report:** give the path `<Shared>/jarvis-workspace`, the folder status, the 16 profiles, skills, channel, section, backdrop, the readiness test result and any missing tools or providers. Only after a successful test, ask whether the owner wants the optional **Web Studio pack** (5 agents for a website and shop studio: `BRIEF`, `FRAME`, `CRAFT`, `STACK`, `LAUNCH`) from `optionalPacks` in `manifest.json`, or other roles from `OPTIONAL_AGENT.md`. Create pack agents only after a clear yes, following `packs/web-studio/README.md`.
+5. **Final report:** give the path `<Shared>/jarvis-workspace`, the folder status, the 16 profiles, avatars (`16/16` or the profiles still without a portrait and why), skills, channel, section, backdrop, the readiness test result and any missing tools or providers. Only after a successful test, ask whether the owner wants the optional **Web Studio pack** (5 agents for a website and shop studio: `BRIEF`, `FRAME`, `CRAFT`, `STACK`, `LAUNCH`) from `optionalPacks` in `manifest.json`, or other roles from `OPTIONAL_AGENT.md`. Create pack agents only after a clear yes, following `packs/web-studio/README.md`.
