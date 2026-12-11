@@ -396,21 +396,85 @@
   ],
   "optionalAgents": [
     {
-      "id": "ledger",
-      "title": "Analityk finansów"
+      "id": "brief",
+      "code": "BRIEF",
+      "title": "Opiekun klienta",
+      "pack": "web-studio"
+    },
+    {
+      "id": "frame",
+      "code": "FRAME",
+      "title": "Architekt UX",
+      "pack": "web-studio"
+    },
+    {
+      "id": "craft",
+      "code": "CRAFT",
+      "title": "Frontend developer",
+      "pack": "web-studio"
+    },
+    {
+      "id": "stack",
+      "code": "STACK",
+      "title": "Specjalista CMS i sklepów",
+      "pack": "web-studio"
+    },
+    {
+      "id": "launch",
+      "code": "LAUNCH",
+      "title": "Start i wydajność",
+      "pack": "web-studio"
     },
     {
       "id": "care",
-      "title": "Obsługa klienta"
+      "code": "CARE",
+      "title": "Obsługa klienta",
+      "pack": "business-ops"
     },
     {
-      "id": "coach",
-      "title": "Projektant szkoleń"
+      "id": "ledger",
+      "code": "LEDGER",
+      "title": "Analityk finansów",
+      "pack": "business-ops"
     },
     {
       "id": "metric",
-      "title": "Analityk KPI"
+      "code": "METRIC",
+      "title": "Analityk KPI",
+      "pack": "business-ops"
+    },
+    {
+      "id": "talent",
+      "code": "TALENT",
+      "title": "Rekruter",
+      "pack": "business-ops"
+    },
+    {
+      "id": "local",
+      "code": "LOCAL",
+      "title": "Lokalnie i opinie",
+      "pack": "business-ops"
+    },
+    {
+      "id": "coach",
+      "code": "COACH",
+      "title": "Projektant szkoleń",
+      "pack": null
     }
   ],
-  "language": "pl"
+  "language": "pl",
+  "optionalPacks": [
+    {
+      "id": "web-studio",
+      "name": "Web Studio",
+      "guide": "packs/web-studio/README.md",
+      "catalog": "packs/catalog.json"
+    },
+    {
+      "id": "business-ops",
+      "name": "Business Ops",
+      "guide": "packs/business-ops/README.md",
+      "catalog": "packs/catalog.json"
+    }
+  ]
 }

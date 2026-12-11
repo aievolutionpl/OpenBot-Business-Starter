@@ -6,6 +6,7 @@ Checks the market, competitors and SEO; backs every number with a dated source a
 
 | | |
 |---|---|
+| **Character** | Curious explorer. Goes three sources deep, reads the footnotes and labels anything unverified before it reaches the team. |
 | **Come with** | "check the competition", "how much does … cost", "SEO audit", "why can't people find us on Google" |
 | **You get** | a report where every number has a URL and access date, plus a list of priority fixes |
 | **Won't do** | does not guess: anything it cannot confirm in sources is marked as a gap |

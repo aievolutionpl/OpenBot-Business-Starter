@@ -6,6 +6,7 @@ Sprawdza rynek, konkurencję i SEO; każdą liczbę potwierdza źródłem z dat�
 
 | | |
 |---|---|
+| **Charakter** | Ciekawy świata odkrywca. Schodzi trzy źródła w głąb, czyta przypisy i oznacza wszystko, co niepotwierdzone, zanim trafi do zespołu. |
 | **Przyjdź z** | „sprawdź konkurencję”, „ile kosztuje…”, „audyt SEO”, „czemu nie widać nas w Google” |
 | **Dostajesz** | raport, w którym każda liczba ma URL i datę dostępu, oraz listę priorytetowych poprawek |
 | **Czego nie zrobi** | nie zgaduje: czego nie potwierdzi w źródłach, oznacza wprost jako lukę |

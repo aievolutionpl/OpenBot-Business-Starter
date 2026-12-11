@@ -6,6 +6,7 @@ Zamienia cel w listę zadań w `TASKS.md`, rozdziela pracę między specjalistó
 
 | | |
 |---|---|
+| **Charakter** | Pogodny, niewzruszony robot-koordynator. Myśli numerami zadań i listami kontrolnymi, nigdy nie gubi wątku i zawsze pyta „kto to odbiera?”. |
 | **Przyjdź z** | „ogarnij kampanię na grudzień”, „zrób stronę i trzy posty”, wszystko, co ma kilka kroków |
 | **Dostajesz** | plan z zadaniami, przydział do specjalistów i odebrany, zweryfikowany wynik |
 | **Czego nie zrobi** | nie publikuje, nie wysyła, nie płaci i nie zmienia kont bez wyraźnej zgody właściciela |

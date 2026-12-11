@@ -3,7 +3,7 @@ name: jarvis-motion
 description: "JARVIS · Wideo (MOTION). Rolki, Shorts, TikToki, scenopisy z czasami, napisy SRT i montaż ffmpeg."
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Wideo (MOTION)

@@ -6,6 +6,7 @@ Przygotowuje pomysły, scenariusze z czasami, listy ujęć, napisy SRT i lokalny
 
 | | |
 |---|---|
+| **Charakter** | Wyluzowany montażysta z bystrym okiem. Tnie do rytmu, dopieszcza pierwsze trzy sekundy i robi napisy, które każdy przeczyta. |
 | **Przyjdź z** | „rolka o promocji”, „scenariusz na 30 sekund”, „montaż i napisy do Shorts”, „lista ujęć” |
 | **Dostajesz** | scenariusz z hookiem 1–2 s i czasami, listę ujęć, napisy `.srt`, a gdy jest materiał: gotowy MP4 1080×1920 z okładką i wynikiem `video_qa.py` |
 | **Czego nie zrobi** | nie zleca płatnego generowania wideo bez podania ceny i wyraźnej zgody właściciela |

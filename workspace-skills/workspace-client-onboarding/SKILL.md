@@ -38,15 +38,16 @@ Plus: task `BRAIN-<SLUG>` on the board (owner Company Knowledge, `ATHENA`) and o
 
 ## Steps
 
-1. **Collect the minimum.** Company name and website. Ask for 1 to 3 competitor sites if the owner knows them. Ask once whether the team may crawl the website (a polite crawl of their own public site: robots.txt respected, same host, no scripts run). The owner adding their own site with a request to audit it counts as yes; a third party's site needs that party's or the owner's explicit OK.
+1. **Collect the minimum.** Company name, website and, in the owner's words, what the company sells and what takes most of their week. Ask for 1 to 3 competitor sites if the owner knows them. Ask once whether the team may crawl the website (a polite crawl of their own public site: robots.txt respected, same host, no scripts run). The owner adding their own site with a request to audit it counts as yes; a third party's site needs that party's or the owner's explicit OK.
 2. **Onboard** (from the workspace root):
-   `py -3 tools/client.py add "<Company>" --url https://<site> --competitor https://<rival> --crawl`
+   `py -3 tools/client.py add "<Company>" --url https://<site> --competitor https://<rival> --about "<owner's words>" --crawl`
    Without `--crawl` the folders and task are created and the audit waits for the OK. Without `--url` the client starts in manual mode.
 3. **Read the result.** `--crawl` runs the audit at once: capture → validate → build → score. The command prints the stage, the readiness score and the top actions; `CLIENT.md` keeps them. Exit code 2 means manual mode (engine or Python packages missing: ask the owner before installing anything), 3 means the crawl OK is still missing.
 4. **Research and fill** with the `workspace-company-brain` skill, mode BUILD from step 3 on: read `brain/capture/SUMMARY.md`, research beyond the site, edit `brain/company_brain.json` with a source for every fact.
 5. **Rebuild** after each round of edits: `py -3 tools/client.py audit <slug>`. It validates, rebuilds `brain/output/`, rescores the brain and refreshes `CLIENT.md` and the FACTS pointer.
 6. **Ask the owner** 5 to 8 questions (priority offer, best customer, differentiators, approved claims, official logo and colours, forbidden topics). Save the answers in `brief.md`, confirm facts in the JSON, rebuild. The stage turns `ready` only when at least one claim is owner-approved.
-7. **Close the audit task** with `workspace-verify`: `py -3 tools/client.py check` passes, `brandbook.html` and the brand board were opened and the logo is real or marked as a candidate. Then report to the owner: stage, score, what is confirmed, what is missing, the open questions.
+7. **Fit the team.** `py -3 tools/client.py fit <slug>` reads the brief and the brain and names the optional agents that fit (for example `LOCAL` for a business with reviews on Google Maps, `CARE` for a busy support inbox). The suggestion stays on `CLIENT.md`; offer it to the owner with the reason, and add agents only after a clear yes (`OPTIONAL_AGENT.md`).
+8. **Close the audit task** with `workspace-verify`: `py -3 tools/client.py check` passes, `brandbook.html` and the brand board were opened and the logo is real or marked as a candidate. Then report to the owner: stage, score, what is confirmed, what is missing, the open questions.
 
 ## Use: give subagents their context
 

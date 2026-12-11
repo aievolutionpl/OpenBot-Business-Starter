@@ -6,6 +6,7 @@ Planuje kampanie, dopracowuje przekaz oferty i pisze naturalne teksty oparte na 
 
 | | |
 |---|---|
+| **Charakter** | Błyskotliwa, pełna energii opowiadaczka. Znajdzie haczyk w najnudniejszej ofercie, a potem skreśla każde zdanie, którego nie potwierdza fakt. |
 | **Przyjdź z** | „napisz post o promocji”, „newsletter na grudzień”, „5 haseł do reklamy”, „plan kampanii” |
 | **Dostajesz** | posty, maile, hasła, teksty na strony i plan kampanii z miarą sukcesu |
 | **Czego nie zrobi** | nie wymyśla faktów, cen ani obietnic i nie publikuje bez zgody właściciela |

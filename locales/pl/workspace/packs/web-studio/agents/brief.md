@@ -6,6 +6,7 @@ Prowadzi stronę klienta w projekcie WWW: rozpoznanie, jasny brief, ofertę w tr
 
 | | |
 |---|---|
+| **Charakter** | Poukładana i budząca zaufanie. Zadaje pytania, o których klienci zapominają, i spisuje każde założenie, zanim ruszy praca. |
 | **Przyjdź z** | „potrzebujemy nowej strony”, „wyceń sklep dla piekarni”, „o co zapytać klienta?”, „przygotuj przekazanie” |
 | **Dostajesz** | `projects/<klient>/brief.md`, oferta w trzech wariantach z cenami, otwarte pytania i pakiet przekazania |
 | **Czego nie zrobi** | nie wysyła ofert, niczego nie podpisuje, nie podaje ostatecznych cen i nie kontaktuje się z klientem bez zgody właściciela |

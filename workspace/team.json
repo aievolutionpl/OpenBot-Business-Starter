@@ -396,21 +396,85 @@
   ],
   "optionalAgents": [
     {
-      "id": "ledger",
-      "title": "Finance Analyst"
+      "id": "brief",
+      "code": "BRIEF",
+      "title": "Client Producer",
+      "pack": "web-studio"
+    },
+    {
+      "id": "frame",
+      "code": "FRAME",
+      "title": "UX Architect",
+      "pack": "web-studio"
+    },
+    {
+      "id": "craft",
+      "code": "CRAFT",
+      "title": "Frontend Developer",
+      "pack": "web-studio"
+    },
+    {
+      "id": "stack",
+      "code": "STACK",
+      "title": "CMS & Shop Builder",
+      "pack": "web-studio"
+    },
+    {
+      "id": "launch",
+      "code": "LAUNCH",
+      "title": "Launch & Performance",
+      "pack": "web-studio"
     },
     {
       "id": "care",
-      "title": "Customer Care"
+      "code": "CARE",
+      "title": "Customer Care",
+      "pack": "business-ops"
     },
     {
-      "id": "coach",
-      "title": "Course Designer"
+      "id": "ledger",
+      "code": "LEDGER",
+      "title": "Finance Analyst",
+      "pack": "business-ops"
     },
     {
       "id": "metric",
-      "title": "KPI Analyst"
+      "code": "METRIC",
+      "title": "KPI Analyst",
+      "pack": "business-ops"
+    },
+    {
+      "id": "talent",
+      "code": "TALENT",
+      "title": "Recruiter",
+      "pack": "business-ops"
+    },
+    {
+      "id": "local",
+      "code": "LOCAL",
+      "title": "Local & Reviews",
+      "pack": "business-ops"
+    },
+    {
+      "id": "coach",
+      "code": "COACH",
+      "title": "Course Designer",
+      "pack": null
     }
   ],
-  "language": "en"
+  "language": "en",
+  "optionalPacks": [
+    {
+      "id": "web-studio",
+      "name": "Web Studio",
+      "guide": "packs/web-studio/README.md",
+      "catalog": "packs/catalog.json"
+    },
+    {
+      "id": "business-ops",
+      "name": "Business Ops",
+      "guide": "packs/business-ops/README.md",
+      "catalog": "packs/catalog.json"
+    }
+  ]
 }

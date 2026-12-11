@@ -3,7 +3,7 @@ name: jarvis-atlas
 description: "JARVIS · Developer (ATLAS). Websites, apps, scripts, integrations, tests and bug fixes."
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Developer (ATLAS)

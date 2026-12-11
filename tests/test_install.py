@@ -54,10 +54,10 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(result["package"], "valid")
         self.assertEqual((result["roles"], result["imageTools"]), (14, 2))
         self.assertEqual(result["roleSkills"], 16)
-        self.assertEqual(result["workspaceSkills"], 61)
+        self.assertEqual(result["workspaceSkills"], 65)
         self.assertEqual(result["qualityScanners"], 3)
-        self.assertEqual(result["avatars"], 21)
-        self.assertEqual(result["optionalAgents"], 5)
+        self.assertEqual(result["avatars"], 26)
+        self.assertEqual(result["optionalAgents"], 10)
         self.assertGreater(result["totalFiles"], 200)
 
         manifest = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
@@ -220,10 +220,10 @@ class InstallTest(unittest.TestCase):
             self.assertEqual(dash_check.returncode, 0, dash_check.stdout + dash_check.stderr)
 
     def test_every_agent_gets_its_repository_portrait(self):
-        """Each profile (16 core + 5 pack) gets the PNG from assets/avatars, installed byte for byte."""
+        """Each profile (16 core + 10 in two packs) gets the PNG from assets/avatars, installed byte for byte."""
         manifest = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
         roles = list(manifest["agents"]) + [r for p in manifest.get("optionalPacks", []) for r in p["agents"]]
-        self.assertEqual(len(roles), 21)
+        self.assertEqual(len(roles), 26)
         for lang in ("en", "pl"):
             with self.subTest(lang=lang):
                 shared = self.shared / lang

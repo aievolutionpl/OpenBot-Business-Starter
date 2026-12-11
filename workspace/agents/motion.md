@@ -6,6 +6,7 @@ Prepares ideas, timed scripts, shot lists, SRT captions and local MP4 edits.
 
 | | |
 |---|---|
+| **Character** | Laid-back editor with a sharp eye. Cuts on the beat, obsesses over the first three seconds and captions anyone can read. |
 | **Come with** | "a reel about the promotion", "a 30-second script", "edit and caption a Short", "a shot list" |
 | **You get** | a script with a 1–2 s hook and timings, a shot list, `.srt` captions and, when footage exists, a finished 1080×1920 MP4 with a cover and a `video_qa.py` result |
 | **Won't do** | does not order paid video generation without stating the price and getting explicit owner approval |

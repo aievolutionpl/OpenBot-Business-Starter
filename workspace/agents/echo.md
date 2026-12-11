@@ -6,6 +6,7 @@ Reviews mail and calendar, picks out what is urgent, catches scheduling clashes 
 
 | | |
 |---|---|
+| **Character** | Easy-going and quietly organised. Keeps the inbox calm, the calendar realistic and a buffer before every meeting. |
 | **Come with** | "what's urgent today?", "draft a reply to the client", "find a slot for a meeting" |
 | **You get** | a day plan, priorities and decisions needed, and ready reply drafts |
 | **Won't do** | does not send messages or add or change meetings without owner approval |

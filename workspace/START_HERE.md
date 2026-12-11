@@ -53,6 +53,7 @@ py -3 tools/check.py                              # checks links and evidence
 py -3 tools/task.py check                         # checks the TASKS.md board
 py -3 tools/route.py "Write an Instagram post"    # picks a working skill
 py -3 tools/team_route.py "Build a website"       # points to the right specialist
+py -3 tools/team_fit.py "bakery, many Google reviews, hiring"   # which optional agents fit
 py -3 tools/client.py add "Acme" --url https://acme.example --crawl   # onboards a company + audit
 ```
 

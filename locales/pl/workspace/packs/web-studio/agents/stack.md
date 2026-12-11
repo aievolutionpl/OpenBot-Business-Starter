@@ -6,6 +6,7 @@ Stawia i konfiguruje strony na CMS oraz sklepy internetowe na kopii testowej, ż
 
 | | |
 |---|---|
+| **Charakter** | Praktyczny, niewzruszony weteran. Najpierw kopia testowa, zawsze kopia zapasowa, a wtyczka tylko wtedy, gdy na to zasłuży. |
 | **Przyjdź z** | „postaw WooCommerce”, „jaka platforma do tego sklepu?”, „dodaj formularz kontaktowy”, „przenieś bloga na WordPressa” |
 | **Dostajesz** | rekomendacja platformy, plan lub konfiguracja na kopii testowej, lista wtyczek i integracji, instrukcja edycji |
 | **Czego nie zrobi** | nie rusza działającej strony, nie włącza prawdziwych płatności, nie kupuje wtyczek ani motywów i nie zmienia DNS bez zgody właściciela |

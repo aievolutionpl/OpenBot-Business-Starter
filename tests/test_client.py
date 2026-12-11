@@ -100,6 +100,56 @@ class ClientOnboardingTest(unittest.TestCase):
         res = self.tool("Dodaj post o firmie na Facebooka", "--json", script="tools/route.py")
         self.assertNotEqual(json.loads(res.stdout)["primary"], "workspace-client-onboarding")
 
+    def test_team_fit_matches_needs_to_optional_agents(self):
+        cases = (
+            ("Bakery with two shops, lots of Google reviews, we are hiring a new employee and want to know our margin",
+             {"local", "talent", "ledger"}),
+            ("Piekarnia z dwoma punktami, dużo opinii w Mapach Google, szukamy nowego pracownika, chcemy znać marżę",
+             {"local", "talent", "ledger"}),
+            ("We are a small web agency building WordPress and Shopify stores for clients", {"stack"}),
+            ("Obsługa klienta tonie w reklamacjach i zwrotach, potrzebujemy FAQ i chatbota", {"care"}),
+            ("Weekly KPI dashboard: conversion rate and funnel from our shop analytics", {"metric"}),
+            ("Mamy brief klienta i przekazanie projektu", {"brief"}),
+            ("Potrzebuję ogłoszenie o pracę dla piekarza", {"talent"}),
+        )
+        for text, expected in cases:
+            res = self.tool(text, "--json", script="tools/team_fit.py")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            found = {a["id"] for a in json.loads(res.stdout)["agents"]}
+            self.assertTrue(expected <= found, f"{text}: {found}")
+        heard = json.loads(self.tool("Chcemy znać marżę", "--json", script="tools/team_fit.py").stdout)
+        self.assertIn("marżę", heard["agents"][0]["matched"])  # the owner's own word, not "marze"
+        agency = json.loads(self.tool("We are a web agency", "--json", script="tools/team_fit.py").stdout)
+        self.assertEqual([p["id"] for p in agency["packs"]], ["web-studio"])
+        plain = json.loads(self.tool("Write a post about our promotion", "--json", script="tools/team_fit.py").stdout)
+        self.assertEqual((plain["agents"], plain["packs"]), ([], []))
+        self.assertEqual(self.tool(script="tools/team_fit.py").returncode, 2)
+
+    def test_add_with_about_saves_the_suggested_agents(self):
+        res = self.add("--no-task", "--about", "Two bakeries, many Google reviews, hiring a baker")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        folder = self.ws / "projects/northgate-loaf"
+        info = json.loads((folder / "client.json").read_text(encoding="utf-8"))
+        self.assertIn("local", info["team_fit"]["agents"])
+        self.assertIn("LOCAL", (folder / "CLIENT.md").read_text(encoding="utf-8"))
+        agency = self.tool("add", "Pixel Works", "--no-task", "--about", "We are a web agency")
+        self.assertEqual(agency.returncode, 0, agency.stdout + agency.stderr)
+        card = (self.ws / "projects/pixel-works/CLIENT.md").read_text(encoding="utf-8")
+        self.assertIn("packs/web-studio/README.md", card)
+        self.assertNotIn("core team only", card)
+        # The onboarding templates alone must not suggest anyone.
+        self.assertEqual(self.tool("add", "Plain Co", "--no-task").returncode, 0)
+        plain = json.loads((self.ws / "projects/plain-co/client.json").read_text(encoding="utf-8"))
+        self.assertEqual(plain["team_fit"]["agents"], [])
+        with (self.ws / "projects/plain-co/brief.md").open("a", encoding="utf-8") as brief:
+            brief.write("- Goals for the next 90 days: answer every customer complaint within a day\n")
+        refit = self.tool("fit", "plain-co", "--json")
+        self.assertEqual(refit.returncode, 0, refit.stderr)
+        self.assertIn("care", [a["id"] for a in json.loads(refit.stdout)["agents"]])
+        care = json.loads(self.tool("context", "plain-co", "--role", "care", "--json").stdout)
+        self.assertEqual(care["role"], "care")
+        self.assertEqual(self.tool("check").returncode, 0)
+
     @unittest.skipUnless(HAS_ENGINE_DEPS, "company-brain engine needs jsonschema and Pillow")
     def test_audit_builds_the_brain_with_the_engine(self):
         self.assertEqual(self.add("--no-task").returncode, 0)

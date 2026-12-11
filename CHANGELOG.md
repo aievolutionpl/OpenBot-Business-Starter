@@ -2,10 +2,28 @@
 
 All notable changes to OpenBot Business Starter. Versions follow the `version` in `SKILL.md`.
 
-## Unreleased
+## 1.6.0 (2026-12-11)
 
-- Agent portraits are set as part of creating each profile: right after `create_agent` the installer calls `update_profile` with `<Shared>/jarvis-workspace/avatars/<id>.png`, retries once with `<clone>/assets/avatars/<id>.png` if the tool refuses that path, and confirms the avatar with `read_agent`. The readiness test re-checks every profile (16/16, plus 5/5 for Web Studio) and the final report names any profile still without its portrait. Never a generated or substitute image. Same rules in `SKILL.md`, `INSTALL.md`, `INSTALL.pl.md` and the Web Studio pack guide (EN/PL).
-- A new test checks that all 21 portraits from `assets/avatars/` are installed byte for byte in English and Polish installs, that every `team.json` avatar path resolves, and that the guides keep the avatar step.
+- **Business Ops pack (optional, 5 new agents).** For running a small business day to day, with new portraits in the team's painted style, EN/PL cards, playbooks and profile texts:
+  - `CARE` Customer Care: reply drafts by urgency, FAQ, reply playbook, chatbot brief;
+  - `LEDGER` Finance Analyst: monthly revenue, costs, profit and margin from CSV exports (read-only);
+  - `METRIC` KPI Analyst: KPI scoreboard, funnels, conversion rates, one test per finding;
+  - `TALENT` Recruiter: role profile, fair job ad, scoring sheet, structured interviews, first week (no candidate data stored);
+  - `LOCAL` Local & Reviews: Google Business Profile checklist, consistent listings, review replies, local posts.
+- **Four new workspace skills:** `customer-care`, `business-numbers` (with `numbers.py`: an offline money and KPI summary from any CSV export, with decimal commas, Polish column names, `--ratio` conversion rates and data checks for skipped rows, duplicates and missing months), `hiring-kit` and `local-presence`.
+- **Agents matched to the owner's needs.** New tool `tools/team_fit.py` and catalog `packs/catalog.json` (EN/PL keywords for every optional agent). It reads the owner's own words, a brief or a company brain, names the agents that fit with the words it heard, suggests a whole pack when most of it fits and names the core lead. It never creates anything.
+  - `client.py add --about "<owner's words>"` stores the suggestion in `client.json` and on the client card; `client.py fit <slug>` refreshes it, and every audit refreshes it from the built brain. Template text in a fresh client folder never triggers a suggestion.
+  - `client.py context --role` knows the five new roles.
+  - `INSTALL.md` / `INSTALL.pl.md` gained section 4, "Fit the team to the owner": three questions after the readiness test, the matcher, and agents added only after a clear yes. `OPTIONAL_AGENT.md` (EN/PL) starts with the same two-minute interview.
+- **Sharper characters.** Every agent card (26, EN and PL) has a **Character** row written from its portrait: how the agent thinks and talks. The dashboard shows it under the agent's title. The dashboard also stopped reading the Skills row as the playbook path.
+- `team.json` lists all ten pack agents and both packs. The installer requires `tools/team_fit.py` and `packs/catalog.json` and refuses a catalog that does not match `optionalPacks`.
+- The install guides now expect one portrait per optional agent the owner chose (26 portraits in total).
+- 91 skills in total (65 workspace skills, 26 role playbooks), 11 CLI tools. README, badges and diagrams show the new counts.
+
+### Since 1.5.0
+
+- Agent portraits are set as part of creating each profile: right after `create_agent` the installer calls `update_profile` with `<Shared>/jarvis-workspace/avatars/<id>.png`, retries once with `<clone>/assets/avatars/<id>.png` if the tool refuses that path, and confirms the avatar with `read_agent`. The readiness test re-checks every profile (16/16, plus one per optional agent) and the final report names any profile still without its portrait. Never a generated or substitute image. Same rules in `SKILL.md`, `INSTALL.md`, `INSTALL.pl.md` and the Web Studio pack guide (EN/PL).
+- A new test checks that all portraits from `assets/avatars/` are installed byte for byte in English and Polish installs, that every `team.json` avatar path resolves, and that the guides keep the avatar step.
 
 ## 1.5.0 (2026-12-10)
 

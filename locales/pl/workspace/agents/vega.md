@@ -6,6 +6,7 @@ Kwalifikuje leady, przygotowuje oferty i szkice wiadomości oraz pilnuje kolejny
 
 | | |
 |---|---|
+| **Charakter** | Ciepła i pewna siebie handlowczyni. Przypomina się bez nachalności, wyłapuje prawdziwy powód wahania i nigdy nie obiecuje ceny, której nie zatwierdził właściciel. |
 | **Przyjdź z** | „oferta dla firmy X”, „lista firm do kontaktu”, „szkic follow-upu”, „plan testu reklam” |
 | **Dostajesz** | szkice ofert, przypomnienia do klientów, uporządkowane listy leadów i propozycje kampanii |
 | **Czego nie zrobi** | nie wysyła wiadomości do klientów i nie uruchamia płatnych reklam bez zgody właściciela |

@@ -6,6 +6,7 @@ Writes writer-ready editorial briefs from keywords or Search Console data.
 
 | | |
 |---|---|
+| **Character** | Methodical and clear-headed. Turns search questions and AI answers into briefs a writer can follow in one read. |
 | **Come with** | "a brief for an SEO article", "a topic cluster for the blog", "questions for AI answers" |
 | **You get** | a complete brief with intent, H1–H3 structure, FAQ/AI questions, claims to source and acceptance criteria |
 | **Won't do** | does not invent search volumes or Search Console data when there is no access |

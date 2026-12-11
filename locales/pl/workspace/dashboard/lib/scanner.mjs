@@ -79,7 +79,19 @@ const SKILL_LABELS = {
   'jarvis-design-3d': 'Modelowanie i sceny 3D',
   'jarvis-content-planner': 'Briefy redakcyjne SEO/GEO',
   'jarvis-image-gemini': 'Generowanie obrazów (Gemini)',
-  'jarvis-image-gpt': 'Generowanie obrazów (GPT Image)'
+  'jarvis-image-gpt': 'Generowanie obrazów (GPT Image)',
+  'customer-care': 'Odpowiedzi dla klientów i FAQ',
+  'business-numbers': 'Podsumowania pieniędzy i KPI',
+  'hiring-kit': 'Uczciwa rekrutacja',
+  'local-presence': 'Profil Google i opinie',
+  'inbox-triage': 'Skrzynka i plan dnia',
+  'conversion-copy': 'Teksty, które sprzedają',
+  'client-proposal': 'Oferty w trzech wariantach',
+  'jarvis-care': 'Obsługa klienta',
+  'jarvis-ledger': 'Finanse i marże',
+  'jarvis-metric': 'Tablica KPI',
+  'jarvis-talent': 'Rekrutacja i wdrożenie',
+  'jarvis-local': 'Lokalna widoczność i opinie'
 };
 
 // Polskie synonimy domenowe do wyszukiwania (np. „montaż” znajduje specjalistę od wideo)
@@ -198,6 +210,8 @@ function parseAgentMarkdown(mdText, fileId) {
     emoji: '',
     title: '',
     mission: '',
+    character: '',
+    cardSkills: [],
     comeWith: '',
     deliverables: '',
     wontDo: '',
@@ -255,7 +269,9 @@ function parseAgentMarkdown(mdText, fileId) {
       if (cells.length >= 2) {
         const key = cells[0].replace(/\*\*/g, '').trim().toLowerCase();
         const val = cells[1].trim();
-        if (key.includes('przyjdź z') || key.includes('przyjdz z') || key.includes('z czym')) {
+        if (key === 'character' || key === 'charakter') {
+          result.character = val;
+        } else if (key.includes('przyjdź z') || key.includes('przyjdz z') || key.includes('z czym')) {
           result.comeWith = val;
         } else if (key.includes('dostajesz') || key.includes('wynik')) {
           result.deliverables = val;
@@ -263,7 +279,9 @@ function parseAgentMarkdown(mdText, fileId) {
           result.wontDo = val;
         } else if (key === 'model') {
           result.model = val;
-        } else if (key.includes('playbook') || key.includes('skill')) {
+        } else if (key === 'skills' || key === 'skile') {
+          result.cardSkills = [...val.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+        } else if (key.includes('playbook') || key === 'skill') {
           result.playbook = val.replace(/`/g, '').trim();
         }
       }
@@ -939,6 +957,8 @@ export async function scanWorkspace(companyDir) {
       emoji: parsed.emoji || '',
       title: parsed.title || existing.title || '',
       mission: parsed.mission || existing.mission || '',
+      character: parsed.character || '',
+      recommendedSkills: Array.isArray(existing.recommendedSkills) ? existing.recommendedSkills : parsed.cardSkills,
       comeWith: parsed.comeWith || '',
       deliverables: parsed.deliverables || '',
       wontDo: parsed.wontDo || '',
@@ -1049,6 +1069,8 @@ export async function scanWorkspace(companyDir) {
       roleDetail,
       fullTitle: raw.title,
       mission: raw.mission || tableExtra?.summary || 'Specjalista w zespole.',
+      character: raw.character || '',
+      character: raw.character || '',
       comeWith: raw.comeWith || tableExtra?.comeWith || '',
       deliverables: raw.deliverables || '',
       wontDo: raw.wontDo || '',

@@ -6,6 +6,7 @@ Creates 3D animations, icons, characters and scenes; checks geometry, materials,
 
 | | |
 |---|---|
+| **Character** | Calm, meticulous craftsman. Thinks in shape, light and scale, and exports clean files the rest of the team can actually use. |
 | **Come with** | "make a 3D icon", "a GLB product model", "a 3D scene for a film or a website" |
 | **You get** | a source file/export (`BLEND`, `GLB`, `STL`), a PNG preview render and notes on geometry and scale |
 | **Won't do** | does not claim a model is done without a preview and does not run paid 3D generators without approval |

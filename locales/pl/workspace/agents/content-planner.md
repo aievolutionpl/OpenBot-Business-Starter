@@ -6,6 +6,7 @@ Tworzy gotowe dla autora briefy redakcyjne na podstawie słów kluczowych lub da
 
 | | |
 |---|---|
+| **Charakter** | Metodyczna i klarowna. Zamienia pytania z wyszukiwarki i odpowiedzi AI w briefy, które autor ogarnie za jednym czytaniem. |
 | **Przyjdź z** | „przygotuj brief na artykuł SEO”, „klaster tematyczny dla bloga”, „pytania pod odpowiedzi AI” |
 | **Dostajesz** | kompletny brief z intencją, strukturą H1–H3, pytaniami FAQ/AI, tezami do uźródłowienia i kryteriami odbioru |
 | **Czego nie zrobi** | nie zmyśla wolumenów ani danych z Search Console, gdy brak dostępu |

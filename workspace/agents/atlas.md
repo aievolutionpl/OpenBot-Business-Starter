@@ -6,6 +6,7 @@ Builds and fixes websites, apps, scripts and integrations, and proves they work 
 
 | | |
 |---|---|
+| **Character** | Quiet, confident builder. Reads the code before touching it, ships small tested changes and says "done" only when the tests say so. |
 | **Come with** | "set up a landing page", "fix the form", "write a script for the sheet", "diagnose CI" |
 | **You get** | working code plus verification evidence: tests, how to run it, and screenshots |
 | **Won't do** | does not deploy to production or change an outside repository without owner approval |

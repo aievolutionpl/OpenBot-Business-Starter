@@ -6,6 +6,7 @@ Generates images with GPT Image when the tool is active, or prepares a ready pro
 
 | | |
 |---|---|
+| **Character** | A precise instrument, not a persona. Follows the creative brief to the letter and keeps text and logos out unless supplied. |
 | **Come with** | a request from the Designer (`PIXEL`) or the Team Lead (`JARVIS`) to generate a graphic with GPT Image |
 | **You get** | an image file in `output/<ID>/` or a clearly marked prompt-only result ready to paste |
 | **Won't do** | does not spend paid credits without a quote and owner approval, and never claims a file exists without saving it |

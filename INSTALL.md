@@ -44,7 +44,7 @@ The owner starts the install with a chat request, for example: *"Install this pl
    - Register the **3 QA scanners** from `<clone>/workspace-skills/humanizer-pl`, `design-anti-slop` and `video-pro`.
    - Attach to each of the 16 profiles its own `jarvis-<id>` skill plus the entries in its `recommendedSkills` that are registered. Confirm with `read_agent` that they are installed and enabled, and do not re-enable skills the owner switched off.
    - The other `workspace-*` process skills are already available to every agent in `<Shared>/jarvis-workspace/.agents/skills/` and through `tools/route.py`.
-4. **Avatars (every profile gets its portrait from the repository):** the 21 portraits ship in `assets/avatars/<id>.png` (manifest field `avatar`) and the installer copies them to `<Shared>/jarvis-workspace/avatars/<id>.png`. For each new profile, or an existing one without the owner's own icon:
+4. **Avatars (every profile gets its portrait from the repository):** the 26 portraits ship in `assets/avatars/<id>.png` (manifest field `avatar`) and the installer copies them to `<Shared>/jarvis-workspace/avatars/<id>.png`. For each new profile, or an existing one without the owner's own icon:
    - call `update_profile` with `avatarPath` = `<Shared>/jarvis-workspace/avatars/<id>.png` (square PNG, under 512 KB);
    - if the tool refuses that path (for example because it only reads inside your own workspace, like `create_skill`), retry once with `<clone>/assets/avatars/<id>.png`; both files are identical;
    - confirm with `read_agent` that the profile now has an avatar. Never generate, download or substitute another image; if both paths fail, record the profile and the exact error for the final report.
@@ -61,7 +61,15 @@ The owner starts the install with a chat request, for example: *"Install this pl
    - `bubbles`: `manifest.json` → `backdrop.bubbles`.
    Record `Black Dots` in `registry.json` (`backdrop`). Without the tool, point the owner to `appearance/README.md` for the manual video upload (`Black Dots.mp4`).
 4. **Readiness test (no cost, nothing external):**
-   - Re-read `list_agents`, the profile skills, the channel members and **every profile's avatar** (`read_agent`): expect 16/16 (plus 5/5 for the Web Studio pack). Set any missing portrait now as in step 2.4.
+   - Re-read `list_agents`, the profile skills, the channel members and **every profile's avatar** (`read_agent`): expect 16/16 (plus one per optional agent added later). Set any missing portrait now as in step 2.4.
    - Ask **Team Lead** to hand a safe trial task to **Marketing**: one draft post for the fictional café Kłos (one call to action, `humanizer-pl` or `workspace-humanizer` check with 0 blockers, saved in `output/DEMO-01/`). Then **Quality Control** writes `pass` in `evidence/DEMO-01/verify.md`, runs `tools/receipt.py DEMO-01 --file ...` and closes the task in `TASKS.md`.
    - Then run `py -3 "<Shared>/jarvis-workspace/tools/check.py"` and `task.py check` again.
-5. **Final report:** give the path `<Shared>/jarvis-workspace`, the folder status, the 16 profiles, avatars (`16/16` or the profiles still without a portrait and why), skills, channel, section, backdrop, the readiness test result and any missing tools or providers. Only after a successful test, ask whether the owner wants the optional **Web Studio pack** (5 agents for a website and shop studio: `BRIEF`, `FRAME`, `CRAFT`, `STACK`, `LAUNCH`) from `optionalPacks` in `manifest.json`, or other roles from `OPTIONAL_AGENT.md`. Create pack agents only after a clear yes, following `packs/web-studio/README.md`.
+5. **Final report:** give the path `<Shared>/jarvis-workspace`, the folder status, the 16 profiles, avatars (`16/16` or the profiles still without a portrait and why), skills, channel, section, backdrop, the readiness test result and any missing tools or providers.
+
+## 4. Fit the team to the owner (after a successful readiness test)
+
+1. **Three questions**, answered in the owner's own words: what the company sells, to whom and where; what takes the most time every week; what should be better in 90 days. If they want to add their company now, also ask for the website and whether a polite crawl is OK.
+2. **Match:** `py -3 "<Shared>/jarvis-workspace/tools/team_fit.py" "<their answers>"`. It lists the optional agents that fit, with the words it heard, from `packs/catalog.json`: the **Web Studio** pack (`BRIEF`, `FRAME`, `CRAFT`, `STACK`, `LAUNCH`) for website and shop studios, the **Business Ops** pack (`CARE`, `LEDGER`, `METRIC`, `TALENT`, `LOCAL`) for running a small business. It creates nothing.
+3. **Offer, do not push:** show the suggestions with one line each on why, and let the owner pick whole packs, single agents or none. Create agents only after a clear yes, following `packs/<pack>/README.md` (profile, role skill, recommended skills, portrait confirmed with `read_agent`, card copied to `agents/<id>.md`).
+4. **Add the company** when the owner agrees: `py -3 tools/client.py add "<Company>" --url <site> --about "<their answers>"` (add `--crawl` only with their OK). The suggestion is saved on `projects/<slug>/CLIENT.md` and refreshed after every audit (`tools/client.py fit <slug>`).
+5. Add to the final report which optional agents were suggested, which ones the owner chose and their avatars (for example `LOCAL 1/1`).

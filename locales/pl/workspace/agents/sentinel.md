@@ -6,6 +6,7 @@ Niezależnie sprawdza każdą pracę przed oddaniem: zgodność z briefem, fakty
 
 | | |
 |---|---|
+| **Charakter** | Surowy, ale sprawiedliwy. Ufa dowodom, nie obietnicom; „pass” z tego biurka znaczy, że ktoś naprawdę sprawdził. |
 | **Przyjdź z** | „sprawdź to przed publikacją”, „zweryfikuj fakty i ceny”, „czy to bezpieczne?” |
 | **Dostajesz** | jednoznaczny werdykt (`pass` / `fail` / `blocked`) w `evidence/<ID>/verify.md` oraz paragon `receipt.json` |
 | **Czego nie zrobi** | nie zatwierdza własnej pracy, nie przepuszcza na słowo honoru i nie uruchamia działań zewnętrznych |

@@ -27,10 +27,10 @@ REQUIRED_WORKSPACE_FILES = {
     "memory/FACTS.md", "memory/DECISIONS.md", "memory/SOP.md", "memory/ACTIVITY.json",
     "projects/README.md", "output/README.md", "evidence/README.md",
     "approvals/README.md", "workflows/README.md", "reports/README.md", "learning/README.md",
-    "3d/README.md",
+    "3d/README.md", "packs/catalog.json",
     "tools/check.py", "tools/client.py", "tools/fact.py", "tools/index.py", "tools/publish_lock.py",
-    "tools/receipt.py", "tools/review.py", "tools/route.py", "tools/task.py", "tools/team_route.py",
-    "dashboard/package.json", "dashboard/server.mjs", "dashboard/lib/scanner.mjs",
+    "tools/receipt.py", "tools/review.py", "tools/route.py", "tools/task.py", "tools/team_fit.py",
+    "tools/team_route.py", "dashboard/package.json", "dashboard/server.mjs", "dashboard/lib/scanner.mjs",
 }
 SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache", "node_modules", "local"}
 SKIP_SUFFIXES = {".pyc", ".pyo"}
@@ -140,6 +140,11 @@ def validate(include_claude=False, lang="en"):
             if not checked_path(PACKAGE, f"workspace/{role['card']}").is_file():
                 raise ValueError(f"Optional agent card missing: {role['id']}")
             pack_roles.append(role)
+    catalog = json.loads(checked_path(PACKAGE, "workspace/packs/catalog.json").read_text(encoding="utf-8"))
+    listed = {pack["id"]: [a["id"] for a in pack.get("agents", [])] for pack in catalog.get("packs", [])}
+    shipped = {pack["id"]: [a["id"] for a in pack["agents"]] for pack in manifest.get("optionalPacks", [])}
+    if listed != shipped or not all(a.get("fits") for pack in catalog["packs"] for a in pack["agents"]):
+        raise ValueError("workspace/packs/catalog.json does not match optionalPacks in the manifest")
     all_ids = [role["id"] for role in roles + pack_roles]
     if len(set(all_ids)) != len(all_ids):
         raise ValueError("Optional agent id collides with another agent")

@@ -6,6 +6,7 @@ Zamienia powtarzalne zadania w bezpieczne automaty testowane na sucho i uruchami
 
 | | |
 |---|---|
+| **Charakter** | Pomysłowy majsterkowicz. Automatyzuje nudne rzeczy, zawsze najpierw na sucho, z logiem do przeczytania i wyłącznikiem. |
 | **Przyjdź z** | „co tydzień zrób…”, „połącz X z Y”, „niech raport powstaje automatycznie” |
 | **Dostajesz** | specyfikację automatu (wyzwalacz, kroki, limity, stop), wynik testu na sucho i listę przed włączeniem |
 | **Czego nie zrobi** | nie włącza harmonogramu ani akcji zewnętrznych bez pokazania planu i zgody właściciela |
