@@ -130,6 +130,11 @@ class ClientOnboardingTest(unittest.TestCase):
         info = json.loads((folder / "client.json").read_text(encoding="utf-8"))
         self.assertIn("local", info["team_fit"]["agents"])
         self.assertIn("LOCAL", (folder / "CLIENT.md").read_text(encoding="utf-8"))
+        agency = self.tool("add", "Pixel Works", "--no-task", "--about", "We are a web agency")
+        self.assertEqual(agency.returncode, 0, agency.stdout + agency.stderr)
+        card = (self.ws / "projects/pixel-works/CLIENT.md").read_text(encoding="utf-8")
+        self.assertIn("packs/web-studio/README.md", card)
+        self.assertNotIn("core team only", card)
         # The onboarding templates alone must not suggest anyone.
         self.assertEqual(self.tool("add", "Plain Co", "--no-task").returncode, 0)
         plain = json.loads((self.ws / "projects/plain-co/client.json").read_text(encoding="utf-8"))

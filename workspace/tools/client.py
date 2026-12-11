@@ -434,9 +434,10 @@ def fit_line(info):
         return "-"
     codes = [a.upper() for a in fit.get("agents", [])] + [f"{i.upper()} (idea)" for i in fit.get("ideas", [])]
     where = ", ".join(f"`packs/{p}/README.md`" for p in fit.get("packs", []))
-    if not codes:
+    if not codes and not where:
         return f"core team only (checked {fit.get('checked', '-')})"
-    return ", ".join(codes) + (f" -> {where}" if where else "") + f" (`tools/team_fit.py --client {info['slug']}`)"
+    lead = ", ".join(codes) or ", ".join(f"{p} pack" for p in fit.get("packs", []))
+    return lead + (f" -> {where}" if where else "") + f" (`tools/team_fit.py --client {info['slug']}`)"
 
 
 def refresh_fit(root, info):
