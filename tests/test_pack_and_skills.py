@@ -193,6 +193,21 @@ class BusinessNumbersTest(unittest.TestCase):
         self.assertEqual(data["top_costs"][0]["category"], "Czynsz")
         self.assertEqual((data["skipped_rows"], data["missing_months"]), (1, ["2026-03"]))
 
+    def test_month_year_dates(self):
+        path = self.csv("short.csv", "date,type,amount\n03.2026,income,100\n04/2026,cost,40\n")
+        res = run(self.SCRIPT, path, "--json")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual([m["month"] for m in json.loads(res.stdout)["months"]], ["2026-03", "2026-04"])
+
+    def test_kpi_missing_value_is_not_zero(self):
+        path = self.csv("gap.csv", "month,visits,orders\n2026-01,1000,10\n2026-02,1000,N/A\n")
+        res = run(self.SCRIPT, path, "--kpi", "--ratio", "orders/visits", "--json")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        feb = data["months"][1]
+        self.assertEqual((feb["orders"], feb["orders_change_pct"], feb["orders/visits %"]), (None, None, None))
+        self.assertEqual(data["missing_values"], [{"month": "2026-02", "metric": "orders", "cells": 1}])
+
     def test_kpi_mode_with_conversion_rate(self):
         path = self.csv("kpi.csv", "date,visits,orders\n2026-01-01,1000,10\n2026-01-15,1000,10\n2026-02-01,1600,24\n")
         res = run(self.SCRIPT, path, "--kpi", "--ratio", "orders/visits", "--json")

@@ -62,7 +62,12 @@ def parse_month(text):
         if not m:
             continue
         g = m.groups()
-        year, month = {"ymd": (g[0], g[1]), "dmy": (g[2], g[1]), "my": (g[1], g[0])}[order]
+        if order == "ymd":
+            year, month = g[0], g[1]
+        elif order == "dmy":
+            year, month = g[2], g[1]
+        else:
+            year, month = g[1], g[0]
         year, month = int(year), int(month)
         if 1900 < year < 2200 and 1 <= month <= 12:
             return f"{year:04d}-{month:02d}"
@@ -176,6 +181,8 @@ def summarize(path, date_col=None, amount_col=None, type_col=None, category_col=
         numeric = [h for h in headers if h != dcol]
         months = defaultdict(lambda: defaultdict(float))
         counts = defaultdict(int)
+        seen_cells = defaultdict(set)
+        gaps = defaultdict(int)
         for row in rows:
             row = row + [""] * (len(headers) - len(row))
             month = parse_month(row[idx[dcol]])
@@ -189,13 +196,17 @@ def summarize(path, date_col=None, amount_col=None, type_col=None, category_col=
                 value = parse_number(row[idx[h]])
                 if value is not None:
                     months[month][h] += value
+                    seen_cells[month].add(h)
                     counts[h] += 1
+                else:
+                    gaps[(month, h)] += 1
         metrics = [h for h in numeric if counts[h]]
         ordered, table, prev = sorted(months), [], None
         for month in ordered:
             entry = {"month": month}
             for h in metrics:
-                entry[h] = round(months[month][h], 2)
+                # A month with no readable value is unknown, never zero.
+                entry[h] = round(months[month][h], 2) if h in seen_cells[month] else None
                 entry[f"{h}_change_pct"] = change(entry[h], prev[h]) if prev else None
             table.append(entry)
             prev = entry
@@ -209,8 +220,11 @@ def summarize(path, date_col=None, amount_col=None, type_col=None, category_col=
             pairs.append((f"{a}/{b}", a, b))
         for entry in table:
             for label, a, b in pairs:
-                entry[label + " %"] = round(entry[a] / entry[b] * 100, 2) if entry[b] else None
-        result.update(mode="kpi", metrics=metrics, ratios=[p[0] + " %" for p in pairs], months=table)
+                ok_ab = entry[a] is not None and entry[b]
+                entry[label + " %"] = round(entry[a] / entry[b] * 100, 2) if ok_ab else None
+        missing_values = [{"month": m, "metric": h, "cells": n} for (m, h), n in sorted(gaps.items()) if h in metrics]
+        result.update(mode="kpi", metrics=metrics, ratios=[p[0] + " %" for p in pairs], months=table,
+                      missing_values=missing_values)
     result.update(skipped_rows=skipped, duplicate_rows=duplicates, missing_months=missing_months(sorted(months)),
                   ok=bool(result.get("months")), generated=date.today().isoformat())
     return result
@@ -247,6 +261,8 @@ def print_text(r):
         notes.append(f"{r['skipped_rows']} row(s) skipped (no readable date or amount)")
     if r["duplicate_rows"]:
         notes.append(f"{r['duplicate_rows']} exact duplicate row(s) counted (check the export)")
+    for gap in r.get("missing_values", []):
+        notes.append(f"{gap['cells']} empty or unreadable '{gap['metric']}' cell(s) in {gap['month']}")
     if r["missing_months"]:
         notes.append("no data for " + ", ".join(r["missing_months"]))
     print("\ndata checks: " + ("; ".join(notes) if notes else "clean"))

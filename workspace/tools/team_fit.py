@@ -67,11 +67,11 @@ def load_catalog(root):
 def hits(patterns, text):
     found = []
     for pattern in patterns:
-        word = plain(pattern)
-        if word.endswith("*"):
-            rx = r"(?<!\w)" + re.escape(word[:-1]) + r"\w*"
-        else:
-            rx = r"(?<!\w)" + re.escape(word) + r"(?!\w)"
+        # Every word of a phrase may carry its own trailing "*" (any ending).
+        parts = []
+        for word in plain(pattern).strip().split(" "):
+            parts.append(re.escape(word[:-1]) + r"\w*" if word.endswith("*") else re.escape(word) + r"(?!\w)")
+        rx = r"(?<!\w)" + r"\s+".join(parts)
         match = re.search(rx, text)
         if match and match.group(0) not in found:
             found.append(match.group(0))

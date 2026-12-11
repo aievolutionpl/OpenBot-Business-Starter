@@ -109,6 +109,8 @@ class ClientOnboardingTest(unittest.TestCase):
             ("We are a small web agency building WordPress and Shopify stores for clients", {"stack"}),
             ("Obsługa klienta tonie w reklamacjach i zwrotach, potrzebujemy FAQ i chatbota", {"care"}),
             ("Weekly KPI dashboard: conversion rate and funnel from our shop analytics", {"metric"}),
+            ("Mamy brief klienta i przekazanie projektu", {"brief"}),
+            ("Potrzebuję ogłoszenie o pracę dla piekarza", {"talent"}),
         )
         for text, expected in cases:
             res = self.tool(text, "--json", script="tools/team_fit.py")
