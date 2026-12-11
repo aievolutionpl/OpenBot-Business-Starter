@@ -207,6 +207,16 @@ class BusinessNumbersTest(unittest.TestCase):
         data = json.loads(res.stdout)
         self.assertEqual((data["totals"]["revenue"], data["skipped_rows"]), (300.0, 2))
 
+    def test_no_change_across_a_missing_month(self):
+        path = self.csv("gap.csv", "date,type,amount\n2026-01-05,income,100\n2026-03-05,income,150\n"
+                                   "2026-04-05,income,300\n")
+        money = json.loads(run(self.SCRIPT, path, "--json").stdout)
+        self.assertEqual([m["revenue_change_pct"] for m in money["months"]], [None, None, 100.0])
+        self.assertEqual(money["missing_months"], ["2026-02"])
+        kpi = self.csv("kgap.csv", "month,visits\n2025-12,100\n2026-01,200\n2026-03,300\n")
+        rows = json.loads(run(self.SCRIPT, kpi, "--kpi", "--json").stdout)["months"]
+        self.assertEqual([m["visits_change_pct"] for m in rows], [None, 100.0, None])
+
     def test_kpi_missing_value_is_not_zero(self):
         path = self.csv("gap.csv", "month,visits,orders\n2026-01,1000,10\n2026-02,1000,N/A\n")
         res = run(self.SCRIPT, path, "--kpi", "--ratio", "orders/visits", "--json")

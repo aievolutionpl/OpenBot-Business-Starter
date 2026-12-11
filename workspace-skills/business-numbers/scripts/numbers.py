@@ -100,6 +100,11 @@ def change(new, old):
     return round((new - old) / abs(old) * 100, 1)
 
 
+def next_month(month):
+    y, m = map(int, month.split("-"))
+    return f"{y + 1:04d}-01" if m == 12 else f"{y:04d}-{m + 1:02d}"
+
+
 def missing_months(months):
     if len(months) < 2:
         return []
@@ -168,6 +173,8 @@ def summarize(path, date_col=None, amount_col=None, type_col=None, category_col=
                 months[month]["revenue"] += value
         ordered, table, prev = sorted(months), [], None
         for month in ordered:
+            if prev and next_month(prev["month"]) != month:
+                prev = None  # after a gap month the change would span two months
             rev, cost = round(months[month]["revenue"], 2), round(months[month]["costs"], 2)
             profit = round(rev - cost, 2)
             table.append({"month": month, "revenue": rev, "costs": cost, "profit": profit,
@@ -208,6 +215,8 @@ def summarize(path, date_col=None, amount_col=None, type_col=None, category_col=
         metrics = [h for h in numeric if counts[h]]
         ordered, table, prev = sorted(months), [], None
         for month in ordered:
+            if prev and next_month(prev["month"]) != month:
+                prev = None  # after a gap month the change would span two months
             entry = {"month": month}
             for h in metrics:
                 # A month with no readable value is unknown, never zero.
