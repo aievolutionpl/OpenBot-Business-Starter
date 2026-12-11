@@ -52,6 +52,28 @@ def plain(text):
     return re.sub(r"\s+", " ", text.casefold())
 
 
+class Plain(str):
+    """plain(text) that remembers which original character each letter came from."""
+
+    def __new__(cls, raw):
+        out, origin = [], []
+        for i, ch in enumerate(raw):
+            for c in plain(ch):
+                if c.isspace():
+                    if out and out[-1] == " ":
+                        continue
+                    c = " "
+                out.append(c)
+                origin.append(i)
+        obj = super().__new__(cls, "".join(out))
+        obj.raw, obj.origin = raw, origin
+        return obj
+
+    def source(self, start, end):
+        """The original words behind self[start:end], so a Polish reader sees 'marżę', not 'marze'."""
+        return self.raw[self.origin[start]:self.origin[end - 1] + 1].casefold()
+
+
 def language(root):
     try:
         lang = json.loads((root / "registry.json").read_text(encoding="utf-8-sig")).get("language")
@@ -73,8 +95,10 @@ def hits(patterns, text):
             parts.append(re.escape(word[:-1]) + r"\w*" if word.endswith("*") else re.escape(word) + r"(?!\w)")
         rx = r"(?<!\w)" + r"\s+".join(parts)
         match = re.search(rx, text)
-        if match and match.group(0) not in found:
-            found.append(match.group(0))
+        if match:
+            word = text.source(*match.span()) if isinstance(text, Plain) else match.group(0)
+            if word not in found:
+                found.append(word)
     return found
 
 
@@ -121,7 +145,7 @@ def recommend(text, root=ROOT, lang=None):
     lang = lang or language(root)
     catalog = load_catalog(root)
     raw = (text or "")[:MAX_TEXT]
-    norm = plain(raw)
+    norm = Plain(raw)
     need = 1 if len(norm) < SHORT_TEXT else 2
     agents, packs, ideas = [], [], []
     for pack in catalog.get("packs", []):

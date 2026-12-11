@@ -117,6 +117,8 @@ class ClientOnboardingTest(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr)
             found = {a["id"] for a in json.loads(res.stdout)["agents"]}
             self.assertTrue(expected <= found, f"{text}: {found}")
+        heard = json.loads(self.tool("Chcemy znać marżę", "--json", script="tools/team_fit.py").stdout)
+        self.assertIn("marżę", heard["agents"][0]["matched"])  # the owner's own word, not "marze"
         agency = json.loads(self.tool("We are a web agency", "--json", script="tools/team_fit.py").stdout)
         self.assertEqual([p["id"] for p in agency["packs"]], ["web-studio"])
         plain = json.loads(self.tool("Write a post about our promotion", "--json", script="tools/team_fit.py").stdout)
