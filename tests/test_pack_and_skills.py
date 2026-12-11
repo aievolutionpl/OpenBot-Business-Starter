@@ -10,7 +10,10 @@ from pathlib import Path
 PACKAGE = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
 SKILLS = PACKAGE / "workspace-skills"
-PACK_IDS = ["brief", "frame", "craft", "stack", "launch"]
+PACKS = {
+    "web-studio": ["brief", "frame", "craft", "stack", "launch"],
+    "business-ops": ["care", "ledger", "metric", "talent", "local"],
+}
 
 
 def all_roles():
@@ -35,31 +38,54 @@ def run(script, *args):
 
 
 class PackTest(unittest.TestCase):
-    def test_web_studio_pack(self):
+    def test_optional_packs(self):
         packs = MANIFEST["optionalPacks"]
-        self.assertEqual([p["id"] for p in packs], ["web-studio"])
-        pack = packs[0]
-        self.assertEqual([a["id"] for a in pack["agents"]], PACK_IDS)
+        self.assertEqual([p["id"] for p in packs], list(PACKS))
         core = {a["id"] for a in MANIFEST["agents"]}
-        avatars = set()
-        for role in pack["agents"]:
-            rid = role["id"]
-            self.assertNotIn(rid, core)
-            self.assertNotIn(rid, MANIFEST["channelMembers"])
-            self.assertFalse(role["inChannel"])
-            self.assertEqual(role["card"], f"packs/web-studio/agents/{rid}.md")
+        avatars = {(PACKAGE / a["avatar"]).read_bytes() for a in MANIFEST["agents"]}
+        for pack in packs:
+            ids = PACKS[pack["id"]]
+            self.assertEqual([a["id"] for a in pack["agents"]], ids)
             for lang in ("en", "pl"):
-                self.assertTrue(card_path(role, lang).is_file(), f"{rid} card {lang}")
-                self.assertTrue(playbook_path(role, lang).is_file(), f"{rid} playbook {lang}")
-            self.assertTrue(role["i18n"]["pl"]["description"].startswith(role["marker"]))
-            data = (PACKAGE / role["avatar"]).read_bytes()
-            self.assertTrue(data.startswith(b"\x89PNG"))
-            self.assertLess(len(data), 512 * 1024)
-            avatars.add(data)
-        self.assertEqual(len(avatars), 5)
-        # Pack cards must not land in agents/, or the dashboard would list them as active agents.
-        for rid in PACK_IDS:
-            self.assertFalse((PACKAGE / "workspace" / "agents" / f"{rid}.md").exists())
+                base = PACKAGE / ("workspace" if lang == "en" else "locales/pl/workspace")
+                self.assertTrue((base / pack["guide"]).is_file(), f"{pack['id']} guide {lang}")
+            for role in pack["agents"]:
+                rid = role["id"]
+                self.assertNotIn(rid, core)
+                self.assertNotIn(rid, MANIFEST["channelMembers"])
+                self.assertFalse(role["inChannel"])
+                self.assertEqual(role["card"], f"packs/{pack['id']}/agents/{rid}.md")
+                for lang in ("en", "pl"):
+                    self.assertTrue(card_path(role, lang).is_file(), f"{rid} card {lang}")
+                    self.assertTrue(playbook_path(role, lang).is_file(), f"{rid} playbook {lang}")
+                self.assertTrue(role["i18n"]["pl"]["description"].startswith(role["marker"]))
+                data = (PACKAGE / role["avatar"]).read_bytes()
+                self.assertTrue(data.startswith(b"\x89PNG"))
+                self.assertLess(len(data), 512 * 1024)
+                self.assertEqual(data[16:20], data[20:24], f"{rid}: portrait is not square")
+                self.assertNotIn(data, avatars, f"{rid}: portrait reused")
+                avatars.add(data)
+                # Pack cards must not land in agents/, or the dashboard would list them as active agents.
+                self.assertFalse((PACKAGE / "workspace" / "agents" / f"{rid}.md").exists())
+
+    def test_every_card_has_a_character(self):
+        for role in all_roles():
+            for lang, label in (("en", "Character"), ("pl", "Charakter")):
+                card = card_path(role, lang).read_text(encoding="utf-8")
+                row = re.search(rf"^\| \*\*{label}\*\* \| (.+) \|$", card, re.M)
+                self.assertIsNotNone(row, f"{role['id']} {lang}: character row")
+                self.assertGreater(len(row.group(1)), 40, f"{role['id']} {lang}: character too short")
+
+    def test_catalog_matches_manifest(self):
+        catalog = json.loads((PACKAGE / "workspace" / "packs" / "catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual({p["id"]: [a["id"] for a in p["agents"]] for p in catalog["packs"]}, PACKS)
+        for pack in catalog["packs"]:
+            self.assertTrue(pack["fits"], pack["id"])
+            for agent in pack["agents"]:
+                self.assertGreaterEqual(len(agent["fits"]), 5, agent["id"])
+                self.assertEqual(set(agent["name"]), {"en", "pl"})
+                self.assertEqual(set(agent["does"]), {"en", "pl"})
+                self.assertEqual(len(agent["fits"]), len(set(agent["fits"])), agent["id"])
 
     def test_cards_and_playbooks_match_manifest(self):
         for role in all_roles():
@@ -80,7 +106,8 @@ class PackTest(unittest.TestCase):
     def test_new_skills_have_standard_sections(self):
         new = ["web-discovery-brief", "client-proposal", "web-sitemap-wireframe", "web-cms-commerce", "web-accessibility",
                "web-performance", "web-launch-checklist", "security-review-lite", "client-handover", "conversion-copy",
-               "sales-outreach", "competitor-analysis", "inbox-triage", "brand-kit"]
+               "sales-outreach", "competitor-analysis", "inbox-triage", "brand-kit",
+               "business-numbers", "customer-care", "hiring-kit", "local-presence"]
         for name in new:
             text = (SKILLS / name / "SKILL.md").read_text(encoding="utf-8")
             self.assertTrue(text.startswith(f"---\nname: {name}\n"), name)
@@ -135,6 +162,50 @@ class WebChecksTest(unittest.TestCase):
             self.assertEqual(result.returncode, 1, f"{script}: {result.stdout}{result.stderr}")
             self.assertIn(word, result.stdout, script)
         self.assertNotIn(key, run(SKILLS / "security-review-lite" / "scripts" / "secrets_scan.py", site).stdout)
+
+
+class BusinessNumbersTest(unittest.TestCase):
+    SCRIPT = SKILLS / "business-numbers" / "scripts" / "numbers.py"
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def csv(self, name, text):
+        path = self.root / name
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def test_polish_money_export(self):
+        path = self.csv("bank.csv", "Data;Kategoria;Typ;Kwota\n2026-01-05;Sprzedaż;przychód;12 500,00\n"
+                                    "2026-01-10;Czynsz;koszt;3 000,00\n14.02.2026;Sprzedaż;przychód;14 100,00\n"
+                                    "2026-02-15;Reklama;;-2 000\n2026-04-01;Sprzedaż;przychód;9 000\nbad;row;x;y\n")
+        res = run(self.SCRIPT, path, "--json")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["mode"], "money")
+        jan, feb = data["months"][0], data["months"][1]
+        self.assertEqual((jan["revenue"], jan["costs"], jan["profit"]), (12500.0, 3000.0, 9500.0))
+        self.assertEqual((feb["revenue"], feb["costs"]), (14100.0, 2000.0))
+        self.assertEqual(feb["revenue_change_pct"], 12.8)
+        self.assertEqual(data["totals"]["profit"], 30600.0)
+        self.assertEqual(data["top_costs"][0]["category"], "Czynsz")
+        self.assertEqual((data["skipped_rows"], data["missing_months"]), (1, ["2026-03"]))
+
+    def test_kpi_mode_with_conversion_rate(self):
+        path = self.csv("kpi.csv", "date,visits,orders\n2026-01-01,1000,10\n2026-01-15,1000,10\n2026-02-01,1600,24\n")
+        res = run(self.SCRIPT, path, "--kpi", "--ratio", "orders/visits", "--json")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual([m["orders/visits %"] for m in data["months"]], [1.0, 1.5])
+        self.assertEqual(data["months"][1]["visits_change_pct"], -20.0)
+        text = run(self.SCRIPT, path, "--kpi").stdout
+        self.assertIn("data checks: clean", text)
+
+    def test_unusable_file(self):
+        self.assertEqual(run(self.SCRIPT, self.csv("empty.csv", "date,amount\nnope,1\n")).returncode, 1)
+        self.assertEqual(run(self.SCRIPT, self.root / "missing.csv").returncode, 2)
 
 
 if __name__ == "__main__":

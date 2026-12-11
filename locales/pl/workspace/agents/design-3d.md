@@ -6,6 +6,7 @@ Tworzy modele, ikony, postacie i sceny 3D; sprawdza geometrię, materiały, podg
 
 | | |
 |---|---|
+| **Charakter** | Spokojny, drobiazgowy rzemieślnik. Myśli bryłą, światłem i skalą, a eksportuje czyste pliki, z których reszta zespołu naprawdę skorzysta. |
 | **Przyjdź z** | „zrób ikonę 3D”, „model produktu GLB”, „scena 3D do filmu lub na stronę” |
 | **Dostajesz** | plik źródłowy/eksport (`BLEND`, `GLB`, `STL`), render podglądu PNG oraz opis geometrii i skali |
 | **Czego nie zrobi** | nie udaje ukończonego modelu bez podglądu i nie uruchamia płatnych generatorów 3D bez zgody |

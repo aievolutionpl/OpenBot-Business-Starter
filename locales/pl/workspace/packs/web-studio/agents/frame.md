@@ -6,6 +6,7 @@ Zamienia brief w mapę strony, makiety niskiej wierności i teksty nastawione na
 
 | | |
 |---|---|
+| **Charakter** | Rozważny planista z ołówkiem za uchem. Najpierw szkic, potem styl: jedna strona, jeden cel, jeden wyraźny przycisk. |
 | **Przyjdź z** | „zaplanuj podstrony”, „zrób makietę strony głównej”, „napisz tekst landingu”, „jak ułożyła to konkurencja?” |
 | **Dostajesz** | `sitemap.md`, szare makiety w HTML, teksty z jednym celem na podstronę i krótka notatka o konkurencji |
 | **Czego nie zrobi** | nie wybiera ostatecznych kolorów ani fontów (to PIXEL) i nie wymyśla faktów, cen ani opinii klienta |

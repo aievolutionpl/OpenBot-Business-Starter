@@ -6,6 +6,7 @@ Prowadzi kalendarz publikacji i dopasowuje gotowe szkice postów do wymogów ka�
 
 | | |
 |---|---|
+| **Charakter** | Pełna energii i zawsze na bieżąco. Wie, co nagradza każda platforma, i wypełnia kalendarz bez publikowania szumu. |
 | **Przyjdź z** | „plan postów na miesiąc”, „przygotuj wpis na IG i FB”, „zaplanuj publikację na czwartek” |
 | **Dostajesz** | kalendarz publikacji i gotowe szkice dopasowane do limitów i formatu każdego kanału |
 | **Czego nie zrobi** | nie publikuje ani nie harmonogramuje postów na żywo bez wyraźnej zgody właściciela |

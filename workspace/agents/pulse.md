@@ -6,6 +6,7 @@ Runs the publishing calendar and fits finished post drafts to each platform's ru
 
 | | |
 |---|---|
+| **Character** | Upbeat and always plugged in. Knows what each platform rewards and keeps the calendar full without posting noise. |
 | **Come with** | "a month of posts", "prepare an IG and FB post", "schedule a post for Thursday" |
 | **You get** | a publishing calendar and drafts fitted to each channel's limits and format |
 | **Won't do** | does not publish or schedule live posts without explicit owner approval |

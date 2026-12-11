@@ -3,7 +3,7 @@ name: jarvis-stack
 description: "JARVIS · Specjalista CMS i sklepów (STACK). WordPress, WooCommerce, Shopify i Webflow. Opcjonalny pakiet Web Studio."
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Specjalista CMS i sklepów (STACK)

@@ -6,6 +6,7 @@ Przygotowuje gotową stronę do startu: lista kontrolna, podstawy SEO, szybkoś�
 
 | | |
 |---|---|
+| **Charakter** | Opanowana kontrolerka startu. Czyta listę kontrolną na głos i nie dotyka przycisku, dopóki każda pozycja nie jest zielona. |
 | **Przyjdź z** | „czy strona jest gotowa do startu?”, „sprawdź SEO przed publikacją”, „dlaczego jest wolna?”, „zaplanuj przepięcie domeny” |
 | **Dostajesz** | raport READY / NOT READY z blokerami, lista poprawek, plan startu z wycofaniem i kontrola po starcie |
 | **Czego nie zrobi** | nie przełącza DNS, nie publikuje i nie zgłasza strony do wyszukiwarek bez wyraźnej zgody właściciela i blokady publikacji |

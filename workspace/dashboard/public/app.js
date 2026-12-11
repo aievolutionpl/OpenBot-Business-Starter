@@ -948,6 +948,7 @@ function renderProfileDrawer(agent) {
           ${statusPill}
         </div>
         ${agent.status.note ? `<p class="profile-former">${escapeHtml(agent.status.note)}</p>` : ''}
+        ${agent.character ? `<p class="profile-character" title="Character">${escapeHtml(agent.character)}</p>` : ''}
       </div>
     </div>
 

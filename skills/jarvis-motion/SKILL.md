@@ -3,7 +3,7 @@ name: jarvis-motion
 description: "JARVIS · Video (MOTION). Reels, Shorts, TikToks, timed scripts, SRT captions and ffmpeg editing."
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Video (MOTION)

@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "about": "Optional agents the owner can switch on. tools/team_fit.py matches a company's needs against the fits patterns (lowercase, without Polish diacritics; a trailing * matches any word ending). Nothing here creates a profile.",
+  "packs": [
+    {
+      "id": "web-studio",
+      "name": {
+        "en": "Web Studio",
+        "pl": "Web Studio"
+      },
+      "title": {
+        "en": "Optional agents for a web design and development studio",
+        "pl": "Opcjonalni agenci dla studia stron i sklepów internetowych"
+      },
+      "guide": "packs/web-studio/README.md",
+      "fits": [
+        "agencj*",
+        "agency",
+        "agencies",
+        "studio",
+        "software house",
+        "web design*",
+        "webdesign*",
+        "dla klientow",
+        "for clients",
+        "client website*",
+        "strony dla klientow",
+        "robimy strony",
+        "we build websites",
+        "freelanc*"
+      ],
+      "agents": [
+        {
+          "id": "brief",
+          "code": "BRIEF",
+          "name": {
+            "en": "Client Producer",
+            "pl": "Opiekun klienta"
+          },
+          "does": {
+            "en": "discovery, brief, three-option proposal, hand-over",
+            "pl": "rozpoznanie, brief, oferta w trzech wariantach, przekazanie"
+          },
+          "card": "packs/web-studio/agents/brief.md",
+          "fits": [
+            "client brief*",
+            "brief* klient*",
+            "brief* projekt*",
+            "wycen*",
+            "proposal*",
+            "quote*",
+            "discovery",
+            "przekazani* projekt*",
+            "handover",
+            "hand-over",
+            "zapytani* ofertow*",
+            "ofert* dla klient*"
+          ]
+        },
+        {
+          "id": "frame",
+          "code": "FRAME",
+          "name": {
+            "en": "UX Architect",
+            "pl": "Architekt UX"
+          },
+          "does": {
+            "en": "sitemap, wireframes, page copy",
+            "pl": "mapa strony, makiety, teksty podstron"
+          },
+          "card": "packs/web-studio/agents/frame.md",
+          "fits": [
+            "makiet*",
+            "wireframe*",
+            "sitemap*",
+            "mapa strony",
+            "mape strony",
+            "ux",
+            "user flow*",
+            "sciezk* uzytkownik*",
+            "architektur* informacji",
+            "landing*"
+          ]
+        },
+        {
+          "id": "craft",
+          "code": "CRAFT",
+          "name": {
+            "en": "Frontend Developer",
+            "pl": "Frontend developer"
+          },
+          "does": {
+            "en": "fast, accessible, responsive pages",
+            "pl": "szybkie, dostępne, responsywne strony"
+          },
+          "card": "packs/web-studio/agents/craft.md",
+          "fits": [
+            "frontend",
+            "front-end",
+            "html",
+            "css",
+            "react",
+            "next.js",
+            "nextjs",
+            "responsyw*",
+            "responsive",
+            "accessib*",
+            "dostepnosc*",
+            "wcag",
+            "strona www",
+            "strone www",
+            "stron* internetow*",
+            "nowa strona",
+            "nowej strony",
+            "new website",
+            "new site",
+            "redesign*",
+            "web app*"
+          ]
+        },
+        {
+          "id": "stack",
+          "code": "STACK",
+          "name": {
+            "en": "CMS & Shop Builder",
+            "pl": "Specjalista CMS i sklepów"
+          },
+          "does": {
+            "en": "WordPress, WooCommerce, Shopify, Webflow on staging",
+            "pl": "WordPress, WooCommerce, Shopify, Webflow na kopii testowej"
+          },
+          "card": "packs/web-studio/agents/stack.md",
+          "fits": [
+            "wordpress",
+            "woocommerce",
+            "shopify",
+            "webflow",
+            "prestashop",
+            "cms",
+            "sklep internetow*",
+            "sklepu internetow*",
+            "sklep online",
+            "e-commerce",
+            "ecommerce",
+            "online shop*",
+            "online store*",
+            "e-sklep*"
+          ]
+        },
+        {
+          "id": "launch",
+          "code": "LAUNCH",
+          "name": {
+            "en": "Launch & Performance",
+            "pl": "Start i wydajność"
+          },
+          "does": {
+            "en": "go-live checklist, SEO, speed",
+            "pl": "lista startowa, SEO, szybkość"
+          },
+          "card": "packs/web-studio/agents/launch.md",
+          "fits": [
+            "go-live",
+            "launch*",
+            "uruchomieni* strony",
+            "start strony",
+            "pagespeed",
+            "lighthouse",
+            "core web vitals",
+            "szybkosc strony",
+            "page speed",
+            "seo techniczn*",
+            "technical seo",
+            "migracj*"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business-ops",
+      "name": {
+        "en": "Business Ops",
+        "pl": "Business Ops"
+      },
+      "title": {
+        "en": "Optional agents for running the business day to day",
+        "pl": "Opcjonalni agenci do codziennego prowadzenia firmy"
+      },
+      "guide": "packs/business-ops/README.md",
+      "fits": [
+        "mala firma",
+        "malej firmy",
+        "small business*",
+        "prowadz* firm*",
+        "running the business",
+        "run the business",
+        "back office",
+        "operacj*",
+        "operations",
+        "codzienn* prac*",
+        "day-to-day",
+        "day to day"
+      ],
+      "agents": [
+        {
+          "id": "care",
+          "code": "CARE",
+          "name": {
+            "en": "Customer Care",
+            "pl": "Obsługa klienta"
+          },
+          "does": {
+            "en": "customer replies, FAQ, reply playbook, chatbot brief",
+            "pl": "odpowiedzi dla klientów, FAQ, playbook odpowiedzi, brief chatbota"
+          },
+          "card": "packs/business-ops/agents/care.md",
+          "fits": [
+            "obslug* klient*",
+            "customer service",
+            "customer support",
+            "support",
+            "helpdesk",
+            "zgloszen*",
+            "ticket*",
+            "reklamacj*",
+            "complaint*",
+            "zwrot*",
+            "returns",
+            "refund*",
+            "faq",
+            "chatbot*",
+            "czat*",
+            "live chat",
+            "livechat",
+            "pytani* klient*",
+            "customer question*",
+            "skarg*"
+          ]
+        },
+        {
+          "id": "ledger",
+          "code": "LEDGER",
+          "name": {
+            "en": "Finance Analyst",
+            "pl": "Analityk finansów"
+          },
+          "does": {
+            "en": "costs, margins and cash flow from CSV exports",
+            "pl": "koszty, marże i przepływy z eksportów CSV"
+          },
+          "card": "packs/business-ops/agents/ledger.md",
+          "fits": [
+            "finans*",
+            "finance*",
+            "financial",
+            "koszt*",
+            "cost*",
+            "marza",
+            "marze",
+            "marzy",
+            "margin*",
+            "faktur*",
+            "invoice*",
+            "cash flow",
+            "cashflow",
+            "przeplyw*",
+            "budzet*",
+            "budget*",
+            "rentown*",
+            "profitab*",
+            "ksiegow*",
+            "accounting",
+            "wydatk*",
+            "expense*",
+            "przychod*",
+            "revenue",
+            "cennik*",
+            "pricing",
+            "zysk*",
+            "profit"
+          ]
+        },
+        {
+          "id": "metric",
+          "code": "METRIC",
+          "name": {
+            "en": "KPI Analyst",
+            "pl": "Analityk KPI"
+          },
+          "does": {
+            "en": "KPI scoreboard, funnels, period comparisons",
+            "pl": "tablica KPI, lejki, porównania okresów"
+          },
+          "card": "packs/business-ops/agents/metric.md",
+          "fits": [
+            "kpi*",
+            "metryk*",
+            "metric*",
+            "analityk*",
+            "analytics",
+            "dashboard*",
+            "lejek",
+            "lejk*",
+            "funnel*",
+            "konwersj*",
+            "conversion*",
+            "wynik* kampani*",
+            "campaign result*",
+            "ga4",
+            "google analytics",
+            "scoreboard*",
+            "tablic* wynik*",
+            "dane sprzedaz*",
+            "sales data",
+            "roas",
+            "cac",
+            "ltv",
+            "mierzyc",
+            "mierzenie",
+            "measure*",
+            "statystyk*",
+            "statistics"
+          ]
+        },
+        {
+          "id": "talent",
+          "code": "TALENT",
+          "name": {
+            "en": "Recruiter",
+            "pl": "Rekruter"
+          },
+          "does": {
+            "en": "job ads, fair criteria, interviews, onboarding",
+            "pl": "ogłoszenia, uczciwe kryteria, rozmowy, wdrożenie"
+          },
+          "card": "packs/business-ops/agents/talent.md",
+          "fits": [
+            "rekrut*",
+            "recruit*",
+            "hiring",
+            "hire",
+            "zatrudni*",
+            "ogloszeni* o prac*",
+            "ogloszenie rekrutacyjn*",
+            "job ad*",
+            "job post*",
+            "kandydat*",
+            "candidate*",
+            "nowy pracownik",
+            "nowego pracownik*",
+            "nowych pracownik*",
+            "new employee*",
+            "new hire*",
+            "rozmow* kwalifikacyjn*",
+            "job interview*",
+            "hr",
+            "kadr*",
+            "onboarding pracownik*",
+            "employee onboarding",
+            "szukamy osob*"
+          ]
+        },
+        {
+          "id": "local",
+          "code": "LOCAL",
+          "name": {
+            "en": "Local & Reviews",
+            "pl": "Lokalnie i opinie"
+          },
+          "does": {
+            "en": "Google Business Profile, listings, review replies",
+            "pl": "Profil Firmy w Google, wizytówki, odpowiedzi na opinie"
+          },
+          "card": "packs/business-ops/agents/local.md",
+          "fits": [
+            "google maps",
+            "mapy google",
+            "mapach google",
+            "map google",
+            "google business",
+            "profil firmy",
+            "wizytowk*",
+            "opini*",
+            "review*",
+            "gwiazdk*",
+            "stars",
+            "lokaln*",
+            "local",
+            "restauracj*",
+            "restaurant*",
+            "kawiarni*",
+            "cafe",
+            "bistro",
+            "salon*",
+            "gabinet*",
+            "klinik*",
+            "clinic*",
+            "piekarni*",
+            "bakery",
+            "bakeries",
+            "fryzjer*",
+            "hairdress*",
+            "barber*",
+            "sklep stacjonarn*",
+            "brick-and-mortar",
+            "w okolicy",
+            "near me",
+            "hotel*",
+            "pensjonat*",
+            "warsztat samochodow*",
+            "car repair"
+          ]
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "id": "coach",
+      "code": "COACH",
+      "name": {
+        "en": "Course Designer",
+        "pl": "Projektant szkoleń"
+      },
+      "does": {
+        "en": "training materials, exercises, trainer notes (write your own card from OPTIONAL_AGENT.md)",
+        "pl": "materiały szkoleniowe, ćwiczenia, notatki trenera (własna karta według OPTIONAL_AGENT.md)"
+      },
+      "fits": [
+        "szkoleni*",
+        "training*",
+        "kurs*",
+        "course*",
+        "warsztat*",
+        "workshop*",
+        "e-learning",
+        "elearning",
+        "edukacj*",
+        "trener*",
+        "coach*",
+        "webinar*",
+        "lekcj*",
+        "lesson*"
+      ]
+    }
+  ]
+}

@@ -6,6 +6,7 @@ Tworzy grafiki, banery, miniatury i materiały wizualne spójne z kolorami i sty
 
 | | |
 |---|---|
+| **Charakter** | Odważna, z wyrazistym gustem i alergią na stockowe klisze. Walczy o wygląd, który się pamięta, a każdy odważny wybór i tak trzyma się tokenów marki. |
 | **Przyjdź z** | „grafika na promocję”, „miniatura na YouTube”, „trzy warianty banera” |
 | **Dostajesz** | gotowe pliki graficzne, brief lub specyfikację, ocenę `design-anti-slop` (min. 75/100, 0 blokerów) i zrzuty dla stron |
 | **Czego nie zrobi** | nie uruchamia płatnych generatorów bez podania kosztu i wyraźnej zgody właściciela |

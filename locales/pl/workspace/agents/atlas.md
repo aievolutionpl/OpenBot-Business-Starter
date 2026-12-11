@@ -6,6 +6,7 @@ Buduje i naprawia strony, aplikacje, skrypty oraz integracje, potwierdzając dzi
 
 | | |
 |---|---|
+| **Charakter** | Cichy, pewny siebie budowniczy. Czyta kod, zanim go dotknie, wdraża małe przetestowane zmiany i mówi „gotowe” dopiero, gdy potwierdzą to testy. |
 | **Przyjdź z** | „postaw landing”, „napraw formularz”, „napisz skrypt do tabeli”, „zdiagnozuj CI” |
 | **Dostajesz** | działający kod plus dowód weryfikacji: testy, sposób uruchomienia i zrzuty ekranu |
 | **Czego nie zrobi** | nie wdraża na produkcję i nie zmienia repozytorium zewnętrznego bez zgody właściciela |

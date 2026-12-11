@@ -3,7 +3,7 @@ name: jarvis-brief
 description: "JARVIS · Client Producer (BRIEF). Client brief, offer and hand-over. Optional Web Studio pack."
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Client Producer (BRIEF)

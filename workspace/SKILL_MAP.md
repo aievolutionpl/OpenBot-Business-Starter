@@ -52,7 +52,7 @@ Run the local router from [ROUTER.md](ROUTER.md) before a larger task, then load
 | Backlog priorities | `workspace-backlog-triage` | Task IDs ordered by impact and dependencies |
 | Picking the next skill | `workspace-router` | One next procedure and its path |
 
-## 14 web studio and business skills
+## 18 web studio and business skills
 
 | Situation / bottleneck | Skill | What you get |
 | --- | --- | --- |
@@ -70,6 +70,10 @@ Run the local router from [ROUTER.md](ROUTER.md) before a larger task, then load
 | Comparing rivals | `competitor-analysis` | A dated comparison table and gaps to use |
 | Finding and contacting leads | `sales-outreach` | A lead list and drafts only (GDPR-aware) |
 | Mail and calendar pile up | `inbox-triage` | Sorted inbox and reply drafts, nothing sent |
+| Customers wait for answers | `customer-care` | Reply drafts by urgency, FAQ entries, a reply playbook, nothing sent |
+| Where does the money go? | `business-numbers` | `numbers.py`: monthly revenue, costs, margin or KPI trends from a CSV |
+| The team must grow | `hiring-kit` | Role profile, fair job ad, scoring sheet, interview questions |
+| Maps, listings and reviews | `local-presence` | Google Business Profile checklist, review reply drafts, local report |
 
 ## 7 bundled specialist skills
 
@@ -85,6 +89,6 @@ Full skills from the AI Evolution repositories and from vercel-labs/skills, bund
 | Directing a motion video or animated UI | `creative-director` | A locked style, shot plan and review passes |
 | No bundled skill fits the job | `find-skills` | A vetted shortlist from skills.sh; nothing installed without approval |
 
-## 21 team role playbooks (`skills/jarvis-*/`)
+## 26 team role playbooks (`skills/jarvis-*/`)
 
-Each of the 16 profiles has its own role playbook assigned in OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Five more (`jarvis-brief`, `jarvis-frame`, `jarvis-craft`, `jarvis-stack`, `jarvis-launch`) belong to the optional [Web Studio pack](packs/web-studio/README.md). Every playbook has a **Which skill when** table. External skill catalogs are in [SKILL_CATALOG.md](SKILL_CATALOG.md), and connecting new clients is described in [BOOTSTRAP.md](BOOTSTRAP.md).
+Each of the 16 profiles has its own role playbook assigned in OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Five more (`jarvis-brief`, `jarvis-frame`, `jarvis-craft`, `jarvis-stack`, `jarvis-launch`) belong to the optional [Web Studio pack](packs/web-studio/README.md), and five (`jarvis-care`, `jarvis-ledger`, `jarvis-metric`, `jarvis-talent`, `jarvis-local`) to the optional [Business Ops pack](packs/business-ops/README.md). `py -3 tools/team_fit.py "<what the company needs>"` suggests which ones fit. Every playbook has a **Which skill when** table. External skill catalogs are in [SKILL_CATALOG.md](SKILL_CATALOG.md), and connecting new clients is described in [BOOTSTRAP.md](BOOTSTRAP.md).

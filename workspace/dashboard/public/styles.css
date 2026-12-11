@@ -1421,6 +1421,15 @@ select {
   color: var(--text-muted);
 }
 
+.profile-character {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
 .profile-status-line {
   display: flex;
   align-items: center;

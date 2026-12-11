@@ -51,6 +51,7 @@ py -3 tools/check.py                          # sprawdza spójność linków i d
 py -3 tools/task.py check                     # sprawdza tablicę TASKS.md
 py -3 tools/route.py "Napisz post na IG"      # dobiera skill roboczy
 py -3 tools/team_route.py "Zrób stronę WWW"   # wskazuje właściwego specjalistę
+py -3 tools/team_fit.py "piekarnia, dużo opinii w Google, rekrutacja"   # którzy agenci opcjonalni pasują
 py -3 tools/client.py add "Kłos" --url https://klos.example --crawl   # dodaje firmę + audyt
 ```
 

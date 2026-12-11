@@ -3,7 +3,7 @@ name: jarvis-design-3d
 description: "JARVIS · 3D Designer (DESIGN-3D). Models, icons, characters, 3D scenes and file export (BLEND, GLB, STL, renders)."
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # 3D Designer (DESIGN-3D)

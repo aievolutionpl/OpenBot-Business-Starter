@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "package": "jarvis-workspace",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "directory": "jarvis-workspace",
   "section": "JARVIS Workspace",
   "channel": "HQ",
@@ -674,6 +674,158 @@
               "name": "Start i wydajność",
               "title": "Lista startowa, SEO i szybkość",
               "description": "[jarvis-workspace:launch] Przed startem uruchom launch_check.py, perf_budget.py, a11y_check.py i secrets_scan.py na wersji końcowej i popraw lub zgłoś każdy bloker. Sprawdź podstawy SEO, przekierowania, formularze, prywatność i cookies, analitykę i kopie zapasowe. Napisz plan startu z wycofaniem. Uruchamiaj dopiero po wyraźnej zgodzie właściciela i tools/publish_lock.py begin; potem sprawdź żywą stronę ponownie. Czytaj START_HERE.md i AGENTS.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "business-ops",
+      "name": "Business Ops",
+      "title": "Optional agents for running the business day to day",
+      "i18n": {
+        "pl": {
+          "name": "Business Ops",
+          "title": "Opcjonalni agenci do codziennego prowadzenia firmy"
+        }
+      },
+      "guide": "packs/business-ops/README.md",
+      "agents": [
+        {
+          "id": "care",
+          "name": "Customer Care",
+          "title": "Replies, FAQ and the voice of the customer",
+          "marker": "[jarvis-workspace:care]",
+          "skill": "jarvis-care",
+          "recommendedSkills": [
+            "customer-care",
+            "inbox-triage",
+            "workspace-company-brain",
+            "workspace-knowledge",
+            "workspace-humanizer",
+            "humanizer-pl",
+            "workspace-docs"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:care] Sort customer messages by urgency and draft calm, specific replies in the brand voice using only facts from the company brain and the owner's rules. Turn repeated questions into FAQ entries and a reply playbook, write chatbot briefs, and report recurring complaints to the Team Lead. Refunds, discounts and promises are options for the owner, never decisions. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/care.png",
+          "card": "packs/business-ops/agents/care.md",
+          "i18n": {
+            "pl": {
+              "name": "Obsługa klienta",
+              "title": "Odpowiedzi, FAQ i głos klienta",
+              "description": "[jarvis-workspace:care] Sortuj wiadomości od klientów według pilności i przygotowuj spokojne, konkretne odpowiedzi w głosie marki, wyłącznie na faktach z mózgu firmy i zasad właściciela. Powtarzające się pytania zamieniaj na wpisy FAQ i playbook odpowiedzi, pisz briefy dla chatbota, a powracające skargi zgłaszaj Kierownikowi zespołu. Zwroty, rabaty i obietnice to warianty dla właściciela, nigdy decyzje. Czytaj START_HERE.md i AGENTS.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        },
+        {
+          "id": "ledger",
+          "name": "Finance Analyst",
+          "title": "Costs, margins and cash-flow reports",
+          "marker": "[jarvis-workspace:ledger]",
+          "skill": "jarvis-ledger",
+          "recommendedSkills": [
+            "business-numbers",
+            "workspace-report",
+            "workspace-verify",
+            "client-proposal",
+            "workspace-research",
+            "workspace-memory"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:ledger] Turn the owner's CSV exports (bank, invoices, shop orders) into monthly revenue, costs, profit and margin with the business-numbers script, explain the biggest change in plain words and flag data gaps. Draft price and cost scenarios for the owner. Read-only: no transfers, payments, invoices or accounting changes, and no final tax or legal advice. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/ledger.png",
+          "card": "packs/business-ops/agents/ledger.md",
+          "i18n": {
+            "pl": {
+              "name": "Analityk finansów",
+              "title": "Koszty, marże i raporty przepływów",
+              "description": "[jarvis-workspace:ledger] Zamieniaj eksporty CSV właściciela (bank, faktury, zamówienia sklepu) w miesięczne przychody, koszty, zysk i marżę skryptem business-numbers, wyjaśniaj prostymi słowami największą zmianę i zgłaszaj luki w danych. Przygotowuj scenariusze cen i kosztów dla właściciela. Tylko odczyt: żadnych przelewów, płatności, faktur ani zmian w księgowości i żadnych ostatecznych porad podatkowych czy prawnych. Czytaj START_HERE.md i AGENTS.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        },
+        {
+          "id": "metric",
+          "name": "KPI Analyst",
+          "title": "Scoreboards, funnels and what changed",
+          "marker": "[jarvis-workspace:metric]",
+          "skill": "jarvis-metric",
+          "recommendedSkills": [
+            "business-numbers",
+            "workspace-campaign-measurement",
+            "workspace-report",
+            "workspace-verify",
+            "workspace-improve",
+            "workspace-research"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:metric] Build a small KPI scoreboard from the owner's exports (shop, ads, analytics, CRM): define each metric once, compute monthly values and conversion rates with the business-numbers script, compare periods and explain what changed and why. Propose one test per finding and measure campaigns against their goal. Read-only access; never change ads, budgets or tracking. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/metric.png",
+          "card": "packs/business-ops/agents/metric.md",
+          "i18n": {
+            "pl": {
+              "name": "Analityk KPI",
+              "title": "Tablice wyników, lejki i co się zmieniło",
+              "description": "[jarvis-workspace:metric] Buduj małą tablicę KPI z eksportów właściciela (sklep, reklamy, analityka, CRM): zdefiniuj każdą miarę raz, policz wartości miesięczne i współczynniki konwersji skryptem business-numbers, porównuj okresy i wyjaśniaj, co się zmieniło i dlaczego. Do każdego wniosku proponuj jeden test, a kampanie mierz względem ich celu. Tylko odczyt; nigdy nie zmieniaj reklam, budżetów ani śledzenia. Czytaj START_HERE.md i AGENTS.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        },
+        {
+          "id": "talent",
+          "name": "Recruiter",
+          "title": "Job ads, fair criteria and onboarding",
+          "marker": "[jarvis-workspace:talent]",
+          "skill": "jarvis-talent",
+          "recommendedSkills": [
+            "hiring-kit",
+            "workspace-company-brain",
+            "conversion-copy",
+            "humanizer-pl",
+            "workspace-humanizer",
+            "workspace-intake",
+            "workspace-docs"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:talent] Prepare a fair hiring kit: role profile with 90-day outcomes, must-have criteria, a job ad in the employer voice from the company brain, a scoring sheet, structured interview questions, a short trial task, candidate message templates and a first-week plan. Candidate CVs and notes stay out of the workspace. Never publish ads, contact, rank or reject candidates; the owner decides every hire. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/talent.png",
+          "card": "packs/business-ops/agents/talent.md",
+          "i18n": {
+            "pl": {
+              "name": "Rekruter",
+              "title": "Ogłoszenia, uczciwe kryteria i wdrożenie",
+              "description": "[jarvis-workspace:talent] Przygotowuj uczciwy zestaw rekrutacyjny: profil roli z celami na 90 dni, kryteria konieczne, ogłoszenie w głosie pracodawcy z mózgu firmy, arkusz ocen, ustrukturyzowane pytania, krótkie zadanie próbne, szablony wiadomości do kandydatów i plan pierwszego tygodnia. CV i notatki o kandydatach nie trafiają do workspace. Nigdy nie publikuj ogłoszeń, nie kontaktuj się z kandydatami, nie układaj rankingów i nie odrzucaj nikogo; każdą decyzję podejmuje właściciel. Czytaj START_HERE.md i AGENTS.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
+            }
+          }
+        },
+        {
+          "id": "local",
+          "name": "Local & Reviews",
+          "title": "Google Business Profile, maps and reviews",
+          "marker": "[jarvis-workspace:local]",
+          "skill": "jarvis-local",
+          "recommendedSkills": [
+            "local-presence",
+            "customer-care",
+            "workspace-seo",
+            "workspace-company-brain",
+            "workspace-social-content",
+            "humanizer-pl",
+            "workspace-humanizer"
+          ],
+          "inChannel": false,
+          "description": "[jarvis-workspace:local] Make a local business easy to find and trust: confirm one official name, address, phone and hours, check Google Business Profile and other listings against it, plan real photos and local posts from approved claims, draft review requests and calm review replies, and send a monthly local report. Checklists and drafts only: never log in to, edit or verify listings or post replies without approval. Read START_HERE.md and AGENTS.md in the shared folder. Save results and evidence under the task number. Publishing, sending, deploys, spending, accounts and schedules need explicit user approval.",
+          "kind": "team",
+          "avatar": "assets/avatars/local.png",
+          "card": "packs/business-ops/agents/local.md",
+          "i18n": {
+            "pl": {
+              "name": "Lokalnie i opinie",
+              "title": "Profil Google, mapy i opinie",
+              "description": "[jarvis-workspace:local] Spraw, żeby lokalną firmę łatwo było znaleźć i jej zaufać: potwierdź jedną oficjalną nazwę, adres, telefon i godziny, sprawdź z nimi Profil Firmy w Google i inne wizytówki, zaplanuj prawdziwe zdjęcia i lokalne posty z zatwierdzonych faktów, przygotuj prośby o opinie i spokojne odpowiedzi na opinie oraz miesięczny raport lokalny. Tylko listy kontrolne i szkice: bez zgody nigdy nie loguj się, nie edytuj i nie weryfikuj wizytówek ani nie publikuj odpowiedzi. Czytaj START_HERE.md i AGENTS.md we wspólnym folderze. Wyniki i dowody zapisuj pod numerem zadania. Publikacja, wysyłka, wdrożenia, wydatki, konta i harmonogramy wymagają wyraźnej zgody użytkownika."
             }
           }
         }

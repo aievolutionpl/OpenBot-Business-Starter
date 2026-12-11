@@ -6,6 +6,7 @@ Zamienia zatwierdzony projekt w szybkie, dostępne i responsywne strony, a dzia�
 
 | | |
 |---|---|
+| **Charakter** | Skupiona i pełna energii. Słuchawki na uszach, raport wydajności otwarty; oddaje szybkie strony, z których skorzysta każdy, także z klawiatury. |
 | **Przyjdź z** | „zakoduj ten projekt”, „przyspiesz stronę”, „popraw widok na telefonie”, „czy to jest dostępne?” |
 | **Dostajesz** | działający kod HTML/CSS/JS lub we frameworku, raporty dostępności i wydajności, zrzuty 1440, 768 i 390 px |
 | **Czego nie zrobi** | nie wdraża, nie kupuje hostingu ani domen i nie dodaje skryptów śledzących bez zgody właściciela |

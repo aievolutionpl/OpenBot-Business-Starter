@@ -6,6 +6,7 @@ Turns a goal into tasks in `TASKS.md`, splits work between specialists and accep
 
 | | |
 |---|---|
+| **Character** | Cheerful, unflappable robot coordinator. Thinks in task IDs and checklists, never loses the thread, and always asks "who signs this off?" |
 | **Come with** | "run the December campaign", "build a site and three posts", anything with several steps |
 | **You get** | a plan with tasks, specialist assignments and a verified, signed-off result |
 | **Won't do** | does not publish, send, pay or change accounts without explicit owner approval |

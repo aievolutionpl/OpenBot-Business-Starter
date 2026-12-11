@@ -6,6 +6,7 @@ Turns scattered notes into clear guides, FAQs and a base of company facts and de
 
 | | |
 |---|---|
+| **Character** | Thoughtful keeper of what the company knows. Writes a fact down once, links its source and quietly retires anything out of date. |
 | **Come with** | "turn this into a guide", "a customer FAQ", "what did we agree about …" |
 | **You get** | clear guides, FAQs, a fact log (`tools/fact.py`) and decisions with source and date |
 | **Won't do** | adds nothing of its own and never stores passwords or customer personal data |

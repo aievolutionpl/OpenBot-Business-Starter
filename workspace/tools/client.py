@@ -1,8 +1,10 @@
 """Client onboarding: one folder per company, an automatic company-brain audit, context for subagents.
 
     py -3 tools/client.py add "Northgate Loaf" --url https://northgate.example [--competitor URL ...] [--crawl]
+                          [--about "two bakeries, many Google reviews, hiring a baker"]
     py -3 tools/client.py audit <slug> [--crawl]     (capture when allowed, then validate + build + score)
     py -3 tools/client.py context <slug> [--role nova] [--json]   (the files a subagent must load)
+    py -3 tools/client.py fit <slug> [--json]      (which optional agents fit this client; advisory)
     py -3 tools/client.py list [--json]
     py -3 tools/client.py check                      (exit 1 when a client folder is broken)
 
@@ -68,6 +70,12 @@ ROLE_FILES = {
     "craft": ["brain/output/brand_tokens.css", "brain/output/creative_brief.md", "brain/output/brand_guidelines.png"],
     "stack": ["brain/output/brand_tokens.css"],
     "launch": ["brain/output/COMPANY_BRAIN.md"],
+    # Optional Business Ops pack.
+    "care": ["brain/output/SYSTEM_PROMPT.md", "brain/output/COMPANY_BRAIN.md"],
+    "ledger": ["brain/output/COMPANY_BRAIN.md"],
+    "metric": ["brain/output/CONTENT_PLAYBOOK.md", "brain/output/COMPETITORS.md"],
+    "talent": ["brain/output/COMPANY_BRAIN.md", "brain/output/SYSTEM_PROMPT.md"],
+    "local": ["brain/output/CONTENT_PLAYBOOK.md", "brain/output/SYSTEM_PROMPT.md"],
 }
 
 TEXT = {
@@ -86,6 +94,7 @@ Client card kept by `tools/client.py`. Edit the brief and the reference files; t
 | Readiness | {score} |
 | Brain built | {built} |
 | Audit task | {task} |
+| Suggested optional agents | {fit} |
 
 ## Next actions
 {actions}
@@ -186,6 +195,7 @@ Karta klienta prowadzona przez `tools/client.py`. Edytuj brief i pliki referency
 | Gotowość | {score} |
 | Mózg zbudowany | {built} |
 | Zadanie audytu | {task} |
+| Proponowani agenci opcjonalni | {fit} |
 
 ## Następne kroki
 {actions}
@@ -414,8 +424,32 @@ def render_card(root, info):
         name=info["name"], slug=info["slug"], url=info.get("url") or "-",
         competitors=", ".join(info.get("competitors") or []) or "-", created=info["created"],
         stage=info["stage"], stage_note=t["stage_note"].get(info["stage"], ""), score=score, built=built,
-        task=f"`{info['task']}`" if info.get("task") else "-",
+        task=f"`{info['task']}`" if info.get("task") else "-", fit=fit_line(info),
         actions="\n".join(f"- {a}" for a in actions[:5]) or "-")
+
+
+def fit_line(info):
+    fit = info.get("team_fit")
+    if not fit:
+        return "-"
+    codes = [a.upper() for a in fit.get("agents", [])] + [f"{i.upper()} (idea)" for i in fit.get("ideas", [])]
+    where = ", ".join(f"`packs/{p}/README.md`" for p in fit.get("packs", []))
+    if not codes:
+        return f"core team only (checked {fit.get('checked', '-')})"
+    return ", ".join(codes) + (f" -> {where}" if where else "") + f" (`tools/team_fit.py --client {info['slug']}`)"
+
+
+def refresh_fit(root, info):
+    """Store which optional agents fit this client; advisory, never creates a profile."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import team_fit
+        result = team_fit.recommend(team_fit.client_text(root, info["slug"]), root)
+    except Exception:  # missing catalog or unreadable files: keep the previous suggestion
+        return None
+    info["team_fit"] = {"agents": [a["id"] for a in result["agents"]], "packs": [p["id"] for p in result["packs"]],
+                        "ideas": [i["id"] for i in result["ideas"]], "checked": date.today().isoformat()}
+    return result
 
 
 def pointer_lines(root):
@@ -546,6 +580,8 @@ def audit(root, slug, crawl=False, engine_path=None):
                 audited_at=date.today().isoformat(), next_actions=list(score.get("next_actions", []))[:5])
     info.pop("last_error", None)
     save(root, info)
+    if refresh_fit(root, info) is not None:
+        save(root, info)
     print("\n".join(line for line in log if line))
     print(f"{slug}: stage {info['stage']}, readiness {info['score']}/100, {approved} approved claims"
           + ("" if png else " (board rendered as SVG: cairosvg not installed)"))
@@ -556,7 +592,7 @@ def audit(root, slug, crawl=False, engine_path=None):
 
 # ------------------------------------------------------------------ commands
 
-def add(root, name, url, slug, competitors, crawl, owner, due, no_task, engine_path):
+def add(root, name, url, slug, competitors, crawl, owner, due, no_task, engine_path, about=""):
     name = one_line(name)
     url = clean_url(url)
     competitors = [clean_url(c) for c in competitors][:7]
@@ -572,7 +608,7 @@ def add(root, name, url, slug, competitors, crawl, owner, due, no_task, engine_p
     today = date.today().isoformat()
     info = {"slug": slug, "name": name, "url": url, "competitors": competitors, "created": today,
             "stage": "new", "score": None, "built_at": None, "crawl_ok": bool(crawl), "mode": None,
-            "task": None if no_task else task_id(slug)}
+            "task": None if no_task else task_id(slug), "about": one_line(" ".join(about.split())[:600], 600) if (about or "").strip() else ""}
     fmt = {"name": name, "slug": slug, "url": url or "-", "created": today}
     folder.mkdir(parents=True, exist_ok=True)
     write_new(folder / "brief.md", t["brief"].format(**fmt))
@@ -583,7 +619,13 @@ def add(root, name, url, slug, competitors, crawl, owner, due, no_task, engine_p
     write_new(folder / "brain" / "output" / "approved_claims.json",
               json.dumps({"as_of": today, "brand": name, "claims": []}, ensure_ascii=False, indent=2) + "\n")
     save(root, info)
+    fit = refresh_fit(root, info)
+    if fit is not None:
+        save(root, info)
     print(f"created projects/{slug}/ (CLIENT.md, CONTEXT.md, brief.md, reference/, assets/, brain/)")
+    if fit and (fit["agents"] or fit["ideas"]):
+        import team_fit
+        print(team_fit.render(fit))
     if not no_task:
         nxt = (t["task_next_crawl"] if crawl else t["task_next_ask"] if url else t["task_next_manual"]).format(**fmt)
         board = subprocess.run(
@@ -632,6 +674,18 @@ def context(root, slug, role, as_json):
     for warning in warnings:
         print(f"WARNING: {warning}")
     print("Rules: " + "; ".join(payload["rules"]))
+    return 0
+
+
+def fit(root, slug, as_json):
+    info = load_client(root, slug)
+    result = refresh_fit(root, info)
+    if result is None:
+        print(f"{slug}: packs/catalog.json or tools/team_fit.py missing; nothing changed", file=sys.stderr)
+        return 1
+    save(root, info)
+    import team_fit
+    print(json.dumps(result, ensure_ascii=False, indent=2) if as_json else team_fit.render(result))
     return 0
 
 
@@ -702,6 +756,7 @@ def main(argv=None):
     a.add_argument("--owner", default="ATHENA", help="audit task owner (default ATHENA)")
     a.add_argument("--due", default=None, help="audit task due date (default: in 3 days)")
     a.add_argument("--no-task", action="store_true", help="do not add the audit task to TASKS.md")
+    a.add_argument("--about", default="", help="what the company does and needs, in the owner's words (matches optional agents)")
     u = sub.add_parser("audit", help="capture (if allowed) + validate + build + score")
     u.add_argument("slug")
     u.add_argument("--crawl", action="store_true", help="the owner agreed to a polite crawl of the website")
@@ -709,6 +764,9 @@ def main(argv=None):
     c.add_argument("slug")
     c.add_argument("--role", default="")
     c.add_argument("--json", action="store_true")
+    f = sub.add_parser("fit", help="which optional agents fit this client (advisory, saved on the card)")
+    f.add_argument("slug")
+    f.add_argument("--json", action="store_true")
     ls = sub.add_parser("list")
     ls.add_argument("--json", action="store_true")
     ls.add_argument("--sync", action="store_true", help="rewrite the client pointer lines in memory/FACTS.md")
@@ -719,11 +777,13 @@ def main(argv=None):
         if args.command == "add":
             due = args.due or (date.today() + timedelta(days=3)).isoformat()
             return add(root, args.name, args.url, args.slug, args.competitor, args.crawl, args.owner, due,
-                       args.no_task, args.engine)
+                       args.no_task, args.engine, args.about)
         if args.command == "audit":
             return audit(root, args.slug, args.crawl, args.engine)
         if args.command == "context":
             return context(root, args.slug, args.role, args.json)
+        if args.command == "fit":
+            return fit(root, args.slug, args.json)
         if args.command == "list":
             if args.sync:
                 update_facts(root)

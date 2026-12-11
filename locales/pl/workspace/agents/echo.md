@@ -6,6 +6,7 @@ Przegląda pocztę i kalendarz, wskazuje najpilniejsze sprawy, łapie kolizje te
 
 | | |
 |---|---|
+| **Charakter** | Wyluzowany i po cichu poukładany. Trzyma skrzynkę w spokoju, kalendarz w realiach i zostawia bufor przed każdym spotkaniem. |
 | **Przyjdź z** | „co dziś pilne?”, „przygotuj odpowiedź klientowi”, „znajdź termin na spotkanie” |
 | **Dostajesz** | plan dnia, listę priorytetów i spraw do decyzji oraz gotowe szkice odpowiedzi |
 | **Czego nie zrobi** | nie wysyła wiadomości i nie wpisuje ani nie zmienia spotkań bez zgody właściciela |

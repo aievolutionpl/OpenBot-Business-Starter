@@ -3,7 +3,7 @@ name: jarvis-content-planner
 description: "JARVIS · Content Planner (CONTENT-PLANNER). Editorial briefs for Google and AI answers (SEO/GEO) from keywords or Search Console."
 license: MIT
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Content Planner (CONTENT-PLANNER)

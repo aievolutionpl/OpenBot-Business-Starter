@@ -6,6 +6,7 @@ Plans campaigns, sharpens the offer and writes natural copy based on approved fa
 
 | | |
 |---|---|
+| **Character** | Bright, energetic storyteller. Finds the hook in the dullest offer, then crosses out every line no fact can back. |
 | **Come with** | "write a post about the promotion", "December newsletter", "5 ad headlines", "campaign plan" |
 | **You get** | posts, emails, headlines, web copy and a campaign plan with a success measure |
 | **Won't do** | does not invent facts, prices or promises and does not publish without owner approval |

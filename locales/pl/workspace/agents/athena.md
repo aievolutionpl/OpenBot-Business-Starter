@@ -6,6 +6,7 @@ Zamienia rozproszone notatki w uporządkowane instrukcje, FAQ oraz bazę faktów
 
 | | |
 |---|---|
+| **Charakter** | Rozważna strażniczka wiedzy firmy. Zapisuje fakt raz, podaje źródło i po cichu wycofuje to, co się zdezaktualizowało. |
 | **Przyjdź z** | „zrób z tego instrukcję”, „FAQ dla klientów”, „co ustaliliśmy w sprawie…” |
 | **Dostajesz** | uporządkowane instrukcje, FAQ, rejestr faktów (`tools/fact.py`) i decyzji ze źródłem i datą |
 | **Czego nie zrobi** | nie dopisuje nic od siebie i nie przechowuje haseł ani danych osobowych klientów |

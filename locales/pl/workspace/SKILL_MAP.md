@@ -52,7 +52,7 @@ Użyj lokalnego routera z [ROUTER.md](ROUTER.md) przed większym zadaniem, a nas
 | Priorytetyzacja backlogu | `workspace-backlog-triage` | Kolejność ID zadań według wpływu i zależności |
 | Dobór kolejnego skilla | `workspace-router` | Jedna następna procedura i ścieżka |
 
-## 14 skilli dla studia WWW i biznesu
+## 18 skilli dla studia WWW i biznesu
 
 | Sytuacja / wąskie gardło | Skill | Co dostajesz |
 | --- | --- | --- |
@@ -70,6 +70,10 @@ Użyj lokalnego routera z [ROUTER.md](ROUTER.md) przed większym zadaniem, a nas
 | Porównanie z konkurencją | `competitor-analysis` | Datowana tabela porównawcza i luki do wykorzystania |
 | Szukanie leadów i pierwszy kontakt | `sales-outreach` | Lista leadów i wyłącznie szkice (z myślą o RODO) |
 | Poczta i kalendarz się piętrzą | `inbox-triage` | Uporządkowana skrzynka i szkice odpowiedzi, nic nie wysłane |
+| Klienci czekają na odpowiedź | `customer-care` | Szkice odpowiedzi według pilności, wpisy FAQ, playbook odpowiedzi, nic nie wysłane |
+| Na co idą pieniądze? | `business-numbers` | `numbers.py`: miesięczne przychody, koszty, marża lub trendy KPI z CSV |
+| Zespół musi urosnąć | `hiring-kit` | Profil roli, uczciwe ogłoszenie, arkusz ocen, pytania na rozmowę |
+| Mapy, wizytówki i opinie | `local-presence` | Lista kontrolna Profilu Firmy w Google, szkice odpowiedzi na opinie, raport lokalny |
 
 ## 7 dołączonych skilli specjalistycznych
 
@@ -85,6 +89,6 @@ Pełne skille z repozytoriów AI Evolution i z vercel-labs/skills, dołączone r
 | Reżyseria filmu motion lub animowanego interfejsu | `creative-director` | Wybrany styl, plan ujęć i przeglądy jakości |
 | Żaden dołączony skill nie pasuje | `find-skills` | Sprawdzona lista ze skills.sh; nic nie jest instalowane bez zgody |
 
-## 21 playbooków ról zespołu (`skills/jarvis-*/`)
+## 26 playbooków ról zespołu (`skills/jarvis-*/`)
 
-Każdy z 16 profili ma własny playbook roli przypisany w OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Pięć kolejnych (`jarvis-brief`, `jarvis-frame`, `jarvis-craft`, `jarvis-stack`, `jarvis-launch`) należy do opcjonalnego [pakietu Web Studio](packs/web-studio/README.md). Każdy playbook ma tabelę **Który skill kiedy**. Zewnętrzne katalogi skilli opisuje [SKILL_CATALOG.md](SKILL_CATALOG.md), a połączenie nowych klientów opisuje [BOOTSTRAP.md](BOOTSTRAP.md).
+Każdy z 16 profili ma własny playbook roli przypisany w OpenBot (`skills/jarvis-jarvis/` … `skills/jarvis-image-gpt/`). Pięć kolejnych (`jarvis-brief`, `jarvis-frame`, `jarvis-craft`, `jarvis-stack`, `jarvis-launch`) należy do opcjonalnego [pakietu Web Studio](packs/web-studio/README.md), a pięć (`jarvis-care`, `jarvis-ledger`, `jarvis-metric`, `jarvis-talent`, `jarvis-local`) do opcjonalnego [pakietu Business Ops](packs/business-ops/README.md). `py -3 tools/team_fit.py "<czego potrzebuje firma>"` podpowiada, którzy pasują. Każdy playbook ma tabelę **Który skill kiedy**. Zewnętrzne katalogi skilli opisuje [SKILL_CATALOG.md](SKILL_CATALOG.md), a połączenie nowych klientów opisuje [BOOTSTRAP.md](BOOTSTRAP.md).
