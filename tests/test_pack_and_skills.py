@@ -199,6 +199,14 @@ class BusinessNumbersTest(unittest.TestCase):
         self.assertEqual(res.returncode, 0, res.stderr)
         self.assertEqual([m["month"] for m in json.loads(res.stdout)["months"]], ["2026-03", "2026-04"])
 
+    def test_short_row_and_nan_do_not_break_the_summary(self):
+        path = self.csv("semi.csv", "date;amount\n2026-01-01;100\nbroken\n2026-01-02;200\n2026-01-03;NaN\n")
+        res = run(self.SCRIPT, path, "--json")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertNotIn("NaN", res.stdout)
+        data = json.loads(res.stdout)
+        self.assertEqual((data["totals"]["revenue"], data["skipped_rows"]), (300.0, 2))
+
     def test_kpi_missing_value_is_not_zero(self):
         path = self.csv("gap.csv", "month,visits,orders\n2026-01,1000,10\n2026-02,1000,N/A\n")
         res = run(self.SCRIPT, path, "--kpi", "--ratio", "orders/visits", "--json")

@@ -17,6 +17,7 @@ The file is only read; nothing is sent, changed or stored.
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 from collections import defaultdict
@@ -50,6 +51,8 @@ def parse_number(text):
     try:
         value = float(raw)
     except ValueError:
+        return None
+    if not math.isfinite(value):  # "NaN", "inf" and similar markers mean "no value"
         return None
     return -value if negative else value
 
@@ -118,7 +121,9 @@ def read_rows(path):
     try:
         dialect = csv.Sniffer().sniff(text[:4096], delimiters=",;\t")
     except csv.Error:
-        dialect = csv.excel
+        # One short or broken row can confuse the sniffer; trust the header line instead.
+        header = next((line for line in text.splitlines() if line.strip()), "")
+        dialect = type("HeaderDialect", (csv.excel,), {"delimiter": max(",;\t", key=header.count)})
     rows = list(csv.reader(text.splitlines(), dialect))
     rows = [r for r in rows if any(c.strip() for c in r)]
     if not rows:
