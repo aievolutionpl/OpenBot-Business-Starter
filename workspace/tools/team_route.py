@@ -5,6 +5,11 @@ import json
 import re
 import sys
 
+if __package__:
+    from .route import route as skill_route
+else:
+    from route import route as skill_route
+
 MAX_BRIEF = 4096
 
 ROUTES = {
@@ -36,7 +41,7 @@ ROUTES = {
     ),
     "athena": (
         "memory", "pamięć", "wiedz*", "faq", "instrukcj*", "sop",
-        "dokumentacj*", "decyzj*", "company brain", "onboard*", "nowa firma", "nową firmę", "new client", "dołącz*", "knowledge", "documentation", "decision*",
+        "dokumentacj*", "decyzj*", "company brain", "knowledge", "documentation", "decision*",
     ),
     "echo": (
         "email*", "mail*", "poczt*", "calendar", "kalendarz*", "priorytet*",
@@ -86,6 +91,15 @@ def route(brief):
     }
     ordered = sorted((a for a in scores if scores[a]), key=lambda a: (-scores[a], a))
     ambiguous = not ordered or (len(ordered) > 1 and scores[ordered[0]] == scores[ordered[1]])
+    # client.py already assigns the company audit to ATHENA. Do not let
+    # words like "client" or "klient" redirect the same task to Sales.
+    procedure = skill_route(brief)
+    onboarding = "workspace-client-onboarding"
+    if procedure["primary"] == onboarding or (
+        procedure["status"] == "ambiguous" and onboarding in procedure["candidates"]
+    ):
+        ordered = ["athena"] + [a for a in ordered if a != "athena"]
+        ambiguous = procedure["status"] == "ambiguous"
     return {
         "primary": "jarvis" if ambiguous else ordered[0],
         "candidates": ordered,

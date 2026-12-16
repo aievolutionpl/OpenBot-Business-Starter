@@ -20,7 +20,7 @@ Otwieraj tylko to, czego wymaga bieżące zadanie. Nigdy nie wczytuj całego fol
 - **Ścieżki pracy:** briefy w `projects/<projekt>/`, wyniki w `output/<ID>/`, dowody w `evidence/<ID>/`, zgody w `approvals/`.
 - **Kontrola jakości:** prace publiczne, kod, grafiki i wideo przechodzą przez właściwy skaner (`humanizer-pl`, `design-anti-slop`, `video-pro`) oraz niezależny odbiór **Kontroli jakości (`SENTINEL`)**.
 - **Zamknięcie zadania:** status `Zrobione` wymaga `evidence/<ID>/verify.md` zaczynającego się od `pass` i pozytywnego paragonu `py -3 tools/receipt.py <ID> --file <artefakt>`.
-- **Nowa firma dołącza:** najpierw skill `workspace-client-onboarding` (`py -3 tools/client.py add "<Firma>" --url <strona> --crawl`). Tworzy `projects/<slug>/`, zakłada zadanie audytu i buduje mózg firmy. Żadnej pracy markowej dla firmy bez `projects/<slug>/client.json`.
+- **Nowa firma.** Zacznij od `workspace-client-onboarding`. `py -3 tools/client.py add "<Firma>" --url <strona>` zakłada lokalną kartę i zadanie audytu dla ATHENY. Sprawdź `auditTask` przed przekazaniem. Przed pobraniem strony lub szukaniem informacji na zewnątrz zapytaj właściciela o zgodę. Praca nad marką wymaga `projects/<slug>/client.json`.
 - **Fakty i spójność:** zapisuj fakty poleceniem `py -3 tools/fact.py add`, a na koniec pracy uruchom `py -3 tools/check.py`, `py -3 tools/task.py check` oraz `py -3 tools/client.py check`.
 - **Publikacje i wdrożenia:** tylko po wyraźnej zgodzie właściciela i blokadzie `py -3 tools/publish_lock.py begin`.
 - **Granice twarde:** bez wyraźnej zgody właściciela nie publikuj, nie wysyłaj wiadomości zewnętrznych, nie wydawaj pieniędzy, nie usuwaj danych i nie aktywuj harmonogramów.

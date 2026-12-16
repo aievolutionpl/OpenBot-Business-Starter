@@ -5,7 +5,7 @@ Wszystkie przepływy działają we wspólnym katalogu `jarvis-workspace` (`proje
 | Zdarzenie / potrzeba | Kolejność ról | Wynik |
 | --- | --- | --- |
 | Poranek w dni robocze | `ECHO` + `ORION` → `JARVIS` | Przegląd poczty, kalendarza, radar zmian i 3 priorytety |
-| Firma dołącza do workspace | `JARVIS` (`tools/client.py add --crawl`) → `ATHENA` (research, pytania do właściciela, `tools/client.py audit`) → `SENTINEL` | `projects/<slug>/` z audytowanym mózgiem firmy, wynikiem gotowości i otwartymi pytaniami |
+| Firma dołącza do workspace | `JARVIS` (lokalne `tools/client.py add`) → `ATHENA` (ten sam `auditTask`, pobranie strony wyłącznie za zgodą) → `SENTINEL` (niezależna kontrola) | Karta firmy, stan gotowości i dowody lub opis blokady. Przekazanie w OpenBot opisuje `workspace-client-onboarding`. |
 | Nowy brief klienta | `VEGA` → `ATHENA` → `NOVA` → `SENTINEL` | Baza faktów klienta i szkic pierwszej kampanii |
 | Nowa strona lub aplikacja | `ATLAS` + `ORION` → `PIXEL` → `SENTINEL` | Przetestowany kod, audyt SEO i zrzuty podglądu |
 | Pakiet treści tygodniowych | `CONTENT-PLANNER` + `NOVA` → `PIXEL` + `MOTION` → `PULSE` → `SENTINEL` | Briefy, grafiki, rolki, kalendarz i kontrola QA |

@@ -77,6 +77,11 @@ class ClientOnboardingTest(unittest.TestCase):
         manual = self.tool("--engine", empty, "audit", "northgate-loaf", "--crawl")
         self.assertEqual(manual.returncode, 2, manual.stdout + manual.stderr)
         self.assertIn("manual mode", manual.stdout)
+        # A past approval must not grant permission to fetch again after a failure.
+        retry = self.tool("--engine", empty, "audit", "northgate-loaf")
+        self.assertEqual(retry.returncode, 3, retry.stdout + retry.stderr)
+        self.assertIn("https://northgate.example", retry.stdout)
+        self.assertIn("https://rival.example", retry.stdout)
 
     def test_context_lists_role_files_and_warns(self):
         self.assertEqual(self.add("--no-task").returncode, 0)
@@ -94,11 +99,86 @@ class ClientOnboardingTest(unittest.TestCase):
         self.assertEqual(self.tool("context", "missing-client").returncode, 1)
 
     def test_router_sends_onboarding_briefs(self):
-        for brief in ("Dołączam swoją firmę do workspace", "Add our company to the workspace", "Nowy klient: Kłos"):
-            res = self.tool(brief, "--json", script="tools/route.py")
-            self.assertEqual(json.loads(res.stdout)["primary"], "workspace-client-onboarding", brief)
-        res = self.tool("Dodaj post o firmie na Facebooka", "--json", script="tools/route.py")
-        self.assertNotEqual(json.loads(res.stdout)["primary"], "workspace-client-onboarding")
+        for brief in ("Dołączam swoją firmę do workspace", "Add our company to the workspace", "Nowy klient: Kłos",
+                      "Dodaj firmę Kłos", "Dodaj nowego klienta", "Dodaj klienta", "Register a new client",
+                      "Dodaj firme Klos", "Chcę dodać nową firmę", "Onboard a new client for marketing"):
+            with self.subTest(brief=brief):
+                skill = json.loads(self.tool(brief, "--json", script="tools/route.py").stdout)
+                team = json.loads(self.tool(brief, script="tools/team_route.py").stdout)
+                self.assertEqual(skill["next_skill"], "workspace-client-onboarding")
+                self.assertTrue((self.ws / ".agents/skills" / skill["next_skill"] / "SKILL.md").is_file())
+                self.assertEqual((team["primary"], team["reviewer"], team["needsReview"]), ("athena", "sentinel", False))
+                self.assertEqual(team["candidates"][0], "athena")
+        for brief in ("Dodaj post o firmie na Facebooka", "Onboarding a new employee", "Write a proposal for a new client",
+                      "Przygotuj ofertę dla nowego klienta", "Nowy klient prosi o ofertę", "Dodaj klienta do CRM"):
+            skill = json.loads(self.tool(brief, "--json", script="tools/route.py").stdout)
+            self.assertNotEqual(skill["primary"], "workspace-client-onboarding", brief)
+            team = json.loads(self.tool(brief, script="tools/team_route.py").stdout)
+            self.assertNotEqual(team["primary"], "athena", brief)
+            if "client" in brief or "klient" in brief:
+                self.assertEqual(team["primary"], "vega", brief)
+        mixed = "Dodaj firmę i sprawdź grafikę"
+        self.assertEqual(json.loads(self.tool(mixed, "--json", script="tools/route.py").stdout)["status"], "ambiguous")
+        team = json.loads(self.tool(mixed, script="tools/team_route.py").stdout)
+        self.assertEqual((team["primary"], team["needsReview"]), ("jarvis", True))
+
+    def test_conflicting_task_blocks_audit_until_repaired(self):
+        tid = "BRAIN-NORTHGATE-LOAF"
+        existing = self.tool("add", tid, "--owner", "VEGA", "--goal", "Other work", "--accept", "Proposal",
+                             "--due", "2035-01-01", script="tools/task.py")
+        self.assertEqual(existing.returncode, 0, existing.stderr)
+        board = self.ws / "TASKS.md"
+        original = board.read_bytes()
+        folder = self.ws / "projects/northgate-loaf"
+        # No network even on regression. The empty engine would report manual mode (exit 2).
+        empty = self.ws / "empty"
+        empty.mkdir()
+        failed = self.tool("--engine", empty, "add", "Northgate Loaf", "--url", "northgate.example", "--crawl")
+        self.assertEqual(failed.returncode, 1, failed.stdout + failed.stderr)
+        self.assertIn(tid, failed.stderr)
+        self.assertIn("already exists", failed.stderr)
+        self.assertNotIn("manual mode", failed.stdout)
+        self.assertTrue((folder / "CLIENT.md").is_file())
+        card = folder / "client.json"
+        info = json.loads(card.read_text(encoding="utf-8"))
+        self.assertIsNone(info["task"])
+        self.assertFalse(info["crawl_ok"])
+        self.assertEqual(info["pending_task"]["id"], tid)
+        self.assertEqual(self.tool("check").returncode, 1)
+        context = json.loads(self.tool("context", info["slug"], "--role", "athena", "--json").stdout)
+        self.assertIsNone(context["auditTask"])
+        self.assertTrue(any(tid in line for line in context["warnings"]))
+        retry = self.tool("--engine", empty, "audit", info["slug"], "--crawl")
+        self.assertEqual(retry.returncode, 1)
+        self.assertEqual(board.read_bytes(), original)
+
+        # Resolve the collision on the pending card only, never taking over VEGA's task.
+        fixed = tid + "-2"
+        info["pending_task"]["id"] = fixed
+        card.write_text(json.dumps(info), encoding="utf-8")
+        for _ in range(2):
+            waiting = self.tool("audit", info["slug"])
+            self.assertEqual(waiting.returncode, 3, waiting.stdout + waiting.stderr)
+        repaired = json.loads(card.read_text(encoding="utf-8"))
+        self.assertEqual(repaired["task"], fixed)
+        self.assertNotIn("pending_task", repaired)
+        self.assertFalse(repaired["crawl_ok"])
+        rows = board.read_text(encoding="utf-8")
+        self.assertIn("Other work", rows)
+        self.assertEqual(rows.count(f"| {fixed} |"), 1)
+        self.assertEqual(self.tool("check").returncode, 0)
+
+    def test_workspace_handoff_preserves_task_and_needs_independent_evidence(self):
+        self.assertEqual(self.add().returncode, 0)
+        tid = "BRAIN-NORTHGATE-LOAF"
+        self.assertEqual(self.tool("audit", "northgate-loaf").returncode, 3)
+        for role in ("athena", "sentinel"):
+            data = json.loads(self.tool("context", "northgate-loaf", "--role", role, "--json").stdout)
+            self.assertEqual((data["auditTask"], data["role"], data["stage"]), (tid, role, "new"))
+            self.assertTrue(data["warnings"])
+            self.assertTrue(all(path.startswith("projects/northgate-loaf/") for path in data["files"]))
+        self.assertEqual(self.tool("set", tid, "--status", "done", script="tools/task.py").returncode, 1)
+        self.assertEqual((self.ws / "TASKS.md").read_text(encoding="utf-8").count(f"| {tid} |"), 1)
 
     def test_team_fit_matches_needs_to_optional_agents(self):
         cases = (
@@ -152,7 +232,7 @@ class ClientOnboardingTest(unittest.TestCase):
 
     @unittest.skipUnless(HAS_ENGINE_DEPS, "company-brain engine needs jsonschema and Pillow")
     def test_audit_builds_the_brain_with_the_engine(self):
-        self.assertEqual(self.add("--no-task").returncode, 0)
+        self.assertEqual(self.add().returncode, 0)
         folder = self.ws / "projects/northgate-loaf"
         shutil.copyfile(ENGINE / "examples/demo.json", folder / "brain/company_brain.json")
         res = self.tool("audit", "northgate-loaf")
@@ -166,6 +246,21 @@ class ClientOnboardingTest(unittest.TestCase):
         pixel = json.loads(self.tool("context", "northgate-loaf", "--role", "pixel", "--json").stdout)
         self.assertIn("projects/northgate-loaf/brain/output/brand_tokens.json", pixel["files"])
         self.assertTrue(any("brand_guidelines" in f for f in pixel["files"]))
+        # Exercise the local handoff and evidence gate with the bundled fixture.
+        qa = json.loads(self.tool("context", "northgate-loaf", "--role", "sentinel", "--json").stdout)
+        tid = qa["auditTask"]
+        self.assertEqual(tid, info["task"])
+        self.assertEqual(qa["stage"], info["stage"])
+        self.assertIn("projects/northgate-loaf/brain/output/COMPANY_BRAIN.md", qa["files"])
+        self.assertNotIn("projects/northgate-loaf/brain/company_brain.json", qa["files"])
+        self.assertEqual(self.tool("set", tid, "--status", "review", script="tools/task.py").returncode, 0)
+        receipt = self.tool(tid, "--file", "projects/northgate-loaf/brain/output/audit.json",
+                            "--file", "projects/northgate-loaf/brain/output/approved_claims.json", script="tools/receipt.py")
+        self.assertEqual(receipt.returncode, 0, receipt.stderr)
+        self.assertEqual(self.tool("set", tid, "--status", "done", script="tools/task.py").returncode, 1)
+        (self.ws / "evidence" / tid / "verify.md").write_text("pass: local fixture\n", encoding="utf-8")
+        self.assertEqual(self.tool("set", tid, "--status", "done", script="tools/task.py").returncode, 0)
+        self.assertEqual(self.tool("check", script="tools/task.py").returncode, 0)
         for script, args in (("tools/check.py", []), ("tools/fact.py", ["check"]), ("tools/client.py", ["check"])):
             res = self.tool(*args, script=script)
             self.assertEqual(res.returncode, 0, f"{script}: {res.stdout}{res.stderr}")
