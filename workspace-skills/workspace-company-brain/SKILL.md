@@ -30,7 +30,7 @@ projects/<client>/brain/                 one client only, ignored by Git
 `memory/FACTS.md` gets one pointer line per client, never a copy of the facts. `tools/client.py` writes and refreshes it:
 `- Company brain for <client>: projects/<client>/brain/output/AGENT_CONTEXT.md (<stage>, score <n>/100, built <YYYY-MM-DD>)`
 
-A company that is not onboarded yet (no `projects/<client>/client.json`) goes through [`workspace-client-onboarding`](../workspace-client-onboarding/SKILL.md) first: it creates the folders and runs this skill's BUILD automatically.
+Use [`workspace-client-onboarding`](../workspace-client-onboarding/SKILL.md) first if `projects/<client>/client.json` is missing. It creates the local card and task. Check the board and `auditTask` before starting BUILD.
 
 ## Mode: USE (brain already exists)
 
@@ -41,12 +41,12 @@ A company that is not onboarded yet (no `projects/<client>/client.json`) goes th
 
 ## Mode: BUILD (new client)
 
-Shortcut: `py -3 tools/client.py add "<Company>" --url https://<site> --crawl` does steps 1, 2 and 4 in one go, and `py -3 tools/client.py audit <client>` repeats step 4 after every round of research. The manual steps below are what it runs.
+Start locally with `py -3 tools/client.py add "<Company>" --url https://<site>` only for an unlisted company. If `pending_task` exists, resolve the board issue through `workspace-client-onboarding` before building. For local inputs, `py -3 tools/client.py audit <client>` validates and rebuilds an existing `brain/company_brain.json`. Without a source file, review the listed targets and obtain explicit approval for this run before adding `--crawl`. Otherwise continue in manual mode.
 
 1. Check the engine: `cd .agents/skills/company-brain-builder` and run `py -3 -m company_brain_builder --help` (or `company-brain --help` if the owner installed the CLI). In the steps below, `company-brain` means either form; from the engine folder, write client paths as `../../../projects/<client>/brain`. If Python is missing `jsonschema`, `Pillow` or `cairosvg`, ask the owner before installing anything and continue in manual mode.
 2. Capture (needs network access and the user's OK to crawl the site):
    `company-brain capture https://<site> --out projects/<client>/brain --competitor https://<rival>`
-3. Read `capture/SUMMARY.md`, then research beyond the website with the company-brain `references/research.md` guide: reviews, maps, registries, press, 3 to 7 competitors. Every new fact gets a source.
+3. Read `capture/SUMMARY.md` when present. Ask separately before external research or fetching competitors. Use `references/research.md` for approved research. Every new fact needs a source.
 4. Validate, score and build:
    `company-brain validate projects/<client>/brain/company_brain.json`
    `company-brain score projects/<client>/brain/company_brain.json`
@@ -62,7 +62,7 @@ Keep unconfirmed statements under Open questions, never in the claims file.
 
 ## Modes REFRESH and AUDIT
 
-- REFRESH: rerun `capture` into the same folder (with the engine: delete nothing, run `company-brain capture ... --out projects/<client>/brain`, merge, then `tools/client.py audit <client>`). The CLI keeps your `company_brain.json` and writes a suggestion file; merge changes yourself, never overwrite owner-confirmed data.
+- REFRESH requires approval for the specific sites. Run `company-brain capture ... --out projects/<client>/brain`, compare its suggestions with the saved JSON, preserve owner-confirmed data and run `tools/client.py audit <client>` after merging.
 - AUDIT: `py -3 tools/client.py audit <client>` (or `score`) and report the number and the top next actions. `py -3 tools/client.py list` shows every client's stage, score and stale brains.
 
 ## Rules

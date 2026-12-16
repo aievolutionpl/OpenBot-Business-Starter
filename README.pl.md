@@ -4,7 +4,7 @@
 
 <h1 align="center">OpenBot Business Starter</h1>
 
-<p align="center"><b>Pierwszy plugin do <a href="https://openbot.run">OpenBot</a>. Wklejasz jeden link i masz całą firmę gotową do pracy.</b><br>16 agentów z portretami, dwa opcjonalne pakiety po 5 agentów dobierane do Twojej firmy (Web Studio, Business Ops), 91 skilli, 3 automatyczne skanery jakości, wspólna pamięć, 11 narzędzi CLI, lokalny dashboard i tło Black Dots. Domyślnie po angielsku, polski wbudowany.</p>
+<p align="center"><b>Wspólna przestrzeń pracy dla zespołu agentów w <a href="https://openbot.run">OpenBot</a>.</b><br>Od pierwszego zlecenia po kontrolę jakości. Każde zadanie ma wykonawcę, wynik i miejsce na dowody.</p>
 
 <p align="center">
   <a href="https://openbot.run"><img alt="Dla OpenBot" src="assets/readme/badges/openbot.pl.svg"></a>
@@ -15,63 +15,95 @@
   <a href="LICENSE"><img alt="Licencja MIT" src="assets/readme/badges/license.pl.svg"></a>
 </p>
 
-<p align="center"><a href="#szybki-start">Szybki start</a> · <a href="#zespół-16-agentów">Zespół</a> · <a href="#architektura">Architektura</a> · <a href="#przepływ-pracy-i-bramka-jakości">Bramka jakości</a> · <a href="#języki">Języki</a> · <a href="#wygląd-i-dashboard">Wygląd</a> · <a href="#status">Status</a> · <a href="#linki">Linki</a></p>
-
----
-
-## Co to jest?
-
-Ręczne ustawienie zespołu agentów AI zajmuje całe popołudnie: profile, instrukcje, skille, wspólny folder, kanał, zasady kto za co odpowiada. To repo robi to za Ciebie.
-
-Wklejasz do czatu OpenBot **jeden prompt z linkiem do tego repo**. Twój agent czyta [SKILL.md](SKILL.md), uruchamia instalator i stawia kompletną firmę AI:
-
-- **16 specjalistów** (kierownik, programista, marketing, grafik, sprzedaż, research, wideo, kontrola jakości i inni), każdy z portretem, kartą roli i własnym playbookiem
-- **jeden wspólny workspace**, który czyta każdy agent: tablica zadań, pamięć firmy, decyzje, wyniki i dowody
-- **bramkę jakości**: nic nie jest „Gotowe”, dopóki Kontrola jakości tego nie sprawdzi i nie powstanie paragon
-- **twarde zasady bezpieczeństwa**: żadnych publikacji, wysyłek, wydatków ani harmonogramów bez Twojej zgody w czacie
-
-Bazuje na jednofolderowej architekturze [aievolutionpl/agent-workspace](https://github.com/aievolutionpl/agent-workspace), więc OpenBot, Codex, Claude Code, Gemini CLI, Cursor i Hermes czytają te same zadania, fakty i dowody.
-
-> **O słowie „plugin”:** OpenBot nie ma jeszcze importu repozytoriów GitHub jednym kliknięciem (stan na dziś niepotwierdzony). „Plugin” oznacza tu repo, które Twój agent instaluje z jednego promptu w czacie, korzystając z `SKILL.md`, `INSTALL.pl.md` i `manifest.json`.
+<p align="center"><a href="#szybki-start">Szybki start</a> · <a href="#dodawanie-firmy">Dodawanie firmy</a> · <a href="#zespół-16-agentów">Zespół</a> · <a href="#architektura">Architektura</a> · <a href="#przepływ-pracy-i-bramka-jakości">Bramka jakości</a> · <a href="#języki">Języki</a> · <a href="#wygląd-i-dashboard">Wygląd</a> · <a href="#status">Status</a> · <a href="#linki">Linki</a></p>
 
 ---
 
 ## Szybki start
 
-Wklej to do czatu lokalnego agenta OpenBot (potrzebuje dostępu do terminala i narzędzi do zarządzania zespołem; Python 3.10+):
+Zespół w OpenBot korzysta ze wspólnej tablicy zadań i bazy wiedzy firmy. Kiedy dodajesz klienta, **JARVIS** zakłada zadanie, **ATHENA** zbiera informacje, a **SENTINEL** sprawdza wynik. W jednym folderze możesz prześledzić, kto wykonał pracę i na jakich danych się oparł.
+
+**Potrzebujesz** Pythona 3.10 lub nowszego, Gita i istniejącego folderu `Shared` w OpenBot. Do utworzenia zespołu wybierz lokalnego agenta z dostępem do terminala i narzędzi zarządzania zespołem.
+
+### Konfiguracja zespołu w OpenBot
+
+Wklej tę wiadomość do czatu agenta.
 
 ```text
-Zainstaluj plugin OpenBot Business Starter z https://github.com/aievolutionpl/OpenBot-Business-Starter.
-Przeczytaj SKILL.md, INSTALL.pl.md i manifest.json z pobranego commita. Użyj wersji polskiej (--lang pl).
-Przygotuj wspólny folder jarvis-workspace, zainstaluj 91 skilli, utwórz 16 agentów z portretami,
-kanał Sztab, sekcję JARVIS Workspace i tło Black Dots, a potem uruchom test gotowości.
-Potem zadaj mi trzy pytania o moją firmę i zaproponuj, którzy agenci opcjonalni pasują.
-Zachowaj moje istniejące pliki i profile. Żadnych harmonogramów ani płatnych akcji bez mojej zgody.
+Zainstaluj OpenBot Business Starter z https://github.com/aievolutionpl/OpenBot-Business-Starter
+Przeczytaj SKILL.md, INSTALL.pl.md i manifest.json z tego samego commita. Wybierz polski (--lang pl).
+Najpierw pokaż podgląd zmian. Zachowaj moje pliki, profile, wyłączone skille i własne tło.
+Przygotuj jarvis-workspace, 16 profili z portretami i skillami ról, kanał Sztab
+oraz sekcję JARVIS Workspace. Uruchom test gotowości i pokaż wyniki.
+Zapytaj mnie o zgodę przed dodaniem opcjonalnych agentów, pobieraniem stron,
+wysyłką, wydatkami lub uruchomieniem harmonogramów.
 ```
 
-<p align="center"><img src="assets/readme/install-flow.pl.svg" alt="Instalacja jednym promptem w czterech krokach" width="100%"></p>
+Dostępne narzędzia i potrzebne uprawnienia opisuje [instrukcja instalacji](INSTALL.pl.md). Możesz też użyć [angielskiej wersji polecenia](README.md#quick-start).
 
-### Co dzieje się po wklejeniu
+<p align="center"><img src="assets/readme/install-flow.pl.svg" alt="Podgląd zmian, utworzenie folderu, konfiguracja zespołu i test gotowości" width="100%"></p>
 
-1. **Bezpieczny podgląd.** Agent klonuje repo do swojego workspace'u i uruchamia `install_files.py --shared "<Shared>" --lang pl` na sucho. Nic jeszcze nie jest zapisywane.
-2. **Wspólny folder.** Z `--apply` (i `--claude`, jeśli używasz też Claude Code) tworzy `jarvis-workspace`: strukturę folderów, pamięć, 11 narzędzi CLI, dashboard i wszystkie **91 skilli** (26 playbooków ról + 62 skille procesowe + 3 skanery QA).
-3. **16 agentów OpenBot.** Tworzy brakujące profile (istniejące rozpoznaje po `marker`), wgrywa portrety, podpina skille, zakłada kanał **Sztab** (12 ról głównych) i sekcję **JARVIS Workspace** oraz ustawia tło **Black Dots**.
-4. **Test gotowości.** **Kierownik zespołu** zleca **Marketingowi** bezpieczne zadanie próbne (szkic posta dla fikcyjnej kawiarni Kłos). **Kontrola jakości** sprawdza je skanerem tekstu i zamyka paragonem. Dostajesz raport z dowodami.
+| Etap | Co sprawdzić |
+| --- | --- |
+| Wspólny folder | W `<Shared>/jarvis-workspace/` są tablica zadań, pamięć firmy, 26 skilli ról, 62 procedury i 3 skanery jakości. |
+| OpenBot | Agent potwierdza 16 profili z portretami i skillami ról, 12 agentów na kanale **Sztab** oraz sekcję **JARVIS Workspace**. Dwa pakiety opcjonalne czekają na Twój wybór. |
+| Próba zespołu | Marketing przygotowuje szkic posta dla fikcyjnej kawiarni Kłos. Kontrola jakości ocenia tekst. Szkic znajdziesz w `output/DEMO-01/`, a werdykt i potwierdzenie w `evidence/DEMO-01/`. |
 
 <details>
 <summary><b>Instalacja samych plików z terminala</b></summary>
 
-```bash
+Wstaw ścieżkę do istniejącego folderu `Shared`. Na Linuksie i macOS zamień `py -3` na `python3`.
+
+```shell
 git clone https://github.com/aievolutionpl/OpenBot-Business-Starter.git
 cd OpenBot-Business-Starter
-py -3 install_files.py --shared "/sciezka/do/OpenBot/Shared" --lang pl --summary-only   # na sucho
-py -3 install_files.py --shared "/sciezka/do/OpenBot/Shared" --lang pl --apply          # instalacja
+py -3 install_files.py --shared "/sciezka/do/OpenBot/Shared" --lang pl --summary-only
+```
+
+Sprawdź, czy podgląd pokazuje `"package": "valid"` i właściwy folder. Następnie zainstaluj pliki i sprawdź wynik.
+
+```shell
+py -3 install_files.py --shared "/sciezka/do/OpenBot/Shared" --lang pl --apply
 py -3 "/sciezka/do/OpenBot/Shared/jarvis-workspace/tools/check.py"
 ```
 
-Na Linuksie i macOS użyj `python3`. Skrypt buduje cały folder `jarvis-workspace` ze skillami, portretami, tłem i dashboardem. Natywnych agentów OpenBot nadal tworzy prompt w czacie.
+Skrypt zapisuje pliki lokalnie. Do utworzenia profili, przypisania skilli i konfiguracji kanału służą narzędzia OpenBot opisane w [INSTALL.pl.md](INSTALL.pl.md).
 
 </details>
+
+> **Aktualizujesz istniejący workspace?** Instalator dodaje brakujące pliki i zachowuje dotychczasowe. Uruchom podgląd bez `--summary-only`, aby zobaczyć pliki oznaczone jako `preserved`. Porównaj je z nową wersją przed połączeniem zmian. Wersje skilli przypisanych do profili sprawdź osobno w OpenBot.
+
+## Dodawanie firmy
+
+W nowym workspace wyślij Kierownikowi zespołu przykładowe polecenie.
+
+> Dodaj firmę Kłos ze stroną klos.example. Pracuj lokalnie. Pokaż numer zadania, wykonawcę i brakujące dane. Nie pobieraj strony.
+
+| Etap | Oczekiwany wynik |
+| --- | --- |
+| 1. JARVIS zakłada kartę | Powstaje `projects/klos/CLIENT.md` i jeden wpis `BRAIN-KLOS` na tablicy `TASKS.md`. |
+| 2. ATHENA otrzymuje kontekst | Pole `auditTask` odpowiada numerowi na tablicy. Stan `new` pozwala na szkice wewnętrzne. W tym przykładzie audyt czeka na dane lub zgodę na pobranie strony. |
+| 3. SENTINEL sprawdza wynik | Po przygotowaniu audytu kontroler dostaje własną listę plików i ten sam numer zadania. Zamknięcie wymaga werdyktu `pass` w `verify.md` i potwierdzenia `ok: true` w `receipt.json`. |
+
+<details>
+<summary><b>Jak sprawdzić proces lokalnie i wznowić zablokowany audyt</b></summary>
+
+Uruchom polecenia z folderu `jarvis-workspace`. Jeśli agent założył już kartę w czacie, pomiń wiersz z `add`.
+
+```shell
+py -3 tools/client.py list
+py -3 tools/client.py add "Kłos" --url klos.example
+py -3 tools/client.py context klos --role athena --json
+py -3 tools/client.py audit klos
+```
+
+- **Kod 3** to oczekiwany wynik tej próby. Brakuje lokalnych danych źródłowych. Możesz pracować na briefie właściciela. Przy rzeczywistej firmie dodaj `--crawl` dopiero po uzyskaniu zgody na pobranie strony i witryn wymienionych konkurentów w tej próbie.
+- **Kod 2 z komunikatem o trybie ręcznym** oznacza brak danych lub niedostępny silnik audytu. Przejdź do [pracy ręcznej](workspace-skills/workspace-company-brain/SKILL.md). Silnik wymaga `jsonschema` i Pillow. CairoSVG umożliwia zapis planszy w PNG.
+- **Kod 1 i pole `pending_task`** oznaczają problem z zapisem zadania. Zachowaj kartę i dotychczasowy wpis na tablicy. Wykonaj [kroki naprawcze](workspace-skills/workspace-client-onboarding/SKILL.md#repair-a-failed-task-write), ponów `audit` i sprawdź numer zadania przed przekazaniem pracy.
+
+</details>
+
+[Instrukcja przekazania pracy](workspace-skills/workspace-client-onboarding/SKILL.md#openbot-handoff) opisuje, jak JARVIS potwierdza identyfikator agenta i używa `channel_assign` na kanale lub `send_message` w czacie bezpośrednim. Lokalne narzędzia doboru skilla i specjalisty jedynie podpowiadają wybór.
 
 ---
 
@@ -169,7 +201,7 @@ jarvis-workspace/
 ├── projects/, output/, evidence/     # Briefy, wyniki i dowody pod jednym ID zadania
 ├── approvals/, workflows/, learning/ # Zgody właściciela, automatyzacje i pomysły na ulepszenia
 ├── 3d/                               # Sceny i eksporty Projektanta 3D (.blend, .glb, .stl)
-├── avatars/, appearance/             # 16 portretów PNG i tło Black Dots
+├── avatars/, appearance/             # 26 portretów PNG i tło Black Dots
 ├── tools/                            # 11 narzędzi CLI w czystym Pythonie
 └── dashboard/                        # Lokalny podgląd zespołu
 ```
@@ -178,7 +210,7 @@ OpenBot trzyma obok w `Shared/` własne pliki systemowe (np. `Data/` i `Transfer
 
 ### 11 lokalnych narzędzi CLI (`tools/`)
 
-Wszystkie korzystają wyłącznie z biblioteki standardowej Pythona.
+Narzędzia CLI korzystają z biblioteki standardowej Pythona. Dodatkowe wymagania silnika audytu opisuje sekcja [Dodawanie firmy](#dodawanie-firmy).
 
 | Narzędzie | Co robi |
 | --- | --- |
@@ -191,7 +223,7 @@ Wszystkie korzystają wyłącznie z biblioteki standardowej Pythona.
 | `publish_lock.py` | Blokada publikacji, żeby dwóch agentów nie nadpisało tego samego celu wdrożenia. |
 | `review.py` | Raporty dzienne i tygodniowe oraz propozycje ulepszeń z `memory/ACTIVITY.json`. |
 | `index.py` | Buduje lekki indeks słów kluczowych z plików projektów i faktów. |
-| `client.py` | Dołącza firmę do workspace: tworzy `projects/<slug>/` (karta, kontrakt, brief, `reference/`, `assets/`, `brain/`), zakłada zadanie audytu, uruchamia audyt mózgu firmy (capture, validate, build, score) i wypisuje dokładną listę plików dla każdego subagenta (`context <slug> --role <rola>`). |
+| `client.py` | `add` tworzy lokalną kartę i zadanie audytu. `context <slug> --role <rola> --json` zwraca numer zadania, pliki i ostrzeżenia. `audit` przetwarza lokalne dane, a pobranie stron wymaga zgody i `--crawl`. |
 | `team_fit.py` | Dopasowuje potrzeby firmy (słowa właściciela, brief albo mózg firmy) do agentów opcjonalnych z `packs/catalog.json` i podaje usłyszane słowa jako powód. Tylko doradza: niczego nie tworzy. |
 
 ---
@@ -212,7 +244,7 @@ Zanim **Kontrola jakości (`SENTINEL`)** przepuści pracę do Ciebie, przechodzi
 
 ## Języki
 
-Główna wersja jest po angielsku. Polski to pełny drugi język, a nie maszynowa kopia.
+Instalator domyślnie wybiera język angielski. Użyj `--lang pl`, aby otrzymać polskie karty ról, instrukcje i tablicę zadań.
 
 | | Angielski (domyślnie) | Polski (`--lang pl`) |
 | --- | --- | --- |
@@ -223,7 +255,7 @@ Główna wersja jest po angielsku. Polski to pełny drugi język, a nie maszynow
 | Tablica zadań | Goal, Owner, Due… | Cel, Właściciel, Termin… |
 | Instrukcja instalacji | [INSTALL.md](INSTALL.md) | [INSTALL.pl.md](INSTALL.pl.md) |
 
-Agenci zawsze odpowiadają w języku, w którym piszesz. Instalator sprawdza, czy każdy polski plik ma angielski oryginał, więc obie wersje nie rozjadą się niezauważone.
+Obie wersje korzystają ze wspólnych narzędzi. Część procedur specjalistycznych jest opisana po angielsku.
 
 ---
 
@@ -253,24 +285,25 @@ npm start</code></pre>
 
 ---
 
-## Pierwsze zadanie próbne
-
-Po instalacji wypróbuj bezpieczne zadanie, bez kosztów i bez wysyłania czegokolwiek poza komputer:
-
-> Poproś Marketing o jeden szkic posta dla fikcyjnej kawiarni Kłos z jednym jasnym wezwaniem do działania, sprawdzony skanerem humanizer. Niech Kontrola jakości go zweryfikuje, zapisze werdykt w `evidence/` i zamknie zadanie paragonem.
-
 ## Zasady bezpieczeństwa
 
-1. Żaden agent nie publikuje, nie wysyła maili, nie wdraża na produkcję, nie usuwa plików i nie uruchamia harmonogramów bez Twojej wyraźnej zgody w czacie.
-2. Płatne generowanie obrazów i wideo wymaga najpierw wyceny i Twojej zgody. `Image Gemini` i `Image GPT` mówią otwarcie, gdy zwracają tylko prompt.
-3. Hasła, tokeny i dane osobowe klientów nie trafiają do `jarvis-workspace` (ich miejsce to bezpieczne ustawienia OpenBot).
+1. Agenci mogą samodzielnie przygotowywać materiały w lokalnym folderze. Pobieranie stron, publikacja, wysyłka, wdrożenia, usuwanie danych i harmonogramy wymagają wyraźnej zgody.
+2. Przed płatnym generowaniem obrazów lub wideo poproś o wycenę. Sprawdź, czy narzędzie zwróciło gotowy plik, czy sam prompt.
+3. Nie zapisuj w `jarvis-workspace` haseł, tokenów ani danych osobowych klientów. Dostępy konfiguruj w ustawieniach OpenBot.
 
 ---
 
 ## Status
 
-- **Testowane automatycznie** (`python -m unittest discover -s tests -v`, w CI na Windows i Linux z Pythonem 3.10 i 3.12): spójność manifestu, format wszystkich 91 skilli, 26 różnych portretów, oba opcjonalne pakiety i ich katalog, wiersz charakteru w każdej karcie, podsumowania pieniędzy i KPI z `numbers.py`, skrypty kontroli stron, pliki tła, instalacja angielska i polska, zgodność polskiej nakładki z angielską bazą, powtarzalna i równoległa instalacja, brak sekretów i zaszytych ścieżek użytkownika, narzędzia CLI (`check.py`, `task.py`, `fact.py`, `route.py`, `team_route.py`, `client.py`, `team_fit.py`), skanery `humanizer-pl` i `design-anti-slop` oraz dashboard czytający 16 profili.
-- **Jeszcze niezweryfikowane:** pełne przejście jednego promptu, które tworzy 16 natywnych agentów i kanał na czystej instancji OpenBot, oraz natywny „import pluginu” w OpenBot. Jeśli instalacja gdzieś stanie, otwórz issue.
+Uruchom `python -m unittest discover -s tests -v` w katalogu repozytorium.
+
+| Zakres | Jak sprawdzamy |
+| --- | --- |
+| [Instalacja](tests/test_install.py) | Instalacja PL i EN, zachowanie zmian użytkownika, ponowne uruchomienie, narzędzia lokalne i dashboard. |
+| [Dodawanie firmy](tests/test_client.py) | Dobór skilla i agenta, konflikt ID, wznowienie audytu, zgoda na pobranie stron i dowody wymagane przy zamknięciu zadania. Test budowania bazy wymaga dostępnego silnika. |
+| [Role i skille](tests/test_pack_and_skills.py) | Zgodność kart ról z manifestem, oba pakiety opcjonalne, testy stron i obliczenia z plików CSV. |
+
+**Do sprawdzenia w OpenBot** pozostaje pełna instalacja na czystej instancji, łącznie z utworzeniem profili, kanału i rzeczywistym przekazaniem pracy między agentami.
 
 ---
 
@@ -279,7 +312,7 @@ Po instalacji wypróbuj bezpieczne zadanie, bez kosztów i bez wysyłania czegok
 | | |
 | --- | --- |
 | Strona **OpenBot** | [openbot.run](https://openbot.run) |
-| Kod źródłowy **OpenBot** | [github.com/nightly-labs/openbot](https://github.com/nightly-labs/openbot) |
+| Kod źródłowy **OpenBot** | [openbot-hub/openbot](https://github.com/openbot-hub/openbot) · [poprzedni adres](https://github.com/nightly-labs/openbot) |
 | **OpenBot** na X | [@OpenBot_](https://x.com/OpenBot_) |
 | Ten plugin | [github.com/aievolutionpl/OpenBot-Business-Starter](https://github.com/aievolutionpl/OpenBot-Business-Starter) |
 | Architektura workspace'u | [github.com/aievolutionpl/agent-workspace](https://github.com/aievolutionpl/agent-workspace) |

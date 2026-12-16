@@ -20,7 +20,7 @@ Open only what the current task needs. Never load the whole folder at once.
 - **Paths:** briefs in `projects/<project>/`, results in `output/<ID>/`, evidence in `evidence/<ID>/`, approvals in `approvals/`.
 - **Quality control:** public work, code, graphics and video go through the matching scanner (`humanizer-pl`, `design-anti-slop`, `video-pro`) and an independent sign-off by **Quality Control (`SENTINEL`)**.
 - **Closing a task:** `done` requires `evidence/<ID>/verify.md` starting with `pass` and a positive receipt from `py -3 tools/receipt.py <ID> --file <artifact>`.
-- **New company joins:** run the `workspace-client-onboarding` skill first (`py -3 tools/client.py add "<Company>" --url <site> --crawl`). It creates `projects/<slug>/`, opens the audit task and builds the company brain. No branded work for a company without `projects/<slug>/client.json`.
+- **New company.** Run `workspace-client-onboarding` first. `py -3 tools/client.py add "<Company>" --url <site>` creates the local card and ATHENA's audit task. Check `auditTask` before delegation. Ask the owner before any crawl or external research. No branded work without `projects/<slug>/client.json`.
 - **Facts and consistency:** record facts with `py -3 tools/fact.py add`, and finish work with `py -3 tools/check.py`, `py -3 tools/task.py check` and `py -3 tools/client.py check`.
 - **Publishing and deploys:** only after explicit owner approval and a `py -3 tools/publish_lock.py begin` lock.
 - **Hard limits:** without explicit owner approval, do not publish, send external messages, spend money, delete data or turn on schedules.

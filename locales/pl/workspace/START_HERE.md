@@ -52,7 +52,9 @@ py -3 tools/task.py check                     # sprawdza tablicę TASKS.md
 py -3 tools/route.py "Napisz post na IG"      # dobiera skill roboczy
 py -3 tools/team_route.py "Zrób stronę WWW"   # wskazuje właściwego specjalistę
 py -3 tools/team_fit.py "piekarnia, dużo opinii w Google, rekrutacja"   # którzy agenci opcjonalni pasują
-py -3 tools/client.py add "Kłos" --url https://klos.example --crawl   # dodaje firmę + audyt
+py -3 tools/client.py add "Kłos" --url https://klos.example   # lokalna karta i zadanie audytu
+py -3 tools/client.py context klos --role athena --json       # sprawdź auditTask, pliki i ostrzeżenia
+# Dopiero po zgodzie właściciela na pobranie strony uruchom tools/client.py audit klos --crawl.
 ```
 
 Podgląd zespołu w przeglądarce: wejdź do folderu `dashboard/` i uruchom `npm start` (otwiera `http://127.0.0.1:4173`).
